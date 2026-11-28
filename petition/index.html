@@ -632,6 +632,23 @@ body.ticker-on .foot{padding-bottom:90px}
   .hero-text .lf-m{display:block}
   .hero-text .lf-body{font-size:16px;margin-bottom:12px}
 }
+/* Marcus, 28 Nov 2026: an MP's own words, from his reply to a constituent (forwarded by the backer on 26 Nov), word
+   for word. Computers: under the headline in the white panel, in the space the headline left. Phones: in the gold
+   column between the logo and "Sign our petition", where the leaflet already had room, so nothing moves down. */
+.lf-q{margin:13px 0 0;padding:1px 0 1px 12px;border-left:3px solid var(--lf-gold);font-family:var(--f-lf)}
+.lf-q blockquote{margin:0;font:600 clamp(11.5px,1.43cqw,13px)/1.28 var(--f-lf);color:var(--navy);text-wrap:pretty}
+@media(min-width:761px){.lf-white{padding-top:18px;padding-bottom:12px}.lf-white .lf-tag{margin-bottom:10px}}
+.lf-q blockquote::before{content:'\201C'}
+.lf-q blockquote::after{content:'\201D'}
+.lf-q figcaption{margin-top:6px;font:700 clamp(10px,1.24cqw,11.2px)/1.25 var(--f-lf);letter-spacing:.01em;color:#3d4a72}
+.lf-gold .lf-q{display:none}
+@media(max-width:760px){
+  .lf-white .lf-q{display:none}
+  .lf-gold .lf-q{display:block;position:relative;z-index:2;margin:12px 9px 0 10px;padding:0 0 0 8px;border-left:2px solid var(--navy)}
+  .lf-gold .lf-q blockquote{font-size:clamp(11px,3.25vw,14px);line-height:1.28}
+  .lf-gold .lf-q figcaption{margin-top:5px;font-size:clamp(9px,2.55vw,11px);color:var(--navy)}
+}
+@media(max-width:345px){.lf-gold .lf-q{margin-top:8px}.lf-gold .lf-q blockquote{font-size:10.4px;line-height:1.25}.lf-gold .lf-q figcaption{font-size:8.6px;margin-top:4px}}
 </style>
 </head>
 <body>
@@ -662,10 +679,12 @@ body.ticker-on .foot{padding-bottom:90px}
     <div class="lf-white">
       <p class="lf-tag">Petition</p>
       <h1>Include all lawmakers under the <em>Hillsborough Law.</em></h1>
+      <figure class="lf-q"><blockquote>A law for nearly everyone else but not for the people who make it is deeply corrosive to public trust. Those in public office should be held to the highest possible standards, including Members of Parliament, peers, and legislators across the devolved institutions.</blockquote><figcaption>Andrew George MP, Liberal Democrat, St Ives, in a letter to a constituent, November 2026</figcaption></figure>
     </div>
     <div class="lf-gold">
       <img class="lf-bb" src="/_web/petition/bigben.webp" alt="" width="357" height="1486">
       <img class="lf-logo" src="/_web/petition/logo-navy.webp" alt="ExecProsec" width="689" height="380">
+      <figure class="lf-q"><blockquote>A law for nearly everyone else but not for the people who make it is deeply corrosive to public trust. Those in public office should be held to the highest possible standards, including Members of Parliament, peers, and legislators across the devolved institutions.</blockquote><figcaption>Andrew George MP, Liberal Democrat, St Ives, in a letter to a constituent, November 2026</figcaption></figure>
       <p class="lf-cta lf-m">Sign our petition and join our campaign.</p>
       <a class="lf-bar lf-m" href="/petition/sign/?ref=results-top">Sign the petition <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
       <p class="lf-led lf-m">Campaign led by Marcus J Ball</p>

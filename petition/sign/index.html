@@ -903,15 +903,15 @@ html.dk-open,html.dk-open body{overflow:hidden}
       </div>
     </div>
 
-    <!-- 3e: the minister responsible for the Bill (Marcus, 21 Nov 2026) -->
+    <!-- 3e: the minister in charge of the Bill in the House of Lords (Marcus, 21 Nov 2026; Lord Lemos from 28 Nov 2026) -->
     <div class="panel" id="pmin" hidden>
       <h2>Last email: the minister.</h2>
-      <div class="why"><b>Why this matters</b>Alex Davies-Jones is the Justice minister responsible for this Bill. If the Government agrees to include all lawmakers, the change goes through without a fight.</div>
+      <div class="why"><b>Why this matters</b>Lord Lemos is the Government minister in charge of this Bill in the House of Lords. The Lords vote on 7 December. If the Government agrees to include all lawmakers, the change goes through without a fight.</div>
       <div class="mp">
-        <span class="mp-dot" aria-hidden="true"><img src="https://members-api.parliament.uk/api/Members/4849/Thumbnail" alt="" onerror="this.remove()"></span>
-        <span class="mp-who"><b>Alex Davies-Jones MP</b><span>Minister, Ministry of Justice</span></span>
+        <span class="mp-dot" aria-hidden="true"><img src="https://members-api.parliament.uk/api/Members/5382/Thumbnail" alt="" onerror="this.remove()"></span>
+        <span class="mp-who"><b>Lord Lemos</b><span>Justice minister in charge of the Bill in the Lords</span></span>
       </div>
-      <p class="sub">Copy these into an email from your own address. It goes to her at Parliament and to her own private office at the Ministry of Justice.</p>
+      <p class="sub">Copy these into an email from your own address. It goes to him at Parliament and to his private office at the Ministry of Justice.</p>
       <div class="cp"><span class="cp-l" data-l="To"></span><span class="cp-v" id="minMail"></span><button class="cp-b" type="button" data-copy="minMail" data-l="Copy" aria-label="Copy"></button></div>
       <div class="cp"><span class="cp-l" data-l="Subject"></span><span class="cp-v" id="minSubj"></span><button class="cp-b" type="button" data-copy="minSubj" data-l="Copy" aria-label="Copy"></button></div>
       <div class="cp cp-msg"><span class="cp-l" data-l="Message"></span><span class="cp-v" id="minMsg" tabindex="0"></span><button class="cp-b" type="button" data-copy="minMsg" data-l="Copy" aria-label="Copy"></button></div>
@@ -2478,7 +2478,7 @@ html.dk-open,html.dk-open body{overflow:hidden}
       var shown = function () {
         b.classList.add('done'); b.setAttribute('data-l', 'Copied'); b.setAttribute('aria-label', 'Copied');
         S[kind + 'Copied'] = true;
-        track(kind + '_copied', id + (kind === 'peer' ? ' ' + pickPeer().id : ''));
+        track(kind + '_copied', id + (kind === 'peer' ? ' ' + pickPeer().id : kind === 'min' ? ' ' + MIN_WHO : ''));
       };
       var letter = { mpMsg: mpLetter, peerMsg: peerLetter, minMsg: minLetter }[id] || null;
       // the letter goes as rich text too, so its bold titles stay bold when pasted into an email
@@ -2571,9 +2571,15 @@ html.dk-open,html.dk-open body{overflow:hidden}
 
 
   // ---------------------------------------------------------------- 3e: the minister (Marcus, 21 Nov 2026)
-  // Her Commons address is the one Parliament publishes; her own Ministry of Justice address is not published, so the
-  // department's ministerial correspondence unit (which answered us on 10 Nov 2026) goes alongside it.
-  var MIN_TO = 'alex.daviesjones.mp@parliament.uk, ps.alexdavies-jones@justice.gov.uk';
+  // Marcus, 28 Nov 2026: the minister step goes to Lord Lemos, the Government minister taking the Bill through the
+  // House of Lords, in place of Alex Davies-Jones MP (25 Nov: her Commons address and her private office).
+  // lemosg@parliament.uk: his own House of Lords address, the one the Ministry of Justice itself put on his diary
+  // invitations to us (14-15 Sep 2026); Marcus wrote to it on 15 Sep with no bounce. ps.gerardlemos@justice.gov.uk:
+  // his private office at the Ministry, which writes to us from that address (28 Sep, 20 and 23 Oct 2026) and took
+  // Central's emails of 20 Oct, 4 Nov and 10 Nov 2026 without a bounce. Parliament's Members API lists only the
+  // House of Lords Member Contact Service (contactholmember@parliament.uk) for him.
+  var MIN_TO = 'lemosg@parliament.uk, ps.gerardlemos@justice.gov.uk';
+  var MIN_WHO = 'lemos';   // rides on every min_* step, so Central can tell letters to him from the earlier ones to her
   // ---------------------------------------------------------------- the short emails (Marcus, 25 Nov 2026)
   // Short emails instead of long letters, so a peer, an MP or the minister can read the whole thing in a few seconds.
   // Every email says the same thing at its heart (all lawmakers under the offence of misleading the public and the
@@ -2704,12 +2710,25 @@ html.dk-open,html.dk-open body{overflow:hidden}
   var ASKS = ['Please include all lawmakers.', 'Please support including them.', 'Please back their inclusion.', 'I hope you will support it.',
     'Please make sure they are included.', 'Will you support it?', 'Please help make it happen.', 'Please stand up for this.'];
   var ASKS_VOTE = ['Please vote to include them.', 'Will you vote for it?'];   // MPs and peers vote; the minister decides
-  var FWD = ['Please also pass this to Alex Davies-Jones, the Justice minister responsible for the Bill.',
-    'Could you forward this to Alex Davies-Jones MP, the minister in charge of the Bill?',
-    'I would be grateful if you could share this with Alex Davies-Jones MP, the minister responsible.',
-    'Please send a copy to Alex Davies-Jones MP at the Ministry of Justice.'];
-  var FWD_MIN = ['Please make sure the Minister sees this herself.', 'I would be grateful if the Minister could see this herself.',
-    'Please put this in front of the Minister.', 'Please make sure Alex Davies-Jones sees this personally.'];
+  // Lord Lemos (Marcus, 28 Nov 2026): he answers for the Government in the Lords, so the ask is that the Government
+  // accepts, or brings forward itself, an amendment including all lawmakers at Report stage on 7 December. Each one
+  // stands on its own, because in two of the four orders the ask comes straight after the point, not the core.
+  var ASKS_MIN = ['At Report stage on 7 December, please make sure the Government accepts, or brings forward itself, an amendment that includes all lawmakers.',
+    'Will the Government accept an amendment at Report stage on 7 December that includes all lawmakers, or bring forward its own?',
+    'Please bring forward a Government amendment at Report stage on 7 December that includes all lawmakers, or accept one that does.',
+    'I am asking the Government to accept, or bring forward itself, an amendment at Report stage on 7 December that brings MPs, peers and devolved legislators under the offence for what they say outside Parliamentary proceedings.',
+    'The House of Lords reaches Report stage on 7 December. Please make sure the Government brings forward, or accepts, an amendment that includes MPs, peers and devolved legislators.',
+    'Please put this right at Report stage on 7 December, with a Government amendment that includes all lawmakers or by accepting one.',
+    'When the Bill reaches Report stage on 7 December, will the Government include MPs, peers and devolved legislators, by accepting an amendment or bringing forward its own?',
+    'Please make sure the Government accepts, or brings forward, an amendment at Report stage on 7 December that brings all lawmakers under the offence.'];
+  // MPs (and peers, if that step comes back) are asked to pass their letter to the same minister the signer writes to
+  // next, so the Government hears one name from both routes before 7 December (was Alex Davies-Jones, 25 Nov 2026)
+  var FWD = ['Please also pass this to Lord Lemos, the Justice minister in charge of the Bill in the House of Lords.',
+    'Could you forward this to Lord Lemos, the minister taking the Bill through the House of Lords?',
+    'I would be grateful if you could share this with Lord Lemos, the minister responsible for the Bill in the Lords.',
+    'Please send a copy to Lord Lemos at the Ministry of Justice.'];
+  var FWD_MIN = ['If this reaches your private office first, please make sure Lord Lemos sees it himself.', 'I would be grateful if the Minister could see this himself.',
+    'Please put this in front of the Minister before Report stage.', 'Please make sure Lord Lemos sees this personally.'];
   var BRIEFS = ['The full briefing, with every objection answered: ', 'Every objection is answered here: ', 'More detail: ', 'The briefing: ',
     'If you have a minute, the full briefing is here: ', 'All the arguments, and the answers to every objection: ', 'Read the full case here: ',
     'The detail is here: '];
@@ -2725,7 +2744,7 @@ html.dk-open,html.dk-open body{overflow:hidden}
     };
   }
   function hashText(s) { var h = 0; for (var i = 0; i < s.length; i++) h = (Math.imul(h, 31) + s.charCodeAt(i)) | 0; return h >>> 0; }
-  // where this email comes in the recipient's turn. The minister: everyone writes to her, and signature numbers go up
+  // where this email comes in the recipient's turn. The minister: everyone writes to him, and signature numbers go up
   // one at a time, so the signature number is her turn. A peer: the peer is chosen by signature number, so the signers
   // writing to one peer are a whole group apart. An MP: Central counts each MP's constituents (S.turnMp); until it
   // answers, the signature number stands in.
@@ -2748,7 +2767,7 @@ html.dk-open,html.dk-open body{overflow:hidden}
     var greet;
     if (kind === 'peer') greet = peerGreeting(pickPeer().name) + ',';
     else if (kind === 'mp') greet = S.mp ? pick(['Dear ' + S.mp.name + ' MP,', 'Dear ' + S.mp.name + ',']) : 'Dear [your MP],';
-    else greet = pick(['Dear Minister,', 'Dear Alex Davies-Jones,', 'Dear Ms Davies-Jones,']);
+    else greet = 'Dear Lord Lemos,';
     var openers = ['', '', 'I will keep this short.'];
     if (town && kind === 'mp') openers.push('I live in your constituency, at ' + town + '.', 'I am your constituent (' + town + ').', 'A quick note from your constituent at ' + town + '.');
     if (others) openers.push('I am one of ' + others + ' people who have signed the petition on this.',
@@ -2761,7 +2780,7 @@ html.dk-open,html.dk-open body{overflow:hidden}
     }
     var opener = pick(openers), townUsed = !!town && opener.indexOf(town) >= 0;
     var core = pick(CORE), point = p[2];
-    var ask = pick(kind === 'min' ? ASKS : ASKS.concat(ASKS_VOTE));
+    var ask = pick(kind === 'min' ? ASKS_MIN : ASKS.concat(ASKS_VOTE));
     var fwd = pick(kind === 'min' ? FWD_MIN : FWD);
     var brief = pick(BRIEFS) + BRIEF;
     var lead = (opener ? opener + ' ' : '') + core, paras;
@@ -2790,13 +2809,13 @@ html.dk-open,html.dk-open body{overflow:hidden}
     $('minSubj').textContent = shortMail('min').subject;
     $('minMsg').innerHTML = minLetter(true);
     document.querySelectorAll('#pmin .cp-b').forEach(function (b) { b.classList.remove('done'); b.setAttribute('data-l', 'Copy'); b.setAttribute('aria-label', 'Copy'); });
-    track(resumed ? 'min_resumed' : 'min_seen');
+    track(resumed ? 'min_resumed' : 'min_seen', MIN_WHO);
     keepMp('min');
     go('min');
     if (resumed) toast('Welcome back. Your letter is still here, ready to copy.');
   }
-  $('minDone').addEventListener('click', function () { track('min_done'); S.minDone = true; earn('min'); nextMail('min'); });
-  $('minSkip').addEventListener('click', function () { track('min_skip'); nextMail('min'); });
+  $('minDone').addEventListener('click', function () { track('min_done', MIN_WHO); S.minDone = true; earn('min'); nextMail('min'); });
+  $('minSkip').addEventListener('click', function () { track('min_skip', MIN_WHO); nextMail('min'); });
 
   // ---------------------------------------------------------------- rewards: a gold star for every step done
   var RW_TXT = {
