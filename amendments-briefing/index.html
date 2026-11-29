@@ -69,6 +69,16 @@ figure.bill figcaption{font-size:13px;color:var(--muted);font-style:italic;margi
 .amend p{margin:0 0 9px}
 .amend .sub{padding-left:26px}
 .amend .ins{color:var(--navy);font-weight:600}
+  /* Temporary, 29 November 2026 (Marcus): only the amendment is shown while the briefing is
+     rewritten for the new wording. Nothing is deleted. Take the amendment-only class off the body
+     tag and the whole briefing comes back exactly as it was. The PDF link is hidden with the rest
+     on purpose: that file is the old amendment. */
+  body.amendment-only .sheet > *{display:none}
+  body.amendment-only .sheet > #the-amendment,
+  body.amendment-only .sheet > .rewrite-note{display:block}
+  .rewrite-note{margin:34px auto 0;max-width:62ch;padding:18px 20px;border:1px solid var(--rule);
+    border-radius:4px;background:rgba(10,30,80,.04)}
+  .rewrite-note p{margin:0;font-size:15.5px;line-height:1.6;color:var(--muted,#55607a)}
 .amend .amd-cross{font-style:italic;font-weight:600;margin-bottom:11px}
 .amend .amd-name{font-weight:600;letter-spacing:.06em;font-size:13px;color:var(--muted);margin-bottom:12px;text-transform:uppercase}
 .amend .es{margin-top:16px;color:var(--muted)}
@@ -174,7 +184,7 @@ header#nav > span:empty{ display:none; }
 }
 </style>
 </head>
-<body>
+<body class="amendment-only">
 <header id="nav">
   <a class="logo" href="/" aria-label="ExecProsec home"><img src="/_web/brand/logo-nav.png" alt="ExecProsec" width="82" height="45"></a>
   <nav class="nav-links">
@@ -189,7 +199,7 @@ header#nav > span:empty{ display:none; }
 </header>
 
 <div class="hero">
-  <p class="kicker">ExecProsec &nbsp;&middot;&nbsp; Public Office (Accountability) Bill &nbsp;&middot;&nbsp; 25 October 2026</p>
+  <p class="kicker">ExecProsec &nbsp;&middot;&nbsp; Public Office (Accountability) Bill &nbsp;&middot;&nbsp; 29 November 2026</p>
   <h1 class="page-h1">Amendments <span>Briefing</span></h1>
   <div class="intro-rule"></div>
 </div>
@@ -205,28 +215,23 @@ header#nav > span:empty{ display:none; }
 <div class="amend" id="the-amendment"><p class="amd-name">The amendment</p>
 <p class="ins">Schedule 2, page 54, line 24, at end insert—</p>
 <p class="amd-cross">“Politicians and their functions as public officials</p>
-<p>3A (1) “public official” in paragraph 3 also includes a legislator, meaning a member of either House of Parliament, the Scottish Parliament, Senedd Cymru or the Northern Ireland Assembly.</p>
-<p>(2) In this paragraph, “politician” means a legislator, or a mayor or government Minister who is a public official under paragraph 3. A politician is a public official only to the extent of their functions as such under paragraph 3(2), with the safeguards and clarification set out below.</p>
-<p>(3) When determining whether a politician has committed the offence of misleading the public, their functions as such do not include—</p>
-<p class="sub">(a) anything said or done as part of proceedings in either House of Parliament, protected from prosecution under this offence by parliamentary privilege under Article 9 of the Bill of Rights;</p>
-<p class="sub">(b) anything said or done as part of proceedings in the Scottish Parliament, Senedd Cymru or the Northern Ireland Assembly, protected from prosecution under this offence by this paragraph because Article 9 of the Bill of Rights does not apply to those legislatures;</p>
-<p class="sub">(c) political debate or campaigning, including the expression of opinions or beliefs, however controversial or unpopular;</p>
-<p class="sub">(d) making an honest mistake, a promise honestly intended to be kept when made but not fulfilled, or an honest prediction that proves incorrect;</p>
-<p class="sub">(e) solely internal political party administration, without communicating with the public;</p>
-<p class="sub">(f) conduct concerned solely with private or family life;</p>
-<p class="sub">(g) private business or professional work unconnected with public functions or the matters in sub-paragraph (6).</p>
-<p>(4) The exclusions in sub-paragraph (3)(c) and (d) do not apply where the prosecution proves that the politician intended to mislead the public or was reckless as to whether their act would do so.</p>
-<p>(5) For the purposes of the offence of misleading the public, a politician is not a public official in relation to conduct excluded by sub-paragraph (3) and does not commit that offence by engaging in that conduct.</p>
-<p>(6) For the purposes of the offence of misleading the public, and subject to sub-paragraph (3), communicating with the public outside proceedings in those legislatures is one of a politician’s functions as a public official under paragraph 3(2).</p>
-<p>This includes acts intended to mislead the public, or done recklessly as to whether they will do so—</p>
-<p class="sub">(a) to start a war, or otherwise influence decisions about military action;</p>
-<p class="sub">(b) to influence the conduct, campaign or outcome of a referendum held under an enactment;</p>
-<p class="sub">(c) about the causes of disasters or other events involving death or serious injury;</p>
-<p class="sub">(d) about risks to public health or safety;</p>
-<p class="sub">(e) about serious wrongdoing in the exercise of public functions, or the use of public money.</p>
-<p>(7) Communications include those made on television, radio, social media or online, at events, or through journalists.</p>
-<p>(8) For the purposes of section 12(1), a politician is a public official in relation to conduct within sub-paragraph (6) and acts in that capacity.</p>
-<p>(9) In relation to conduct within sub-paragraph (6), psychological harm under section 12(8) includes distress caused to members of the public by that conduct undermining their confidence in the integrity of government or democratic institutions.”</p>
+<p>3A (1) In paragraph 3, “public official” includes a legislator, meaning a member of either House of Parliament, the Scottish Parliament, Senedd Cymru or the Northern Ireland Assembly.</p>
+<p>(2) Section 12 (offence of misleading the public) does not apply to anything said or done by any person, including a legislator, mayor or minister, as part of proceedings—</p>
+<p class="sub">(a) in either House of Parliament, to which Article 9 of the Bill of Rights applies, or</p>
+<p class="sub">(b) in the Scottish Parliament, Senedd Cymru or the Northern Ireland Assembly, to which Article 9 does not extend.</p>
+<p>(3) For the purposes of section 12, a legislator is to be treated as acting in that capacity and exercising their functions as such under paragraph 3(2) if and only if they do an act described in this sub-paragraph. The other requirements of section 12 apply. The act must involve making to the public a statement of fact which the person knows to be false in a material respect. An opinion alone does not qualify. The act must be done—</p>
+<p class="sub">(a) to justify the United Kingdom’s entry into an armed conflict,</p>
+<p class="sub">(b) to influence how people vote in a referendum held under an enactment,</p>
+<p class="sub">(c) to conceal the cause of a person’s injury or death,</p>
+<p class="sub">(d) to deceive the public about how public money was spent where the amount misrepresented was £50 million or more,</p>
+<p class="sub">(e) to mislead the public about measures taken to protect people at risk from a pandemic or other public health emergency, or</p>
+<p class="sub">(f) to conceal a substantial personal or family financial gain, received or expected, from public contracts, funds or resources sought or obtained through the person’s political influence.</p>
+<p>(4) This sub-paragraph applies to a person who is a public official by virtue of holding office as a mayor or as a minister (including a junior minister) in the UK Government or a devolved administration. For the purposes of section 12, such an office-holder who does an act described in sub-paragraph (3) is to be treated as acting in that capacity and exercising the functions of that office under paragraph 3(2). Section 12 may also apply to other acts done in that office outside legislative proceedings.”</p>
+<p class="amd-name" style="margin-top:22px">Member’s explanatory statement</p>
+<p>Applies the offence of misleading the public to all UK legislators for six specified acts outside legislative proceedings only. Brings ministers and mayors under those acts also but their wider liability is preserved. Brings legislators within the duty of candour and assistance.</p>
+</div>
+<div class="rewrite-note">
+<p>The rest of this briefing is being rewritten. The wording above is the current version of our proposed amendment. Everything else that stood on this page was written for an earlier and wider version, and will be back once it matches.</p>
 </div>
 <p class="dl"><a href="/execprosec-democratic-voice-amendment.pdf" download>Download the amendment as a PDF</a></p>
 <h2 class="sec" id="every-objection-answered"><span>Every objection answered</span></h2>
