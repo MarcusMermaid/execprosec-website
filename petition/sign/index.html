@@ -2630,13 +2630,16 @@ html.dk-open,html.dk-open body{overflow:hidden}
       then();
     };
     if (DEMO || !S.sig || !S.key) return local();
+    // if Central is slow (a rush), the page's own list is used after 6 seconds rather than leave the signer waiting
+    var done = false, finish = function () { if (!done) { done = true; local(); } };
+    setTimeout(finish, 6000);
     post('petition/lords', { sig: S.sig, key: S.key }).then(function (d) {
-      if (d && d.ok && d.lords && d.lords.length === 2) {
+      if (!done && d && d.ok && d.lords && d.lords.length === 2) {
         S.lords = d.lords.map(function (p) { return lordFrom(p, p.slot); });
         S.untabled = !!d.untabled;
       }
-      local();
-    }, local);
+      finish();
+    }, finish);
   }
   var LORD_ROLE = { lead: 1 };
   function toPeer2(resumed) { S.lordIdx = 1; toLord(resumed); }
