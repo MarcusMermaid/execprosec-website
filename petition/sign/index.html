@@ -922,6 +922,7 @@ html.dk-open,html.dk-open body{overflow:hidden}
       </div>
       <p class="sub" id="minSub">Copy these into an email from your own address. It goes to her at Parliament and to her own private office at the Ministry of Justice.</p>
       <div class="cp"><span class="cp-l" data-l="To"></span><span class="cp-v" id="minMail"></span><button class="cp-b" type="button" data-copy="minMail" data-l="Copy" aria-label="Copy"></button></div>
+      <p class="mp-hint" id="minOpenP">Addresses will not paste? <a class="link" id="minOpen" href="#">Open an email with all of them filled in</a>, then copy in the message.</p>
       <div class="cp"><span class="cp-l" data-l="Subject"></span><span class="cp-v" id="minSubj"></span><button class="cp-b" type="button" data-copy="minSubj" data-l="Copy" aria-label="Copy"></button></div>
       <div class="cp cp-msg"><span class="cp-l" data-l="Message"></span><span class="cp-v" id="minMsg" tabindex="0"></span><button class="cp-b" type="button" data-copy="minMsg" data-l="Copy" aria-label="Copy"></button></div>
       <p class="mp-hint">Scroll the box to read it all. Copy copies the whole letter. If you leave to paste it, this page keeps it for you.</p>
@@ -2687,7 +2688,7 @@ html.dk-open,html.dk-open body{overflow:hidden}
   var L_LOADED = false;
   function loadArgs(then) {
     var go = function () { L_LOADED = true; then(); };
-    fetch('/petition/sign/lords-args.json?v=2', { cache: 'force-cache' }).then(function (r) { return r.ok ? r.json() : null; })
+    fetch('/petition/sign/lords-args.json?v=3', { cache: 'force-cache' }).then(function (r) { return r.ok ? r.json() : null; })
       .then(function (d) { if (d && d.args && d.args.length === L_ARGS.length) L_ARGS = d.args; go(); }, go);
   }
   var L_ARGS = [["Have I heard this right? You are about to make it a crime for nearly everyone in public life to lie to us, and leave yourselves out. That is the most hypocritical thing I have ever seen a Parliament do.", "You cannot criminalise lying by nearly everybody apart from yourselves and expect anyone to take you seriously. It is staggering hypocrisy.", "I am honestly shocked. This Bill makes lying to the public a crime for almost everyone in public office except the people writing it. The hypocrisy is breathtaking."], ["Under this Bill a nurse who misleads the public commits a crime. A member of the House of Lords who does the same does not. How can you defend that?", "A police officer, a nurse, a council official: all of them will be breaking the law if they lie to the public. Not one peer or MP will be. That is indefensible.", "It will be a crime for a nurse to lie to us, but not for MPs and peers. Read that sentence again and tell me it is fair."], ["If you leave lawmakers out, the public will never forgive you for it. People are angrier about this than you realise.", "Please understand how angry people are. If you exempt yourselves, it will not be forgotten.", "I am disgusted, and I am far from the only one. The public will be incredibly angry if you let this happen."], ["Trust in every parliament in the UK would be hugely damaged by this. Westminster, Holyrood, the Senedd and Stormont would all be outside a law that covers everyone else.", "If this goes through as it stands, trust in all four of the UK's parliaments takes a hammering. You would be doing that to yourselves.", "Nothing would damage public trust in our parliaments more than lawmakers voting to exempt themselves from a law against lying."], ["It would be a complete betrayal and the most hypocritical act in the history of our Parliament.", "Leaving yourselves out would betray everyone who believed this law would finally hold the powerful to account.", "This is meant to be the Hillsborough Law. Using it to carve out an exemption for lawmakers would be a betrayal."], ["Ministers are covered only while they act as ministers. Every single legislator, in all four UK parliaments, is left out completely.", "Do not let anyone tell you politicians are covered. Ministers are covered as ministers. One hundred per cent of legislators, at Westminster and in the devolved parliaments, are not.", "The Government keeps saying politicians are included. They are not. Only ministers, and only in their ministerial role. Every MP, every peer and every devolved lawmaker is outside it."], ["As it stands, the Government of the day is bound by this law and the people scrutinising it are not. Ministers could stand up and tell us to trust only them, because only they are legally required to tell the truth.", "One rule for ministers and no rule for the opposition and backbenches would unbalance our democracy. It gives the public a legal reason to trust the Government and none to trust the people holding it to account.", "Holding only one side to account under criminal law is profoundly unjust. The opposition and backbenchers must be covered too."], ["The public funded {M} to solve exactly this problem, and the work is done. The amendment is already written.", "Members of the public paid for {M} to fix this. {MAc} is ready. All you have to do is table it.", "Thousands of ordinary people funded {M} to do this work. The solution is sitting there, worded and ready."], ["{Mc} and his lawyers have already worded the amendment for you. You do not have to draft a thing.", "The hard part is done. {MAc} was written with lawyers and goes in exactly the right place in the Bill.", "{Mc} has made the solution so easy for you. The wording is finished, checked by lawyers, and in the right form to table."], ["It covers only six acts, such as lying to take the country to war or lying to cover up how someone died. That is the bare minimum.", "{MAc} is tiny. Lawmakers would be caught for six deliberate lies only, including lying about how £50 million or more of public money was spent.", "Six acts. That is all. Lying to win a referendum, lying to hide the cause of a death, lying about pandemic protections, and three more. Nothing else."], ["It protects you. Nothing said in the Commons or the Lords is touched. Proceedings in all four UK parliaments are expressly protected.", "Not one word said in Parliament could be prosecuted under this. The amendment says so on its face, for Westminster and for the devolved parliaments.", "Debate stays free. The amendment applies only to what lawmakers say to the public outside parliamentary proceedings: on TV, on the radio, on social media and at events."], ["Opinions, honest mistakes and broken promises are all safe. Only a statement of fact the lawmaker knows to be false would count.", "Nobody goes to court for an opinion or an honest error. The lawmaker has to know the statement is false.", "An opinion alone does not qualify. A genuine mistake is not a crime. It is only knowing lies on the most serious matters."], ["This lets you say legislators are included while keeping you safe. Political debate is protected. You have nothing to lose by backing it.", "Back it and you can tell the public that lawmakers are included, without opening up ordinary political argument to prosecution. It is the easiest win you will ever be offered.", "You get to include legislators and protect political debate at the same time. I cannot see a single reason to refuse."], ["Who decides what counts as a lie? Not politicians. The Director of Public Prosecutions has to consent, and a jury decides on the evidence.", "Every prosecution needs the DPP's consent, and a jury has to be sure. There is no free-for-all of politically motivated cases.", "Judges and juries have decided questions of dishonesty for centuries. They can decide this too."], ["The Government says lawmakers do not have the information ministers have. You do not need secret information to lie. A lie can be invented from nothing.", "Nobody needs inside information to deceive the public. And lawmakers speak to the public nearly every week of the year.", "The argument that backbenchers lack ministers' information is nonsense. Lying needs no special access, just a willingness to say something false."], ["Being unelected is no reason to be free to lie. Peers make our laws and when they speak, people listen.", "Peers are on television, on the radio and in the papers all the time. Not being elected should not mean being allowed to deceive the public.", "Members of the House of Lords carry immense power and prestige. With that comes a duty to tell the public the truth."], ["Parliament's own rules do not cover lying to the public outside its proceedings. That gap is exactly what this amendment closes.", "Saying Parliament can regulate its own members misses the point. Parliament does not regulate what you say on TV, radio or social media.", "The standards system deals with misleading the House, not misleading the public. Those are different things."], ["The amendment has to be tabled by Thursday 3 December, or there is no vote on Monday 7 December. There is no time left to sit on your hands.", "Thursday 3 December is the deadline for tabling. After that it is too late, and everyone will know who could have acted and did not.", "You have until Thursday 3 December to table it. The vote is on Monday 7 December. History will record what you did."], ["This is not about one party. Regardless of which party is in power, every lawmaker should be under the same law as everyone else.", "It applies equally to every party in every parliament. No side is targeted. Everyone is held to the same standard.", "Regardless of which party is in power, the public deserve a law that holds every lawmaker to the truth."], ["Honest lawmakers have nothing to fear from this. Only the ones who plan to lie should be worried.", "If you tell the public the truth, this amendment will never touch you. So why would anyone oppose it?", "A democracy where honesty is rewarded and deceit is not would attract better people into politics, not fewer."]];
@@ -2707,7 +2708,12 @@ html.dk-open,html.dk-open body{overflow:hidden}
     'I will keep this short.', 'I am writing because I am furious.', 'I signed the petition to include all lawmakers, and I am appalled.'];
   var L_STATUS = ['So far, nobody has tabled an amendment to include lawmakers at Report stage.', 'As I write, not one amendment to include lawmakers has been tabled.',
     'Right now, nobody has tabled an amendment that would include lawmakers.'];
-  var L_JAB = ['Don\'t be stupid.', 'Do not be stupid about this.', 'I cannot believe anyone would be stupid enough to turn this down.'];
+  // 30 Nov 2026: signers asked for the Bill to be named in every letter
+  var L_BILL = ['I am writing about the Public Office (Accountability) Bill, the Hillsborough Law.',
+    'This is about the Hillsborough Law, the Public Office (Accountability) Bill, now in the House of Lords.',
+    'Re: the Public Office (Accountability) Bill (the Hillsborough Law).',
+    'My email is about the Hillsborough Law, the Public Office (Accountability) Bill.',
+    'About the Public Office (Accountability) Bill, known as the Hillsborough Law:'];
   var L_ASK = [
     'Table {MA}, sponsor it, and vote for it on Monday 7 December. Then email Marcus at mjb@execprosec.com to tell him you are doing it.',
     'I want you to table {MA} or put your name to it before Thursday 3 December, vote for it on 7 December, and email {M} at mjb@execprosec.com to say so.',
@@ -2758,10 +2764,11 @@ html.dk-open,html.dk-open body{overflow:hidden}
     var at = r() < 0.6 ? 0 : Math.floor(r() * (others.length + 1));
     var paras = others.slice(0, at).concat([hyp], others.slice(at));
     var open = pick(L_OPEN);
+    var named = /Public Office \(Accountability\)|Hillsborough/.test(paras.join(' '));
+    if (!named) paras.unshift(pick(L_BILL));
     if (open) paras.unshift(open);
     if (S.untabled && r() < 0.5) paras.splice(1 + Math.floor(r() * (paras.length - 1)), 0, pick(L_STATUS));
     var ask = fill(pick(min ? L_ASK_MIN : L_ASK));
-    if (r() < 0.12) ask = pick(L_JAB) + ' ' + ask;
     paras.push(ask);
     var link = r() < 0.15 ? fill(pick(L_NOLINK)) : pick(L_LINKPRE) + lordLink(lordCode(id), r);
     if (r() < 0.5) paras.push(link); else paras[paras.length - 1] += (/[.:]$/.test(paras[paras.length - 1]) ? ' ' : '. ') + link;
@@ -2788,7 +2795,7 @@ html.dk-open,html.dk-open body{overflow:hidden}
   // ---------------------------------------------------------------- 3e: the minister (Marcus, 21 Nov 2026)
   // Her Commons address is the one Parliament publishes; her own Ministry of Justice address is not published, so the
   // department's ministerial correspondence unit (which answered us on 10 Nov 2026) goes alongside it.
-  var MIN_TO = 'alex.daviesjones.mp@parliament.uk, ps.alexdavies-jones@justice.gov.uk';
+  var MIN_TO = 'alex.daviesjones.mp@parliament.uk; ps.alexdavies-jones@justice.gov.uk';
   // ---------------------------------------------------------------- the short emails (Marcus, 25 Nov 2026)
   // Short emails instead of long letters, so a peer, an MP or the minister can read the whole thing in a few seconds.
   // Every email says the same thing at its heart (all lawmakers under the offence of misleading the public and the
@@ -3002,8 +3009,10 @@ html.dk-open,html.dk-open body{overflow:hidden}
   // Lords address is the one the Ministry of Justice put on his diary invitations to us; both private offices too.
   // 30 Nov 2026, Marcus: Gerard.Lemos@ works, and the Bill's managers "have a lot of sway over what happens to the bill.
   // I want them to be inundated with members of the public telling them to include legislators".
-  var MIN_TO4 = 'lemosg@parliament.uk, Gerard.Lemos@justice.gov.uk, ps.gerardlemos@justice.gov.uk, alex.daviesjones.mp@parliament.uk, ' +
-    'ps.alexdavies-jones@justice.gov.uk, Nikki.Jones@justice.gov.uk, Cat.Glover@justice.gov.uk, thomas.blackburn1@cabinetoffice.gov.uk';
+  // 30 Nov 2026: signers on Outlook could not send (it rejects commas between addresses), so semicolons; and her Commons
+  // address is out because it answers 'Pontypridd constituents only'. Her Ministry of Justice private office stays.
+  var MIN_TO4 = 'lemosg@parliament.uk; Gerard.Lemos@justice.gov.uk; ps.gerardlemos@justice.gov.uk; ' +
+    'ps.alexdavies-jones@justice.gov.uk; Nikki.Jones@justice.gov.uk; Cat.Glover@justice.gov.uk; thomas.blackburn1@cabinetoffice.gov.uk';
   // Marcus, 22 Nov 2026: the first minister letter was too polite and did not take on the Government's objections;
   // this one is built on the letter to MPs, answering the Government's lines one by one.
   function toMin(resumed) {
@@ -3018,6 +3027,7 @@ html.dk-open,html.dk-open body{overflow:hidden}
       $('minBack').hidden = $('minBackDot').hidden = false;
     }
     $('minSubj').textContent = LORDS2 ? lordsMail('min').subject : shortMail('min').subject;
+    $('minOpen').href = 'mailto:' + (LORDS2 ? MIN_TO4 : MIN_TO).split('; ').join(',') + '?subject=' + encodeURIComponent($('minSubj').textContent);
     $('minMsg').innerHTML = minLetter(true);
     document.querySelectorAll('#pmin .cp-b').forEach(function (b) { b.classList.remove('done'); b.setAttribute('data-l', 'Copy'); b.setAttribute('aria-label', 'Copy'); });
     track(resumed ? 'min_resumed' : 'min_seen');
@@ -3025,6 +3035,7 @@ html.dk-open,html.dk-open body{overflow:hidden}
     go('min');
     if (resumed) toast('Welcome back. Your letter is still here, ready to copy.');
   }
+  $('minOpen').addEventListener('click', function () { track('min_open'); });
   $('minDone').addEventListener('click', function () { track('min_done'); S.minDone = true; earn('min'); nextMail('min'); });
   $('minSkip').addEventListener('click', function () { track('min_skip'); nextMail('min'); });
 
