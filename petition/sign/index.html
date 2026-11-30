@@ -2650,7 +2650,7 @@ html.dk-open,html.dk-open body{overflow:hidden}
       (S.untabled ? ' So far, nobody has.' : '');
     $('peerFrom').textContent = second ? 'Your second member of the House of Lords is:' : 'We have shared out every member of the House of Lords among our signers. Yours is:';
     $('peerName').textContent = pr.name;
-    $('peerParty').textContent = pr.role ? pr.role + ' on the Bill' : (PARTY_NAME[pr.party] || 'Member of the House of Lords') + (pr.tier === 'spoke' ? '. Spoke on the Bill' : '');
+    $('peerParty').textContent = pr.role ? pr.role + (/lead$/.test(pr.role) ? ' on the Bill' : '') : (PARTY_NAME[pr.party] || 'Member of the House of Lords') + (pr.tier === 'spoke' ? '. Spoke on the Bill' : '');
     $('peerMine').hidden = !pr.about;
     $('peerMine').textContent = 'You are part of a small group of only about ' + fmt(pr.about) + ' people responsible for ' + pr.name +
       '. Each of you sends one email, so if you don\'t send yours, it never arrives.';
@@ -2696,15 +2696,15 @@ html.dk-open,html.dk-open body{overflow:hidden}
   var L_JAB = ['Don\'t be stupid.', 'Do not be stupid about this.', 'I cannot believe anyone would be stupid enough to turn this down.'];
   var L_ASK = [
     'Table {MA}, sponsor it, and vote for it on Monday 7 December. Then email Marcus at mjb@execprosec.com to tell him you are doing it.',
-    'I want you to table it or put your name to it before Thursday 3 December, vote for it on 7 December, and email {M} at mjb@execprosec.com to say so.',
-    'Please table the amendment. If someone else tables it, sponsor it. Then vote for it. And email mjb@execprosec.com to tell Marcus you are on board.',
-    'Do the right thing: table it, sponsor it, vote for it. Then let Marcus Ball know at mjb@execprosec.com.',
-    'Table it. Sign it. Vote for it. Then tell Mr Ball you have, at mjb@execprosec.com.',
-    'Back {MA}: table it or sponsor it by Thursday, vote for it on Monday, and email mjb@execprosec.com so he knows.'];
+    'I want you to table {MA} or put your name to it before Thursday 3 December, vote for it on 7 December, and email {M} at mjb@execprosec.com to say so.',
+    'Please table {MA}. If someone else tables it first, sponsor it. Then vote for it. And email mjb@execprosec.com to tell Marcus you are on board.',
+    'Do the right thing: table {MA}, sponsor it and vote for it. Then let Marcus Ball know at mjb@execprosec.com.',
+    'Table the amendment to include lawmakers. Sign it. Vote for it. Then tell Mr Ball you have, at mjb@execprosec.com.',
+    'Back {MA}: table it or sponsor it by Thursday, vote for it on Monday, and email mjb@execprosec.com so Marcus knows.'];
   var L_ASK_MIN = [
     'Accept {MA} and put it in the Bill. Then email Marcus at mjb@execprosec.com to tell him.',
     'Back {MA}. Table it as a Government amendment or support it at Report, and tell {M} you are doing so at mjb@execprosec.com.',
-    'Stop resisting this. Accept the amendment, and let Mr Ball know at mjb@execprosec.com.',
+    'Stop resisting this. Accept {MA}, and let Mr Ball know at mjb@execprosec.com.',
     'Put {MA} in the Bill before the vote on 7 December, and email mjb@execprosec.com to say you will.'];
   var L_LINKPRE = ['', '', 'Read it here: ', 'The amendment, and every objection answered: ', 'It is all here: ', 'See for yourself: ', 'The full briefing: '];
   var L_NOLINK = ['Search for {MA} on the ExecProsec website.', 'Look up ExecProsec\'s amendments briefing.', 'You can find {MA} on the ExecProsec website.'];
@@ -2751,6 +2751,7 @@ html.dk-open,html.dk-open body{overflow:hidden}
     if (lay < 0.55) body = paras.join('\n\n');
     else if (lay < 0.8) body = paras.reduce(function (acc, p, k) { return k ? acc + pick(['\n\n', '\n', '\n\n\n', ' ', '\n\n']) + p : p; }, '');
     else body = paras.join(' ');
+    if (lay >= 0.8 && !/,$/.test(greet)) greet += ',';
     var text = greet + (lay >= 0.8 && r() < 0.5 ? ' ' : '\n\n') + body + '\n\n' + (sign ? sign + '\n' : '') + who;
     var subj = pick(min ? L_SUBJ_MIN : L_SUBJ);
     return { subject: (pr && pr.prefix ? pr.prefix : '') + subj, text: text };
