@@ -2735,7 +2735,7 @@ html.dk-open,html.dk-open body{overflow:hidden}
     if (open) paras.unshift(open);
     if (S.untabled && r() < 0.5) paras.splice(1 + Math.floor(r() * (paras.length - 1)), 0, pick(L_STATUS));
     var ask = fill(pick(min ? L_ASK_MIN : L_ASK));
-    if (r() < 0.2) ask = pick(L_JAB) + ' ' + ask;
+    if (r() < 0.12) ask = pick(L_JAB) + ' ' + ask;
     paras.push(ask);
     var link = r() < 0.15 ? fill(pick(L_NOLINK)) : pick(L_LINKPRE) + lordLink(lordCode(id), r);
     if (r() < 0.5) paras.push(link); else paras[paras.length - 1] += (/[.:]$/.test(paras[paras.length - 1]) ? ' ' : '. ') + link;
