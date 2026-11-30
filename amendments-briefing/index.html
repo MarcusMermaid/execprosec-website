@@ -487,6 +487,22 @@ header#nav > span:empty{ display:none; }
     if(navigator.sendBeacon){ navigator.sendBeacon(EP,new Blob([b],{type:'text/plain'})); } else { fetch(EP,{method:'POST',headers:{'Content-Type':'text/plain'},body:b,keepalive:true}); } }catch(e){} }
   send('pageview',{});
   window.addEventListener('hashchange',function(){ send('pageview',{}); });
+  // Marcus, 30 Nov 2026: "I want to see how many times members of the House of Lords are clicking and looking at the
+  // amendment." Each peer's emails carry their own ?p= code. 'open' is sent once this page has run in a browser
+  // (link checkers that only fetch the page never run it; automated browsers say so and are marked 'bot'), and 'read'
+  // once it has been on screen for 8 seconds after a scroll, tap or key press.
+  var pc=(location.search.match(/[?&]p=([0-9a-z]{2,6})(?![0-9a-z])/)||[])[1];
+  if(pc){
+    var auto=!!navigator.webdriver, dev=(screen.width||0)+'x'+(screen.height||0);
+    send('lords_link',{label:(auto?'bot ':'open ')+pc,meta:dev});
+    if(!auto){
+      var seen=0,acted=false,done=false;
+      ['scroll','pointerdown','keydown','touchstart'].forEach(function(t){ window.addEventListener(t,function(){ acted=true; },{passive:true,once:true}); });
+      var iv=setInterval(function(){ if(document.visibilityState==='visible') seen++;
+        if(!done&&acted&&seen>=8){ done=true; clearInterval(iv); send('lords_link',{label:'read '+pc,meta:dev}); }
+        if(seen>900) clearInterval(iv); },1000);
+    }
+  }
   document.addEventListener('click',function(e){ var el=e.target&&e.target.closest?e.target.closest('a,button,[role=button],[data-track]'):null; if(!el) return;
     var label=(el.getAttribute('aria-label')||el.getAttribute('data-track')||(el.textContent||'').trim()||el.tagName||'').replace(/\s+/g,' ').slice(0,140);
     var href=el.getAttribute('href')||''; send('click',{label:label,href:href}); },true);
