@@ -2472,7 +2472,10 @@ html.dk-open,html.dk-open body{overflow:hidden}
     S.me = k.me; S.mp = k.mp; S.turnMp = k.turnMp != null ? k.turnMp : null; S.count = Math.max(S.count || 0, k.count || 0); S.sig = k.sig || 0; S.key = k.key || '';
     S.backer = k.backer; S.fundSeen = k.fundSeen; S.paid = k.paid; S.shareSeen = k.shareSeen; S.myNumber = k.myNumber || 0;
     S.abroad = false; S.signed = true; S.peer = k.peer || null; S.peerParty = k.peerParty || 0; S.done = k.done || {}; S.mpDone = !!k.mpDone;
-    S.lords = k.lords || null; S.lordIdx = k.lordIdx || 0; S.untabled = !!k.untabled; if (S.lords) S.peerAsked = true;
+    S.lords = k.lords || null; S.lordIdx = k.lordIdx || 0; S.untabled = !!k.untabled;
+    // a peer taken off the list since (1547: the Lord Chamberlain, who does not vote; Marcus, 1 Dec 2026) is asked for again
+    if (S.lords && S.lords.some(function (l) { return l && [1547].indexOf(+l.id) >= 0; })) S.lords = null;
+    if (S.lords) S.peerAsked = true;
     updateSticky();
     document.querySelectorAll('.me-first').forEach(function (el) { el.textContent = S.me.first; });
     if (k.step === 'min') toMin(true); else if (k.step === 'mp') toMp(true); else if (k.step === 'peer2') toPeer2(true); else toPeer(true);
