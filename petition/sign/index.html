@@ -71,6 +71,16 @@ a{color:inherit}
 /* the running count at the top, for half of visitors (Marcus, 21 Nov 2026) */
 .sigtop{display:flex;align-items:center;gap:9px;margin:0 0 12px;font-size:14.5px;line-height:1.2;color:var(--ink)}
 .sigtop[hidden]{display:none}
+.goaltop{margin:14px 0 2px}
+.goaltop[hidden]{display:none}
+.goaltop .gt-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:14px;color:var(--muted)}
+.goaltop .gt-head b{color:var(--ink);font-variant-numeric:tabular-nums}
+.goaltop #goalTopN{font:400 28px/1 var(--f-display);color:var(--navy)}
+.goaltop .gt-bar{position:relative;height:12px;background:#e4dfcf;border-radius:99px;margin:8px 0 7px;overflow:hidden}
+.goaltop .gt-bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),#e39a43);border-radius:99px;transition:width 1.2s cubic-bezier(.2,.7,.2,1)}
+.goaltop .gt-sub{margin:0;font-size:14px;color:var(--ink)}
+.goaltop .gt-sub b{font-variant-numeric:tabular-nums}
+@media(prefers-reduced-motion:reduce){.goaltop .gt-bar i{transition:none}}
 .sigtop b{font:400 30px/1 var(--f-display);color:var(--navy);font-variant-numeric:tabular-nums;letter-spacing:.005em}
 .sigtop .sdot{width:9px;height:9px;border-radius:50%;background:#2fa36b;flex:0 0 9px;box-shadow:0 0 0 0 rgba(47,163,107,.6);animation:sdot 1.6s infinite}
 .sigtop b.tick{animation:stick .5s ease-out}
@@ -718,6 +728,7 @@ html.dk-open,html.dk-open body{overflow:hidden}
       <p class="kicker">Petition to Press &amp; Parliament</p>
       <h1>Include all lawmakers under the <em>Hillsborough&nbsp;Law</em></h1>
       <p class="explain-fast">Parliament is about to make lying to the public a crime for ministers, police, nurses and civil servants, but not for MPs and peers themselves. Sign to put them under their own law.</p>
+      <div class="goaltop" id="goalTop" hidden><div class="gt-head"><span><b id="goalTopN">&nbsp;</b> signed</span><span>Target <b>100,000</b></span></div><div class="gt-bar" role="progressbar" aria-label="Signatures towards 100,000" aria-valuemin="0" aria-valuemax="100000" id="goalTopBar"><i id="goalTopFill"></i></div><p class="gt-sub" id="goalTopSub"></p></div>
     </div>
     <div class="meter" id="proof">
       <div class="live" id="live" aria-live="off" hidden><span class="dot" aria-hidden="true"></span><span id="tickTxt"></span></div>
@@ -1431,9 +1442,21 @@ html.dk-open,html.dk-open body{overflow:hidden}
       sigTimer = setTimeout(step, Math.max(450, Math.min(6000, 28000 / (S.count - sigShown + 1))));
     })();
   }
+  // Marcus, 1 Dec 2026: the bar towards 100,000 sits at the top of the form, under the headline,
+  // where everyone sees it before signing (the old meter lower down stays hidden).
+  function goalTop() {
+    var c = S.count, G = 100000;
+    if (!countShown(c)) return;
+    $('goalTop').hidden = false;
+    $('goalTopN').textContent = fmt(c);
+    $('goalTopFill').style.width = Math.min(100, c / G * 100).toFixed(2) + '%';
+    $('goalTopBar').setAttribute('aria-valuenow', Math.min(c, G));
+    $('goalTopSub').innerHTML = c < G ? 'Only <b>' + fmt(G - c) + '</b> more to reach 100,000. Help us get there.' : '<b>We passed 100,000.</b> Thank you.';
+  }
   function renderMeter(animate) {
     sigTop();
-    var quiet = !countShown(S.count);
+    goalTop();
+    var quiet = true;
     document.querySelector('.m-top').hidden = quiet;
     $('bar').hidden = quiet;
     $('meterSub').hidden = quiet;
