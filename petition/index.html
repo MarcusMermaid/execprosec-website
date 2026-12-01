@@ -600,6 +600,17 @@ body.ticker-on .foot{padding-bottom:90px}
 .hero-text .ht-total{background:none;padding:0 0 16px;margin:0 0 16px;border-bottom:1px solid var(--line-navy)}
 .hero-text .ht-total b{display:block;font:400 clamp(56px,7vw,92px)/.95 var(--f-display);color:var(--gold);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
 .hero-text .ht-total span{display:block;margin-top:6px;font-size:16px;color:var(--on-navy)}
+/* the bar towards 100,000 (Marcus, 1 Dec 2026): people sign to top it up */
+.hero-text .ht-total.has-goal{border-bottom:0;padding-bottom:0;margin-bottom:0}
+.goal100{margin:14px 0 16px;padding-bottom:16px;border-bottom:1px solid var(--line-navy)}
+.goal100[hidden]{display:none}
+.goal100 .g-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:14px;color:var(--on-navy);margin-bottom:8px}
+.goal100 .g-head b{color:#fff;font-variant-numeric:tabular-nums}
+.goal100 .g-bar{position:relative;height:14px;border-radius:99px;background:rgba(255,255,255,.14);overflow:hidden}
+.goal100 .g-bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--gold),#e39a43);transition:width 1.2s cubic-bezier(.2,.7,.2,1)}
+.goal100 p{margin:9px 0 0;font-size:15px;color:var(--on-navy)}
+.goal100 p b{color:var(--gold);font-variant-numeric:tabular-nums}
+@media(prefers-reduced-motion:reduce){.goal100 .g-bar i{transition:none}}
 .hero-text .today-data{margin:0 0 18px}
 .hero-text .counters.four{grid-template-columns:1fr 1fr}
 .hero-text .counter{padding:16px 16px 14px}
@@ -681,7 +692,8 @@ body.ticker-on .foot{padding-bottom:90px}
       <p class="live"><span class="dot"></span><span id="updated">Today’s results from the petition</span></p>
       <div class="lf-m"><p class="lf-body lf-stmt">End the carve-out for lawmakers (MPs, peers, MSPs, MSs and MLAs) from the duty of candour and the offence of misleading the public in the <a href="https://bills.parliament.uk/bills/4019" target="_blank" rel="noopener">Public Office (Accountability) Bill</a>,<sup><a href="https://bills.parliament.uk/publications/68275/documents/8957#sched_2__para_2__subpara_4__intro" target="_blank" rel="noopener" title="Source 1">1</a></sup> for reckless or intentionally deceitful acts outside the proceedings of their parliaments:<sup><a href="https://www.legislation.gov.uk/aep/WillandMarSess2/1/2/introduction" target="_blank" rel="noopener" title="Source 2">2</a></sup> on TV and radio, on social media, at events, etc.</p>
       <p class="lf-body"><b>Parliament votes on this on 7&nbsp;December.</b></p></div>
-      <div class="ht-total counter"><b data-t="signers">&nbsp;</b><span>people have signed so far, each confirmed by email</span></div>
+      <div class="ht-total counter has-goal"><b data-t="signers">&nbsp;</b><span>people have signed so far, each confirmed by email</span></div>
+      <div class="goal100" id="goal100" hidden><div class="g-head"><span>Our target</span><b>100,000</b></div><div class="g-bar" role="progressbar" aria-label="Signatures towards 100,000" aria-valuemin="0" aria-valuemax="100000" id="g100"><i id="g100bar"></i></div><p id="g100txt"></p></div>
       <div class="today-data" id="todayData">
       <div class="td-head"><span class="k"><span class="dot"></span><span id="tdLabel">The count so far</span></span><span class="td-note" id="tdNote">&nbsp;</span></div>
       <div class="bigtotal">
@@ -2285,6 +2297,27 @@ body.ticker-on .foot{padding-bottom:90px}
   fetch(API, {cache: 'no-store'}).then(function(r){ return r.ok ? r.json() : null; })
     .then(function(D){ clearTimeout(timer); go(D && D.ok ? D : SNAP); })
     .catch(function(){ clearTimeout(timer); if (SNAP) go(SNAP); });
+})();
+</script>
+<script>
+/* the bar towards 100,000 follows the running total, whatever updates it (Marcus, 1 Dec 2026) */
+(function(){
+  var el = document.querySelector('[data-t="signers"]'), box = document.getElementById('goal100');
+  if (!el || !box) return;
+  var GOAL = 100000;
+  function draw(){
+    var n = parseInt((el.textContent || '').replace(/[^0-9]/g, ''), 10);
+    if (!(n >= 10000)) return;
+    box.hidden = false;
+    var pct = Math.min(100, n / GOAL * 100);
+    document.getElementById('g100bar').style.width = pct.toFixed(2) + '%';
+    document.getElementById('g100').setAttribute('aria-valuenow', Math.min(n, GOAL));
+    document.getElementById('g100txt').innerHTML = n < GOAL
+      ? 'Only <b>' + (GOAL - n).toLocaleString('en-GB') + '</b> more to reach 100,000. Help us get there.'
+      : '<b>We passed 100,000.</b> Thank you.';
+  }
+  new MutationObserver(draw).observe(el, {childList: true, characterData: true, subtree: true});
+  draw();
 })();
 </script>
 </body>

@@ -1412,7 +1412,8 @@ html.dk-open,html.dk-open body{overflow:hidden}
   }
   // No page shows the running count. Tested 28 to 31 October against showing it: showing it was
   // very slightly worse, so the feed of people signing carries the momentum instead.
-  function countShown(n) { return false; }
+  // Marcus, 1 Dec 2026, close to 100,000: show the bar towards 100,000 so people sign to top it up.
+  function countShown(n) { return n >= 10000; }
   // The count at the top (the count side of the 21 Nov test): the confirmed total, exact, and it goes
   // up one at a time as people sign, spread over the 30 seconds until Central's next count.
   var sigShown = 0, sigTimer = 0;
@@ -1444,7 +1445,7 @@ html.dk-open,html.dk-open body{overflow:hidden}
     $('bar').setAttribute('aria-valuemax', t);
     $('bar').setAttribute('aria-valuenow', c);
     $('meterSub').innerHTML = (passed ? '<span class="m-won">' + fmt(passed) + ' passed.</span> ' : '') +
-      '<b>' + fmt(t - c) + '</b> more to reach ' + fmt(t) + '.';
+      'Only <b>' + fmt(t - c) + '</b> more to reach ' + fmt(t) + '. Help us get there.';
     if (!animate || reduced) { $('countN').textContent = fmt(c); return; }
     var from = Math.max(0, Math.round(c * 0.9)), t0 = performance.now();
     (function frame(now) {
