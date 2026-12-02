@@ -49,21 +49,28 @@
 # 302, never 301, or phones remember the old place. To give one advert's visitors a different version of
 # the page, point its line at that version and add a version name to its tag after a dot (?ref=qr-tube1.b),
 # so the versions are counted apart.
+# tube1: Westminster D12 screen, District and Circle line eastbound platform
 /tube1 /petition/?ref=qr-tube1 302
 /tube1/ /petition/?ref=qr-tube1 302
+# tube2: Westminster D12 screen, ticket hall
 /tube2 /petition/?ref=qr-tube2 302
 /tube2/ /petition/?ref=qr-tube2 302
+# tube3: Westminster D6 screen, ticket hall
 /tube3 /petition/?ref=qr-tube3 302
 /tube3/ /petition/?ref=qr-tube3 302
+# tube4 to tube6: spare, on no advert
 /tube4 /petition/?ref=qr-tube4 302
 /tube4/ /petition/?ref=qr-tube4 302
 /tube5 /petition/?ref=qr-tube5 302
 /tube5/ /petition/?ref=qr-tube5 302
 /tube6 /petition/?ref=qr-tube6 302
 /tube6/ /petition/?ref=qr-tube6 302
+# van1: AdVan side A
 /van1 /petition/?ref=qr-van1 302
 /van1/ /petition/?ref=qr-van1 302
+# van2: AdVan side B
 /van2 /petition/?ref=qr-van2 302
 /van2/ /petition/?ref=qr-van2 302
+# van3: AdVan back
 /van3 /petition/?ref=qr-van3 302
 /van3/ /petition/?ref=qr-van3 302
