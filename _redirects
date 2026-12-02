@@ -43,3 +43,27 @@
 # 10 Nov 2026: What the public think became the petition page itself.
 /what-the-public-think /petition/ 301
 /what-the-public-think/ /petition/ 301
+# 2 Dec 2026 (Marcus): the QR codes on the Underground and van adverts. Each advert has its own link, so
+# Central counts each one apart (qr_adverts_report: scans, signatures, lawmaker emails, money). The QR codes
+# print these links and can never change, so change where an advert goes by editing its line here. Always
+# 302, never 301, or phones remember the old place. To give one advert's visitors a different version of
+# the page, point its line at that version and add a version name to its tag after a dot (?ref=qr-tube1.b),
+# so the versions are counted apart.
+/tube1 /petition/?ref=qr-tube1 302
+/tube1/ /petition/?ref=qr-tube1 302
+/tube2 /petition/?ref=qr-tube2 302
+/tube2/ /petition/?ref=qr-tube2 302
+/tube3 /petition/?ref=qr-tube3 302
+/tube3/ /petition/?ref=qr-tube3 302
+/tube4 /petition/?ref=qr-tube4 302
+/tube4/ /petition/?ref=qr-tube4 302
+/tube5 /petition/?ref=qr-tube5 302
+/tube5/ /petition/?ref=qr-tube5 302
+/tube6 /petition/?ref=qr-tube6 302
+/tube6/ /petition/?ref=qr-tube6 302
+/van1 /petition/?ref=qr-van1 302
+/van1/ /petition/?ref=qr-van1 302
+/van2 /petition/?ref=qr-van2 302
+/van2/ /petition/?ref=qr-van2 302
+/van3 /petition/?ref=qr-van3 302
+/van3/ /petition/?ref=qr-van3 302
