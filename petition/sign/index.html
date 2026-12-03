@@ -832,9 +832,9 @@ html.dk-open,html.dk-open body{overflow:hidden}
       <button type="button" class="gv-arr prev" id="gvPrev" aria-label="Previous" hidden>&lsaquo;</button>
       <button type="button" class="gv-arr next" id="gvNext" aria-label="Next">&rsaquo;</button>
       <div class="gv-grid" id="gvGrid">
-        <div class="gv-it poster"><img src="/_web/pitch/tube-poster.webp" alt="Our poster: politicians are making lying to the public criminally illegal for nearly every official apart from themselves" decoding="async" draggable="false"><div class="gv-tx"><span class="gv-tag done">Booked</span>Our poster at Westminster station, where MPs and peers pass, 30 Nov to 13 Dec.</div></div>
-        <div class="gv-it"><img src="/_web/pitch/letters.webp" alt="Mock-up: envelopes addressed to the House of Commons and the House of Lords, with our leaflet" decoding="async" draggable="false"><div class="gv-tx"><span class="gv-tag">Next</span>A letter on the desk of every MP and peer before they vote.</div></div>
-        <div class="gv-it"><div class="gv-soc"><b style="font-size:22px">Borkowski PR</b><span>PR company</span></div><div class="gv-tx"><span class="gv-tag done">Booked</span>The PR company Borkowski PR, to make the story bigger before the vote.</div></div>
+        <div class="gv-it poster"><img src="/_web/pitch/tube-poster.webp" alt="Our poster: politicians are making lying to the public criminally illegal for nearly every official apart from themselves" decoding="async" draggable="false"><div class="gv-tx"><span class="gv-tag done">Booked</span>Posters and advertisements at Westminster Tube station and an ad screen van.</div></div>
+        <div class="gv-it"><div class="gv-soc"><b style="font-size:22px">PR company</b><span>Public relations</span></div><div class="gv-tx"><span class="gv-tag done">Booked</span>Public relations company engaged.</div></div>
+        <div class="gv-it"><div class="gv-soc"><b style="font-size:22px">National press</b><span>The weekend before the vote</span></div><div class="gv-tx"><span class="gv-tag done">Confirmed</span>National press coverage confirmed for the weekend before the vote.</div></div>
         <div class="gv-it"><div class="gv-soc"><b id="gvFollow">100,000+</b><span>followers on our social media</span><span class="up" id="gvWeek"></span></div><div class="gv-tx"><span class="gv-tag">Growing fast</span><span id="gvViews">Millions of views.</span> Adverts put our videos in front of millions more.</div></div>
       </div>
       </div>
@@ -858,7 +858,7 @@ html.dk-open,html.dk-open body{overflow:hidden}
     <div class="panel" id="pchoice" hidden>
       <h2 id="choiceH">Three ways to help win the vote.</h2>
       <p class="sub" id="choiceS">Choose any of them, or do all three. Each makes a real difference.</p>
-      <button class="way way-fund" type="button" id="wayFund"><b>Fund the campaign</b><span>We've booked the PR company Borkowski PR to make the story bigger. Help pay for it, and for billboards and a rally on the day of the vote. Monthly or one-off, from £10.</span></button>
+      <button class="way way-fund" type="button" id="wayFund"><b>Fund the campaign</b><span>We've engaged a public relations company to make the story bigger. Help pay for it, and for billboards and a rally on the day of the vote. Monthly or one-off, from £10.</span></button>
       <button class="way way-mp" type="button" id="wayMp"><img id="wayMpPhoto" alt="" hidden><span><b id="wayMpTitle">Email your MP</b><span class="way-from" id="wayMpFrom" hidden></span><span>About two minutes, from your own email address. We've written it for you.</span></span></button>
       <button class="way way-share" type="button" id="wayShare"><b>Share the petition</b><span>Copy the link and paste it wherever you talk to people. Every share brings more signatures.</span></button>
       <p class="alt"><button class="link" type="button" id="choiceSkip">No thanks, I'm done. My signature is counted.</button></p>
@@ -954,7 +954,7 @@ html.dk-open,html.dk-open body{overflow:hidden}
       <h2 class="no-pitch">Make sure Parliament knows we're watching.</h2>
       <p class="sub no-pitch">The vote is on 7 December. Your money puts this campaign in front of millions more people before then, so every MP and peer knows the public is watching.</p>
       <ul class="proof no-pitch"><li>Debated in both Houses of Parliament</li><li>Covered by the BBC, ITV, Sky, the Telegraph and the Express</li><li>Our videos have been watched millions of times on our social media channels</li></ul>
-      <p class="sub no-pitch">We've booked the PR company Borkowski PR to make the story bigger. Your money helps pay for it, and for billboards and other adverts.</p>
+      <p class="sub no-pitch">We've engaged a public relations company to make the story bigger. Your money helps pay for it, and for billboards and other adverts.</p>
       <fieldset>
         <legend id="fundLegend">Back the campaign every month</legend>
         <div class="opts freq" role="radiogroup" aria-label="How often">
@@ -3291,7 +3291,7 @@ html.dk-open,html.dk-open body{overflow:hidden}
         $('doneH').textContent = once ? 'Thank you' + (S.me.first ? ', ' + S.me.first : '') + '. Your contribution is with us.'
           : 'Congratulations' + (S.me.first ? ', ' + S.me.first : '') + '. You\'re now funding us monthly.';
         $('doneS').textContent = 'You\'re part of this fight now. ' + (once ? (amt ? 'Your ' + amt : 'Your contribution') : (amt ? 'Your ' + amt + ' a month' : 'Your monthly backing')) +
-          ' pays for the PR company Borkowski PR to make the story bigger, and for the billboards and the rally that make sure Parliament knows we\'re watching. ' +
+          ' pays for the public relations company making the story bigger, and for the billboards and the rally that make sure Parliament knows we\'re watching. ' +
           (pending ? (once ? 'Your Direct Debit payment leaves your account in a few working days. '
             : 'Your Direct Debit is set up: the first payment leaves your account in a few working days, then every month. ') : '') +
           (once ? 'Stripe has emailed your receipt.' : 'Stripe has emailed your receipt, with a link to change or stop it any time.');
@@ -3342,11 +3342,11 @@ html.dk-open,html.dk-open body{overflow:hidden}
   }
   var MONEY_SLIDES =
     '<div class="gv-it poster"><img src="/_web/pitch/tube-poster.webp" alt="Our poster: politicians are making lying to the public criminally illegal for nearly every official apart from themselves" decoding="async" draggable="false">'
-    + '<div class="gv-tx"><span class="gv-tag done">Booked</span>Our poster at Westminster station, where MPs and peers pass, 30 Nov to 13 Dec.</div></div>'
-    + '<div class="gv-it"><div class="gv-soc gv-press"><b>Borkowski PR</b><span class="pr-line">Interviews · Press releases · News stories</span></div>'
-    + '<div class="gv-tx"><span class="gv-tag done">Booked</span>The PR company Borkowski PR, to get our campaign into the national press before the vote: interviews, press releases and news stories.</div></div>'
-    + '<div class="gv-it"><img src="/_web/pitch/letters.webp" alt="Mock-up: envelopes addressed to the House of Commons and the House of Lords, with our leaflet" decoding="async" draggable="false">'
-    + '<div class="gv-tx"><span class="gv-tag">Next</span>A leaflet sent to the address of every MP and peer before they vote.</div></div>'
+    + '<div class="gv-tx"><span class="gv-tag done">Booked</span>Posters and advertisements at Westminster Tube station and an ad screen van.</div></div>'
+    + '<div class="gv-it"><div class="gv-soc gv-press"><b>PR company</b><span class="pr-line">Public relations</span></div>'
+    + '<div class="gv-tx"><span class="gv-tag done">Booked</span>Public relations company engaged.</div></div>'
+    + '<div class="gv-it"><div class="gv-soc gv-press"><b>National press</b><span class="pr-line">The weekend before the vote</span></div>'
+    + '<div class="gv-tx"><span class="gv-tag done">Confirmed</span>National press coverage confirmed for the weekend before the vote.</div></div>'
     + '<div class="gv-it"><div class="gv-soc"><b id="gvFollow">137,000+</b><span>followers on our social media</span><span class="up" id="gvWeek" hidden></span><span class="eng" id="gvEng">Millions of views of our videos.</span></div>'
     + '<div class="gv-tx"><span class="gv-tag prog">In progress</span><span id="gvViews" hidden></span>Making our social media videos. Your money funds more of them, to make this campaign as big as possible.</div></div>';
   // ---------------------------------------------------------------- /fund/: the pitch (Marcus, 25 Nov 2026)
@@ -3427,7 +3427,7 @@ html.dk-open,html.dk-open body{overflow:hidden}
     var ad = dkAd(), tr = $('dkTrack'), ask = $('dkAsk');
     S.deck = true;
     document.documentElement.classList.add('fund3');
-    var cards = [{ src: 'cover-' + ad, alt: DK_COVER[ad] }].concat(DK_CARDS.map(function (t, k) { return { src: 'fp-' + (k + 1), alt: t }; }));
+    var cards = [{ src: 'cover-' + ad, alt: DK_COVER[ad] }].concat(DK_CARDS.map(function (t, k) { return { src: 'fp-' + (k + 1), alt: t }; }).filter(function (c) { return c.src !== 'fp-9'; }))   // no leaflet (Marcus, 3 Dec 2026);
     [].slice.call(tr.querySelectorAll('.dk-card')).forEach(function (s) { tr.removeChild(s); });
     cards.forEach(function (c) {
       var s = document.createElement('div'), im = document.createElement('img');
