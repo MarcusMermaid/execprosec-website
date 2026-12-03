@@ -3427,7 +3427,7 @@ html.dk-open,html.dk-open body{overflow:hidden}
     var ad = dkAd(), tr = $('dkTrack'), ask = $('dkAsk');
     S.deck = true;
     document.documentElement.classList.add('fund3');
-    var cards = [{ src: 'cover-' + ad, alt: DK_COVER[ad] }].concat(DK_CARDS.map(function (t, k) { return { src: 'fp-' + (k + 1), alt: t }; }).filter(function (c) { return c.src !== 'fp-9'; }))   // no leaflet (Marcus, 3 Dec 2026);
+    var cards = [{ src: 'cover-' + ad, alt: DK_COVER[ad] }].concat(DK_CARDS.map(function (t, k) { return { src: 'fp-' + (k + 1), alt: t }; }).filter(function (c) { return c.src !== 'fp-9'; }));   // no leaflet (Marcus, 3 Dec 2026)
     [].slice.call(tr.querySelectorAll('.dk-card')).forEach(function (s) { tr.removeChild(s); });
     cards.forEach(function (c) {
       var s = document.createElement('div'), im = document.createElement('img');
