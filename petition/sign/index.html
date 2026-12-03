@@ -385,6 +385,8 @@ legend{padding:0;margin:0 0 8px;font-size:14px;font-weight:600;line-height:1.4;c
 .ok-kick{display:flex;align-items:center;gap:8px;margin:0 0 10px;font-size:12.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--ok,#1d7a46)}
 .ok-kick i{flex:0 0 20px;width:20px;height:20px;border-radius:50%;background:var(--ok,#1d7a46);color:#fff;font-style:normal;font-size:12px;line-height:20px;text-align:center;letter-spacing:0}
 .gv{background:var(--navy);color:#fff;border-radius:8px;margin:0 -6px;padding:18px 16px 16px}
+.pause-note{margin:0 0 14px;padding:11px 13px;border-radius:8px;background:#fff6e0;border:1px solid #e9cf8f;color:#3a2a00;font-size:15px;line-height:1.45;text-align:left}
+.gv .pause-note{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.28);color:#fff}
 .gv .ok-kick{color:var(--gold)}.gv .ok-kick i{background:var(--gold);color:var(--navy)}
 .gv h2{font:400 clamp(25px,6.6vw,31px)/1.08 var(--f-display);color:#fff;margin:0 0 8px;text-wrap:balance}
 .gv h2 em{font-style:normal;color:var(--gold)}
@@ -823,6 +825,7 @@ html.dk-open,html.dk-open body{overflow:hidden}
     <div class="panel" id="ppitch" hidden>
      <div class="gv">
       <p class="ok-kick" id="gvOk"><i aria-hidden="true">✓</i><span id="gvOkTxt">Signature confirmed</span></p>
+      <p class="pause-note" id="gvPause" hidden><b>Emails to lawmakers are temporarily paused</b> while the campaign’s details on the amendments develop. We will email you about sending them later, once the situation is clearer.</p>
       <h2 id="gvH">The vote is on <em>7 December</em>. Help us win it.</h2>
       <p class="gv-lead" id="gvLead"><span class="gv-days" id="gvDays">17 days</span> left to make every MP and peer see the public is watching. <b>Your money pays for:</b></p>
       <div class="gv-wrap">
@@ -863,6 +866,7 @@ html.dk-open,html.dk-open body{overflow:hidden}
 
     <!-- 3b: share the link -->
     <div class="panel" id="pshare" hidden>
+      <p class="pause-note" id="shPause" hidden><b>Emails to lawmakers are temporarily paused</b> while the campaign’s details on the amendments develop. We will email you about sending them later, once the situation is clearer.</p>
       <h2>Share the petition.</h2>
       <p class="sub">Paste the link wherever you talk to people: WhatsApp, Facebook, Instagram, X, email or a group chat.</p>
       <span class="share-link" id="shareLink">https://execprosec.org/petition/?ref=share</span>
@@ -982,6 +986,7 @@ html.dk-open,html.dk-open body{overflow:hidden}
       <div class="donebig" id="doneTick" aria-hidden="true" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
       <h2 id="doneH">Thank you, <span class="me-first"></span>.</h2>
       <p class="sub" id="doneS"></p>
+      <p class="pause-note" id="donePause" hidden><b>Emails to lawmakers are temporarily paused</b> while the campaign’s details on the amendments develop. We will email you about sending them later, once the situation is clearer.</p>
       <p class="sub" id="doneNext" hidden><b>Next, add your name to our petition.</b> It takes 30 seconds.</p>
       <button class="btn" type="button" id="doneSign" hidden>Sign our petition</button>
       <a class="btn" id="doneSee" href="/petition/" style="text-decoration:none;padding:14px 18px;line-height:1.3;height:auto" hidden>Done. Now show me the data from everyone who has signed</a>
@@ -1353,7 +1358,11 @@ html.dk-open,html.dk-open body{overflow:hidden}
   // Marcus, 30 Nov 2026 (PREVIEW ONLY): "We're not going to be asking signers to email an MP. We're going to be asking
   // them to email one Lord, and then another Lord, and then the ministers. And then ask for money."
   var LORDS2 = true;
+  // Marcus, 3 Dec 2026: "We need to stop the emails being sent out from the petition. We need to pause it." No email
+  // step is shown; signers see the pause note and the money ask. Set MAIL_PAUSED to false to bring the emails back.
+  var MAIL_PAUSED = true;
   function mailSeq() {
+    if (MAIL_PAUSED) return [];
     var q = MAILS === 'e1' ? ['peer'] : MAILS === 'e2' ? ['peer', 'mp'] : ['peer', 'mp', 'min'];
     if (PEER_PAUSED) q = q.filter(function (k) { return k !== 'peer'; });
     if (LORDS2) q = ['peer', 'peer2', 'min'];
@@ -2250,14 +2259,14 @@ html.dk-open,html.dk-open body{overflow:hidden}
   // a row will often do one when they can pick. Whichever they choose, the other is offered after.
   function toChoice() {
     var mp = S.mp;
-    $('wayMp').hidden = !!S.abroad;                     // no MP to write to from abroad
+    $('wayMp').hidden = !!S.abroad || MAIL_PAUSED;                     // no MP to write to from abroad
     $('wayMpTitle').textContent = mp ? 'Email ' + mp.name + ' MP' : 'Email your MP';
     // most people don't know who their MP is: say where the name comes from
     $('wayMpFrom').textContent = mp && S.me && S.me.pc ? '(Your MP, found from your postcode ' + S.me.pc + ')' : '';
     $('wayMpFrom').hidden = !(mp && S.me && S.me.pc);
     if (mp && mp.photo) { $('wayMpPhoto').src = mp.photo; $('wayMpPhoto').hidden = false; } else $('wayMpPhoto').hidden = true;
     $('wayFund').hidden = !!S.fundSeen;
-    var ways = (S.fundSeen ? 0 : 1) + (S.abroad ? 0 : 1) + 1;
+    var ways = (S.fundSeen ? 0 : 1) + (S.abroad || MAIL_PAUSED ? 0 : 1) + 1;
     $('choiceH').textContent = ways === 3 ? 'Three ways to help win the vote.' : ways === 2 ? 'Two more ways to help win the vote.' : 'One more way to help win the vote.';
     $('choiceS').textContent = ways === 3 ? 'Choose any of them, or do all three. Each makes a real difference.' : ways === 2 ? 'Choose either, or do both. Each makes a real difference.' : 'It takes a few seconds and brings more signatures.';
     track('choice_seen');
@@ -2276,7 +2285,8 @@ html.dk-open,html.dk-open body{overflow:hidden}
   var VOTE = Date.UTC(2026, 11, 7);
   function toPitch() {
     S.pitchSeen = true;
-    $('ptBack').hidden = !(LORDS2 && !MONEY);
+    $('ptBack').hidden = !(LORDS2 && !MONEY) || MAIL_PAUSED;
+    $('gvPause').hidden = !MAIL_PAUSED;
     setTimeout(function () { if (window.gvEnds) gvEnds(); }, 60);
     var days = Math.max(1, Math.ceil((VOTE - Date.now()) / 864e5));
     $('gvDays').textContent = days === 1 ? '1 day' : days + ' days';
@@ -2376,6 +2386,7 @@ html.dk-open,html.dk-open body{overflow:hidden}
   // ---------------------------------------------------------------- sharing: just the link to copy
   function toShare() {
     S.shareSeen = true;
+    $('shPause').hidden = !(MAIL_PAUSED && !S.pitchSeen);
     track('share_seen');
     go('s');
   }
@@ -2482,6 +2493,7 @@ html.dk-open,html.dk-open body{overflow:hidden}
     return true;
   }
   function toMp(resumed) {
+    if (MAIL_PAUSED) return nextMail('');
     if (S.abroad) { nextMail('mp'); return; }
     $('mpOk').hidden = true;
     $('mpOkTxt').textContent = S.okTxt || '';
@@ -2591,6 +2603,7 @@ html.dk-open,html.dk-open body{overflow:hidden}
   });
   $('peerSkip0').addEventListener('click', function () { track('peer_skip'); nextMail('peer'); });
   function toPeer(resumed) {
+    if (MAIL_PAUSED) return nextMail('');
     if (LORDS2) { S.lordIdx = 0; return toLord(resumed); }
     if (PEER_PAUSED) return nextMail('peer');   // straight on to the next email
     $('peerOk').hidden = !S.okTxt || !!resumed || !!S.peerOkShown;
@@ -2674,6 +2687,7 @@ html.dk-open,html.dk-open body{overflow:hidden}
   $('minBack').addEventListener('click', function () { track('min_back'); toPeer2(); });
   $('ptBack').addEventListener('click', function () { track('pitch_back'); dropCard(); toMin(); });
   function toLord(resumed) {
+    if (MAIL_PAUSED) return nextMail('');
     if (!S.lords) return getLords(function () { toLord(resumed); });
     if (!L_LOADED) return loadArgs(function () { toLord(resumed); });
     var pr = pickPeer(), second = !!S.lordIdx;
@@ -3012,6 +3026,7 @@ html.dk-open,html.dk-open body{overflow:hidden}
   // Marcus, 22 Nov 2026: the first minister letter was too polite and did not take on the Government's objections;
   // this one is built on the letter to MPs, answering the Government's lines one by one.
   function toMin(resumed) {
+    if (MAIL_PAUSED) return nextMail('');
     $('minMail').textContent = LORDS2 ? MIN_TO4 : MIN_TO;
     if (LORDS2) {
       if (!L_LOADED) return loadArgs(function () { toMin(resumed); });
@@ -3626,6 +3641,7 @@ html.dk-open,html.dk-open body{overflow:hidden}
       var to = '/petition/' + (REF && !/execprosec/.test(REF) ? '?ref=' + encodeURIComponent(REF) : '');
       $('doneSee').href = to;
       $('doneSee').hidden = false;
+      $('donePause').hidden = !MAIL_PAUSED;
       track('done', 'money first');
       go(5);
       return;
@@ -3640,7 +3656,7 @@ html.dk-open,html.dk-open body{overflow:hidden}
     go(5);
   }
   function offerMp() {
-    $('doneMp').hidden = !!(S.mpSeen || S.abroad || !S.me || !S.me.pc);
+    $('doneMp').hidden = !!(MAIL_PAUSED || S.mpSeen || S.abroad || !S.me || !S.me.pc);
     $('doneShare').hidden = !!S.shareSeen;
   }
   // a one-off giver is offered monthly backing once, straight to the card form
