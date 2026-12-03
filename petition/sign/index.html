@@ -2292,7 +2292,7 @@ html.dk-open,html.dk-open body{overflow:hidden}
   function toPitch() {
     S.pitchSeen = true;
     $('ptBack').hidden = !(LORDS2 && !MONEY) || MAIL_PAUSED;
-    $('gvPause').hidden = !MAIL_PAUSED;
+    $('gvPause').hidden = !MAIL_PAUSED || (MONEY && !S.signed);
     setTimeout(function () { if (window.gvEnds) gvEnds(); }, 60);
     var days = Math.max(1, Math.ceil((VOTE - Date.now()) / 864e5));
     $('gvDays').textContent = days === 1 ? '1 day' : days + ' days';
