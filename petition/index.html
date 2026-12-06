@@ -1491,7 +1491,7 @@ body.ticker-on .foot{padding-bottom:90px}
   var BEAT = 450;                               // at most one signature shown every 0.45 s
   var STEPS = [2, 3, 4, 1, 1, 5, 1, 2, 3, 4, 1], si = Math.floor(Math.random() * STEPS.length);
   function stepSize(){ return STEPS[si++ % STEPS.length]; }
-  var R = {list: [], i: 0, fresh: [], gap: BEAT, before: null, day: '', feedAt: 0, today: 0};
+  var R = {list: [], fresh: [], gap: BEAT, before: null, day: '', feedAt: 0, today: 0};
   var C = {signers: 0, answers: 0, quotes: 0, emailed: 0}, counted = 0;
   var LV = {ins: null, seat: {}, nat: {}, daily: null, ready: false, lit: {}, litN: 0};
   var LIVEQ = {cards: {}, cur: null, mid: null};
@@ -1656,12 +1656,6 @@ body.ticker-on .foot{padding-bottom:90px}
     var pl = document.createElement('i'); pl.className = 'plus'; pl.textContent = '+' + by;
     box.appendChild(pl); pl.addEventListener('animationend', function(){ pl.remove(); });
   }
-  function note(){
-    var n = $('tdNote'), left = R.list.length - R.i;
-    n.classList.toggle('loop', left <= 0);
-    n.textContent = left > 0 ? 'Counting in the latest signers'
-                             : ' ';   // Marcus, 9 Nov 2026: once counted, no extra sentence
-  }
 
   /* -- every other number on the page follows the same count -- */
   function natOf(c){ var k = (c || '').charAt(0); return k === 'E' ? 'England' : k === 'S' ? 'Scotland' : k === 'W' ? 'Wales' : k === 'N' ? 'Northern Ireland' : ''; }
@@ -1686,13 +1680,13 @@ body.ticker-on .foot{padding-bottom:90px}
     var insAt = Date.parse(LV.ins.at) || 0;
     R.list.forEach(function(p){ if (R.feedAt - p.m * 60000 <= insAt) shift(p, -1); });
     LV.ready = true;
-    for (var k = 0; k < R.i; k++) shift(R.list[k], 1);
+    R.list.forEach(function(p){ shift(p, 1); });
     if (LV.redraw) LV.redraw();
     drawLive();
   }
   function liveStatements(){
     if (!LIVEQ.cur || !LIVEQ.mid) return;
-    var f = R.before && R.list.length ? Math.min(1, R.i / R.list.length) : 1;
+    var f = 1;
     Object.keys(LIVEQ.cards).forEach(function(id){
       var card = LIVEQ.cards[id], cur = LIVEQ.cur[id], mid = LIVEQ.mid[id]; if (!cur) return;
       var counts = cur.counts.map(function(c, i){ var m = mid ? n0(mid.counts[i]) : 0, v = n0(c); return Math.max(0, Math.round(m + (v - m) * f)); });
@@ -1783,26 +1777,26 @@ body.ticker-on .foot{padding-bottom:90px}
     tk.appendChild(d); tkLast = d;
   }
 
-  /* -- the beat: nothing moves unless somebody signs (Marcus, 6 December 2026) -- */
-  var lastBeat = 0, mode = 'stage';
-  var lastFresh = 0;
-  function nextUp(t){
-    if (!R.fresh.length || t - lastFresh < R.gap || t - lastBeat < BEAT) return null;
-    lastBeat = lastFresh = t;
-    var fs = R.fresh.splice(0, stepSize()); countMany(fs);
-    return {p: fs[fs.length - 1], live: true};
-  }
-  function beat(t){
-    requestAnimationFrame(beat);
+  /* -- nothing moves unless somebody signs (Marcus, 6 December 2026) --
+     A quarter-second tick, not a frame loop: between signatures there is nothing to draw, and a
+     page in a tab nobody is looking at still keeps its numbers right. */
+  var lastBeat = 0, lastFresh = 0, mode = 'stage';
+  function beat(){
     if (!R.before) return;
+    if (document.hidden){                                   // nobody watching: count, show nothing
+      if (R.fresh.length) countMany(R.fresh.splice(0, R.fresh.length));
+      return;
+    }
     mode = inView(stage) ? 'stage' : window.innerWidth < 900 ? 'ticker' : 'none';
     ticker.classList.toggle('on', mode === 'ticker');
     document.body.classList.toggle('ticker-on', mode === 'ticker');
-    if (document.hidden) return;
-    var x = nextUp(t); if (!x) return;
-    if (mode === 'stage') showSigner(x);
-    else if (mode === 'ticker') toTicker(x);
-    pop(x.live);
+    var t = performance.now();
+    if (!R.fresh.length || t - lastFresh < R.gap || t - lastBeat < BEAT) return;
+    lastBeat = lastFresh = t;
+    var fs = R.fresh.splice(0, stepSize()); countMany(fs);
+    var x = {p: fs[fs.length - 1], live: true};
+    if (mode === 'stage') showSigner(x); else if (mode === 'ticker') toTicker(x);
+    pop(true);
   }
 
   function takeFeed(D){
@@ -1812,32 +1806,30 @@ body.ticker-on .foot{padding-bottom:90px}
     var day = londonDay(new Date(R.feedAt));
     if (!R.before || day !== R.day){                         // first load, or a new day after midnight
       var first = !R.before;
-      R.before = D.before; R.day = day; R.list = D.people; R.i = 0; R.fresh = []; R.today = +D.today || D.people.length; LV.lit = {}; LV.litN = 0;
+      R.before = D.before; R.day = day; R.list = D.people; R.fresh = []; R.today = +D.today || D.people.length; LV.lit = {}; LV.litN = 0;
       /* today's signers before the latest 5,000 come as totals only */
       var E = D.early || {signers: Math.max(0, R.today - D.people.length), answers: 0, quotes: 0, emailed: 0};
       counted = +E.signers || 0;
       C = {signers: D.before.signers + counted, answers: D.before.answers + (+E.answers || 0), quotes: D.before.quotes + (+E.quotes || 0), emailed: (D.before.emailed || 0) + (+E.emailed || 0)};
       // Everyone who has already signed is counted before the first paint, so the number on
       // screen is the confirmed total and not a figure climbing towards it.
-      while (R.i < R.list.length) countQuiet(R.list[R.i++]);
+      R.list.forEach(countQuiet);
       drawCounts();
       if (!first && LV.ready){ LV.daily.push([day, 0]); }
-      note();
       if (first){ setBase(); start(); }
       drawLive();
       return;
     }
-    var today = +D.today || D.people.length; if (today <= R.today && D.people.length <= R.list.length) return;
-    var fresh = Math.max(0, Math.min(D.people.length, today - R.today)), dropped = Math.max(0, R.list.length + fresh - D.people.length);
-    var added = fresh ? D.people.slice(-fresh) : [], caughtUp = R.i >= R.list.length;
-    R.i = Math.max(0, R.i - dropped); R.today = today;   // the feed holds the latest 5,000, so older names fall off the front
+    var today = +D.today || D.people.length;
     R.list = D.people;
-    if (caughtUp && added.length){
-      R.i = R.list.length;
-      if (reduce) added.forEach(count);
-      else { R.fresh = R.fresh.concat(added); R.gap = Math.min(6000, Math.max(BEAT, 30000 * 2.5 / R.fresh.length)); }
-    }
-    note();
+    if (today <= R.today) return;                          // nobody new since the last look
+    var n = Math.min(D.people.length, today - R.today);    // the feed holds the latest 5,000 only
+    var added = D.people.slice(-n);
+    R.today = today;
+    if (reduce) { added.forEach(count); return; }
+    // spread them over the thirty seconds until the next look, and never slower than one every six
+    R.fresh = R.fresh.concat(added);
+    R.gap = Math.min(6000, Math.max(BEAT, 30000 * 2.5 / R.fresh.length));
   }
   function start(){
     // The panel opens with the five most recent signers, standing still: nothing is counted
@@ -1847,8 +1839,7 @@ body.ticker-on .foot{padding-bottom:90px}
       var el = document.createElement('div'); el.className = 'pill seed';
       el.innerHTML = pillHTML({p: p, live: false}); stream.appendChild(el);
     });
-    note();
-    if (!reduce) requestAnimationFrame(beat);
+    setInterval(beat, 250);
   }
   function pollFeed(){
     fetch(FEED, {cache: 'no-store'}).then(function(r){ return r.ok ? r.json() : null; }).then(takeFeed).catch(function(){});
