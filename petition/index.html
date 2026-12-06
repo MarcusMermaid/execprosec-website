@@ -2330,7 +2330,7 @@ body.ticker-on .foot{padding-bottom:90px}
 (function(){
   var el = document.querySelector('[data-t="signers"]'), box = document.getElementById('goal100');
   if (!el || !box) return;
-  var GOAL = 100000;
+  var GOAL = 90000;  /* TEMPORARY demo */
   function draw(){
     var n = parseInt((el.textContent || '').replace(/[^0-9]/g, ''), 10);
     if (!(n >= 10000)) return;

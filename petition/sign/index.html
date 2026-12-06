@@ -1485,7 +1485,7 @@ html.dk-open,html.dk-open body{overflow:hidden}
   // Marcus, 1 Dec 2026: the bar towards 100,000 sits at the top of the form, under the headline,
   // where everyone sees it before signing (the old meter lower down stays hidden).
   function goalTop() {
-    var c = S.count, G = 100000;
+    var c = S.count, G = 90000;  /* TEMPORARY demo */
     if (!countShown(c)) return;
     $('goalTop').hidden = false;
     $('goalTopN').textContent = fmt(c);
