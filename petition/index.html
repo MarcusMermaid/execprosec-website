@@ -139,6 +139,13 @@ h2{font:400 clamp(30px,5vw,44px)/1.08 var(--f-display);letter-spacing:-.01em;mar
 .squote cite{display:block;margin-top:8px;font:600 13.5px/1.2 var(--f-body);font-style:normal;color:var(--gold)}
 .stage.still .stream{display:flex;flex-direction:column;justify-content:flex-end;align-items:flex-start;gap:8px;padding:0 10px 10px}
 .stage.still .pill{position:static}
+/* The panel opens with the last few signers standing still, and only a signature that
+   arrives while you are watching moves (Marcus, 6 December 2026). */
+.stage.still .pill.seed .pop{animation:none}
+@keyframes pillIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes pillLit{0%,70%{box-shadow:0 0 0 2px rgba(221,188,102,.85)}100%{box-shadow:0 0 0 2px rgba(221,188,102,0)}}
+.stage.still .pill.fresh{animation:pillIn .5s cubic-bezier(.22,1,.36,1) both,pillLit 2.2s ease-out .5s both}
+@media(prefers-reduced-motion:reduce){.stage.still .pill.fresh{animation:none}}
 @media(max-width:900px){.stage{height:clamp(360px,50vh,560px);height:clamp(360px,50svh,560px)}.squote{flex-basis:180px}.hero{padding-top:16px}}
 @media(max-width:480px){.stage-head{padding:14px 16px 10px}.stage-head .today b{font-size:34px}.pill{font-size:13.5px}.squote p{font-size:16px}}
 
@@ -1481,10 +1488,10 @@ body.ticker-on .foot{padding-bottom:90px}
   var FEED = 'https://central-2-mcp-production.up.railway.app/public/petition/today';
   var stage = $('stage'), stream = $('stream'), tk = $('tk'), ticker = $('ticker');
   var AV = [['#142a6b', '#fff'], ['#ddbc66', '#041440'], ['#8a6b1f', '#fff'], ['#d64045', '#fff']], avi = 0;
-  var BEAT = 450, CALM = 1600, SPEED = 90;      // one step every 0.45 s everywhere; names rise at 90 px a second
-  var GAP = 1000, STEPS = [2, 3, 4, 1, 1, 5, 1, 2, 3, 4, 1], si = Math.floor(Math.random() * STEPS.length);
+  var BEAT = 450;                               // at most one signature shown every 0.45 s
+  var STEPS = [2, 3, 4, 1, 1, 5, 1, 2, 3, 4, 1], si = Math.floor(Math.random() * STEPS.length);
   function stepSize(){ return STEPS[si++ % STEPS.length]; }
-  var R = {list: [], i: 0, li: 0, fresh: [], gap: BEAT, names: [], ni: 0, before: null, day: '', feedAt: 0, today: 0};
+  var R = {list: [], i: 0, fresh: [], gap: BEAT, before: null, day: '', feedAt: 0, today: 0};
   var C = {signers: 0, answers: 0, quotes: 0, emailed: 0}, counted = 0;
   var LV = {ins: null, seat: {}, nat: {}, daily: null, ready: false, lit: {}, litN: 0};
   var LIVEQ = {cards: {}, cur: null, mid: null};
@@ -1754,33 +1761,19 @@ body.ticker-on .foot{padding-bottom:90px}
   }
 
   /* -- names -- */
-  function when(x){ return x.live || (!x.quiet && !x.loop && x.p.m <= 10) ? 'just signed' : x.p.y ? 'signed yesterday' : 'signed today'; }
+  function when(x){ return x.live || x.p.m <= 10 ? 'just signed' : 'signed today'; }
   function avatar(p){ var c = AV[avi++ % AV.length]; return '<span class="av" style="background:' + c[0] + ';color:' + c[1] + '">' + esc((p.n || 'S').charAt(0)) + '</span>'; }
   function who(p){ return '<b>' + esc(p.n || 'Someone') + '</b>' + (p.t ? (Math.random() < .5 ? ' in ' : ' from ') + esc(p.t) : ''); }
   function pillHTML(x){
     return '<span class="pop">' + avatar(x.p) + '<span class="tx"><span class="who">' + who(x.p) + '</span><span class="when">' + when(x) + '</span></span></span>';
   }
-  var lane = 0;
-  function rise(box, x, mini, opts){
-    var el = document.createElement('div'); el.className = 'pill' + (mini ? ' mini' : '') + (when(x) === 'just signed' ? ' just' : '');
-    el.innerHTML = pillHTML(x); el.style.visibility = 'hidden';
-    var W = box.clientWidth, H = box.clientHeight;
-    el.style.maxWidth = (opts.lanes === 2 ? Math.floor(W / 2 - 10) : W - 8) + 'px';
-    box.appendChild(el);
-    var w = el.offsetWidth, x0;
-    if (opts.lanes === 2) x0 = lane++ % 2 ? W - w - 6 - Math.random() * 10 : 6 + Math.random() * 10;
-    else x0 = (W - w) / 2 + (Math.random() * 30 - 15);
-    x0 = Math.max(2, Math.min(W - w - 2, x0));
-    el.style.visibility = '';
-    var dur = opts.dur, a = el.animate([
-      {transform: 'translate(' + x0 + 'px,0)', opacity: 0, offset: 0},
-      {opacity: 1, offset: 0.05}, {opacity: 1, offset: 0.8},
-      {transform: 'translate(' + x0 + 'px,' + (-H + 4) + 'px)', opacity: 0, offset: 1}
-    ], {duration: dur, easing: 'linear', fill: 'forwards'});
-    if (opts.at) a.currentTime = opts.at * dur;
-    a.onfinish = function(){ el.remove(); };
+  // A signature that lands while the page is open: it slides in at the bottom, lights up once,
+  // and the oldest one drops off the top. Five on screen, as when the page opened.
+  function showSigner(x){
+    var el = document.createElement('div'); el.className = 'pill just fresh';
+    el.innerHTML = pillHTML(x); stream.appendChild(el);
+    while (stream.children.length > 5) stream.removeChild(stream.firstChild);
   }
-  function stageOpts(){ return {lanes: 2, dur: (stream.clientHeight + 10) / SPEED * 1000}; }
   function inView(el){ var r = el.getBoundingClientRect(); return r.bottom > 60 && r.top < window.innerHeight - 60; }
   var tkLast = null;
   function toTicker(x){
@@ -1790,26 +1783,14 @@ body.ticker-on .foot{padding-bottom:90px}
     tk.appendChild(d); tkLast = d;
   }
 
-  /* -- the beat: the same everywhere -- */
+  /* -- the beat: nothing moves unless somebody signs (Marcus, 6 December 2026) -- */
   var lastBeat = 0, mode = 'stage';
-  /* Marcus, 9 Nov 2026: once today has 100 signers, today's signers go round again without a gap,
-     sound and all, except from 1am to 4am. Only real new signers move the numbers. */
   var lastFresh = 0;
-  function londonHour(){ try { return +new Date().toLocaleString('en-GB', {timeZone: 'Europe/London', hour: '2-digit', hour12: false}); } catch (e) { return new Date().getHours(); } }
-  function looping(){ var h = londonHour(); return R.list.length >= 100 && !(h >= 1 && h < 4); }
   function nextUp(t){
-    if (R.fresh.length && t - lastFresh >= R.gap && t - lastBeat >= BEAT){   // someone has just signed
-      lastBeat = lastFresh = t; var fs = R.fresh.splice(0, stepSize()); countMany(fs); return {p: fs[fs.length - 1], live: true};
-    }
-    if (t - lastBeat < BEAT) return null;
-    if (R.i < R.list.length){                              // still counting up from midnight
-      lastBeat = t; var ps = R.list.slice(R.i, R.i + stepSize()); R.i += ps.length; countMany(ps); if (R.i === R.list.length) note(); return {p: ps[ps.length - 1], live: false};
-    }
-    if (looping()){                                        // round again, straight on, no count
-      lastBeat = t; var q = R.list[R.li++ % R.list.length]; if (q.c && LV.flash) LV.flash(q.c); return {p: q, live: false, loop: true};
-    }
-    if (!R.names.length || t - lastBeat < CALM) return null;   // a quiet day so far: names drift past, no sound, no count
-    lastBeat = t; return {p: R.names[R.ni++ % R.names.length], live: false, quiet: true};
+    if (!R.fresh.length || t - lastFresh < R.gap || t - lastBeat < BEAT) return null;
+    lastBeat = lastFresh = t;
+    var fs = R.fresh.splice(0, stepSize()); countMany(fs);
+    return {p: fs[fs.length - 1], live: true};
   }
   function beat(t){
     requestAnimationFrame(beat);
@@ -1819,16 +1800,11 @@ body.ticker-on .foot{padding-bottom:90px}
     document.body.classList.toggle('ticker-on', mode === 'ticker');
     if (document.hidden) return;
     var x = nextUp(t); if (!x) return;
-    if (mode === 'stage') rise(stream, x, false, stageOpts());
+    if (mode === 'stage') showSigner(x);
     else if (mode === 'ticker') toTicker(x);
-    if (!x.quiet) pop(x.live);
+    pop(x.live);
   }
 
-  function setNames(D){
-    var list = D.people.map(function(p){ return {n: p.n, t: p.t}; });
-    if (D.people.length < 100) list = list.concat((D.yesterday || []).map(function(p){ return {n: p.n, t: p.t, y: 1}; }));
-    R.names = list; if (!R.ni) R.ni = Math.floor(Math.random() * Math.max(1, list.length));
-  }
   function takeFeed(D){
     if (!D || !D.ok || !D.before || !D.people) return;
     R.feedAt = Date.parse(D.at) || Date.now();
@@ -1836,15 +1812,17 @@ body.ticker-on .foot{padding-bottom:90px}
     var day = londonDay(new Date(R.feedAt));
     if (!R.before || day !== R.day){                         // first load, or a new day after midnight
       var first = !R.before;
-      R.before = D.before; R.day = day; R.list = D.people; R.i = 0; R.li = 0; R.fresh = []; R.today = +D.today || D.people.length; LV.lit = {}; LV.litN = 0;
+      R.before = D.before; R.day = day; R.list = D.people; R.i = 0; R.fresh = []; R.today = +D.today || D.people.length; LV.lit = {}; LV.litN = 0;
       /* today's signers before the latest 5,000 come as totals only */
       var E = D.early || {signers: Math.max(0, R.today - D.people.length), answers: 0, quotes: 0, emailed: 0};
       counted = +E.signers || 0;
       C = {signers: D.before.signers + counted, answers: D.before.answers + (+E.answers || 0), quotes: D.before.quotes + (+E.quotes || 0), emailed: (D.before.emailed || 0) + (+E.emailed || 0)};
-      while (R.i < R.list.length - GAP) countQuiet(R.list[R.i++]);   // open no more than 1,000 below the real total
+      // Everyone who has already signed is counted before the first paint, so the number on
+      // screen is the confirmed total and not a figure climbing towards it.
+      while (R.i < R.list.length) countQuiet(R.list[R.i++]);
       drawCounts();
       if (!first && LV.ready){ LV.daily.push([day, 0]); }
-      setNames(D); note();
+      note();
       if (first){ setBase(); start(); }
       drawLive();
       return;
@@ -1853,7 +1831,7 @@ body.ticker-on .foot{padding-bottom:90px}
     var fresh = Math.max(0, Math.min(D.people.length, today - R.today)), dropped = Math.max(0, R.list.length + fresh - D.people.length);
     var added = fresh ? D.people.slice(-fresh) : [], caughtUp = R.i >= R.list.length;
     R.i = Math.max(0, R.i - dropped); R.today = today;   // the feed holds the latest 5,000, so older names fall off the front
-    R.list = D.people; setNames(D);
+    R.list = D.people;
     if (caughtUp && added.length){
       R.i = R.list.length;
       if (reduce) added.forEach(count);
@@ -1862,16 +1840,15 @@ body.ticker-on .foot{padding-bottom:90px}
     note();
   }
   function start(){
-    if (reduce){
-      while (R.i < R.list.length) count(R.list[R.i++]);
-      note(); stage.classList.add('still');
-      R.list.slice(-5).forEach(function(p){ var el = document.createElement('div'); el.className = 'pill'; el.innerHTML = pillHTML({p: p, live: false}); stream.appendChild(el); });
-      return;
-    }
-    var o = stageOpts(), fill = Math.min(R.list.length - R.i, Math.floor(o.dur / BEAT));   // the panel starts already full
-    for (var k = fill; k >= 1; k--){ var p = R.list[R.i++]; count(p); rise(stream, {p: p, live: false}, false, {lanes: 2, dur: o.dur, at: k * BEAT / o.dur}); }
+    // The panel opens with the five most recent signers, standing still: nothing is counted
+    // here, because they were all counted before the first paint.
+    stage.classList.add('still');
+    R.list.slice(-5).forEach(function(p){
+      var el = document.createElement('div'); el.className = 'pill seed';
+      el.innerHTML = pillHTML({p: p, live: false}); stream.appendChild(el);
+    });
     note();
-    requestAnimationFrame(beat);
+    if (!reduce) requestAnimationFrame(beat);
   }
   function pollFeed(){
     fetch(FEED, {cache: 'no-store'}).then(function(r){ return r.ok ? r.json() : null; }).then(takeFeed).catch(function(){});
