@@ -2680,6 +2680,7 @@ html.dk-open,html.dk-open body{overflow:hidden}
   $('peerSkip0').addEventListener('click', function () { track('peer_skip'); nextMail('peer'); });
   function toPeer(resumed) {
     if (MAIL_PAUSED) return nextMail('');
+    if (VOTE7) return nextMail('');   // new signers go straight to the seven emails (6 Dec 2026)
     if (LORDS2) { S.lordIdx = 0; return toLord(resumed); }
     if (PEER_PAUSED) return nextMail('peer');   // straight on to the next email
     $('peerOk').hidden = !S.okTxt || !!resumed || !!S.peerOkShown;
