@@ -2181,7 +2181,7 @@ html.dk-open,html.dk-open body{overflow:hidden}
     $('wS').hidden = true; $('wOpen').hidden = true; $('wMore').hidden = true; $('wJunk').hidden = true; $('wApp').hidden = true;
     $('wWait').textContent = 'One moment\u2026';
     go('w', true);
-    post('petition/confirm', { t: t, round: LORDS2 ? 'lords2' : '' }).then(function (d) {
+    post('petition/confirm', { t: t, round: VOTE7 ? 'vote7' : LORDS2 ? 'lords2' : '' }).then(function (d) {
       try { history.replaceState({}, '', location.pathname); } catch (e) {}
       if (!d.ok) { go(1, true); toast(d.reason || "That link didn't work. Try tapping it in the email again."); return; }
       S.sig = d.sig;
