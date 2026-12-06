@@ -602,7 +602,32 @@ body.ticker-on .foot{padding-bottom:90px}
 .hero-text .ht-total span{display:block;margin-top:6px;font-size:16px;color:var(--on-navy)}
 /* the bar towards 100,000 (Marcus, 1 Dec 2026): people sign to top it up */
 .hero-text .ht-total.has-goal{border-bottom:0;padding-bottom:0;margin-bottom:0}
-.goal100{margin:14px 0 16px;padding-bottom:16px;border-bottom:1px solid var(--line-navy)}
+.goal100{position:relative}
+  /* Reached: the bar lights up and stays lit. The fireworks are their own canvas over the window. */
+  .goal100.reached .g-bar i{background:linear-gradient(90deg,var(--gold),#fff3cf,var(--gold));
+    box-shadow:0 0 26px rgba(221,188,102,.75)}
+  .goal100.reached .g-head span{color:var(--gold);font-weight:700;letter-spacing:.04em}
+  .goal100.reached .g-head b{color:var(--gold)}
+  .goal100.reached p b{color:#fff}
+  .g-over{display:block;margin-top:4px;color:var(--gold);font-weight:700}
+  /* Only the label animates (Marcus, 6 Dec 2026). It swells and settles three times and turns
+     from the brand pink to the brand gold, ending gold. */
+  @keyframes g-pulse{
+    0%{transform:scale(1);color:var(--red)}
+    16%{transform:scale(1.5);color:var(--gold)}
+    33%{transform:scale(1);color:var(--red)}
+    49%{transform:scale(1.5);color:var(--gold)}
+    66%{transform:scale(1);color:var(--red)}
+    82%{transform:scale(1.5);color:var(--gold)}
+    100%{transform:scale(1);color:var(--gold)}
+  }
+  .goal100.reached .g-head span{display:inline-block;transform-origin:left center;color:var(--gold);
+    font-weight:700;letter-spacing:.04em;animation:g-pulse 2.6s cubic-bezier(.3,1.1,.4,1) .25s both}
+  .g-again{margin-top:10px;background:none;border:1px solid var(--line-navy);color:var(--on-navy);
+    font:inherit;font-size:13.5px;padding:7px 13px;border-radius:99px;cursor:pointer}
+  .g-again:hover{border-color:var(--gold);color:var(--gold)}
+  @media(prefers-reduced-motion:reduce){.goal100.reached .g-head span{animation:none}}
+  .goal100{margin:14px 0 16px;padding-bottom:16px;border-bottom:1px solid var(--line-navy)}
 .goal100[hidden]{display:none}
 .goal100 .g-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:14px;color:var(--on-navy);margin-bottom:8px}
 .goal100 .g-head b{color:#fff;font-variant-numeric:tabular-nums}
@@ -1592,6 +1617,7 @@ body.ticker-on .foot{padding-bottom:90px}
     if (!heard && audio.state === 'running'){ heard = true; track('sound_heard', {label: 'sound-' + soundKey}); }
     SOUNDS[soundKey].play(t + 0.01, bright);
   }
+
   track('pageview', {label: 'sound-' + soundKey, href: location.href.slice(0, 300)});
   if (TRACK){ var es = document.createElement('script'); es.src = '/_web/engagement.js'; es.defer = true; document.body.appendChild(es); }
   /* on the preview only: a chooser to compare them */
@@ -2314,11 +2340,156 @@ body.ticker-on .foot{padding-bottom:90px}
     document.getElementById('g100').setAttribute('aria-valuenow', Math.min(n, GOAL));
     document.getElementById('g100txt').innerHTML = n < GOAL
       ? 'Only <b>' + (GOAL - n).toLocaleString('en-GB') + '</b> more to reach 100,000. Help us get there.'
-      : '<b>We passed 100,000.</b> Thank you.';
+      : '<b>We did it. Our target of 100,000 is reached.</b> Thank you to every single one of you.'
+        + (n > GOAL ? '<span class="g-over">And we have gone past it: <b>'
+           + (n - GOAL).toLocaleString('en-GB') + '</b> more than our goal, and still climbing.</span>' : '');
+    // Set and unset together, so it can never read reached beside "only N more". The fireworks go
+    // off once, on the way in.
+    var hit = n >= GOAL, was = box.classList.contains('reached');
+    var head = box.querySelector('.g-head span');
+    if (hit && !was) {
+      box.classList.add('reached');
+      if (head) head.textContent = 'Target passed';
+      if (window.mjbFireworks) window.mjbFireworks();
+      again();
+    } else if (!hit && was) {
+      box.classList.remove('reached');
+      if (head) head.textContent = 'Our target';
+    }
+  }
+  // A button to watch it again, for anyone who arrived after the show or scrolled past it.
+  function again(){
+    if (document.getElementById('g100again')) return;
+    var b = document.createElement('button');
+    b.type = 'button'; b.id = 'g100again'; b.className = 'g-again';
+    b.textContent = 'Watch the celebration again';
+    b.addEventListener('click', function(){
+      if (window.mjbFireworks) window.mjbFireworks();
+      var head = box.querySelector('.g-head span');
+      if (head){ head.style.animation = 'none'; void head.offsetWidth; head.style.animation = ''; }
+    });
+    box.appendChild(b);
   }
   new MutationObserver(draw).observe(el, {childList: true, characterData: true, subtree: true});
   draw();
 })();
+</script>
+<script>
+/* Fireworks for 100,000 (Marcus, 6 December 2026: "I want a big deal ... streams of stars ...
+   multicoloured and exciting", in our colours and a few others).
+
+   One canvas over the whole window, pointer-events none, taken out of the page when it finishes so
+   nothing is left running. Ten shells over about five seconds: each climbs with a trail, bursts
+   into 90 to 150 stars that fall under gravity, drag and twinkle, and some burst a second time.
+   Every star keeps its last few positions and is drawn as a streak, which is what makes the
+   streams. Anyone whose device asks for less movement gets none of it. */
+window.mjbFireworks = function () {
+  try {
+    if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    if (document.getElementById('mjbFw')) return;                       // one at a time
+    var GOLD = '#ddbc66', RED = '#d64045', WHITE = '#ffffff';
+    var COLOURS = [GOLD, GOLD, RED, WHITE, '#4fc3f7', '#7ee787', '#c77dff', '#ffa94d', '#ff5fa2', '#ffe066'];
+    var canvas = document.createElement('canvas');
+    canvas.id = 'mjbFw';
+    canvas.setAttribute('aria-hidden', 'true');
+    canvas.style.cssText = 'position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:60';
+    document.body.appendChild(canvas);
+    var ctx = canvas.getContext('2d');
+    var dpr = Math.min(window.devicePixelRatio || 1, 2), W = 0, H = 0;
+    function size() {
+      W = canvas.clientWidth; H = canvas.clientHeight;
+      canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    size();
+    window.addEventListener('resize', size);
+
+    var stars = [], rockets = [], shellsLeft = 10, started = performance.now(), last = started;
+    // A phone gets fewer stars per shell: the same show, within its budget.
+    var PER_SHELL = W < 620 ? 70 : 120;
+
+    function rocket() {
+      rockets.push({
+        x: W * (0.12 + Math.random() * 0.76), y: H + 10,
+        vy: -(H * (0.0115 + Math.random() * 0.0045)),
+        top: H * (0.14 + Math.random() * 0.30),
+        colour: COLOURS[(Math.random() * COLOURS.length) | 0],
+        trail: []
+      });
+    }
+    function burst(x, y, colour, count, power, mixed) {
+      for (var i = 0; i < count; i++) {
+        var a = Math.random() * Math.PI * 2, s = power * (0.25 + Math.random() * 0.95);
+        stars.push({
+          x: x, y: y, vx: Math.cos(a) * s, vy: Math.sin(a) * s,
+          colour: mixed ? COLOURS[(Math.random() * COLOURS.length) | 0] : colour,
+          life: 1, fade: 0.0062 + Math.random() * 0.009,
+          size: 1.4 + Math.random() * 2.2, trail: [],
+          // a few of them split again a moment later, which reads as a second, smaller shell
+          split: Math.random() < 0.04 ? 220 + Math.random() * 260 : 0, born: performance.now()
+        });
+      }
+    }
+
+    function frame(now) {
+      var dt = Math.min(48, now - last); last = now; var step = dt / 16.67;
+      // Fade the last frame instead of clearing it: that is what leaves the streak behind the star.
+      ctx.globalCompositeOperation = 'destination-out';
+      ctx.fillStyle = 'rgba(0,0,0,0.20)';
+      ctx.fillRect(0, 0, W, H);
+      ctx.globalCompositeOperation = 'lighter';
+
+      if (shellsLeft > 0 && now - started > (10 - shellsLeft) * 420 - 200) { rocket(); shellsLeft--; }
+
+      for (var r = rockets.length - 1; r >= 0; r--) {
+        var k = rockets[r];
+        k.x += (k.vx || 0) * step; k.y += k.vy * step; k.vy += 0.045 * step;
+        k.trail.push(k.x, k.y); if (k.trail.length > 16) k.trail.splice(0, 2);
+        ctx.strokeStyle = k.colour; ctx.lineWidth = 2.4; ctx.lineCap = 'round';
+        ctx.beginPath(); ctx.moveTo(k.trail[0], k.trail[1]);
+        for (var t = 2; t < k.trail.length; t += 2) ctx.lineTo(k.trail[t], k.trail[t + 1]);
+        ctx.stroke();
+        if (k.y <= k.top || k.vy >= 0) {
+          burst(k.x, k.y, k.colour, PER_SHELL, 4.6 + Math.random() * 2.2, Math.random() < 0.45);
+          rockets.splice(r, 1);
+        }
+      }
+
+      for (var i = stars.length - 1; i >= 0; i--) {
+        var p = stars[i];
+        p.x += p.vx * step; p.y += p.vy * step;
+        p.vy += 0.052 * step; p.vx *= 0.986; p.vy *= 0.986;
+        p.life -= p.fade * step;
+        if (p.split && now - p.born > p.split) {
+          burst(p.x, p.y, p.colour, 14, 1.9, true); p.split = 0; p.life = Math.min(p.life, 0.35);
+        }
+        if (p.life <= 0) { stars.splice(i, 1); continue; }
+        p.trail.push(p.x, p.y); if (p.trail.length > 10) p.trail.splice(0, 2);
+        // the twinkle: a star flickers as it dies rather than dimming evenly
+        var a = p.life * (p.life < 0.45 ? (0.45 + Math.random() * 0.55) : 1);
+        ctx.globalAlpha = Math.max(0, Math.min(1, a));
+        ctx.strokeStyle = p.colour; ctx.lineWidth = p.size; ctx.lineCap = 'round';
+        ctx.beginPath(); ctx.moveTo(p.trail[0], p.trail[1]);
+        for (var q = 2; q < p.trail.length; q += 2) ctx.lineTo(p.trail[q], p.trail[q + 1]);
+        ctx.stroke();
+        ctx.globalAlpha = 1;
+      }
+
+      if (shellsLeft > 0 || rockets.length || stars.length) {
+        requestAnimationFrame(frame);
+      } else {
+        window.removeEventListener('resize', size);
+        if (canvas.parentNode) canvas.parentNode.removeChild(canvas);
+      }
+    }
+    requestAnimationFrame(frame);
+    // A hard stop, in case a tab is backgrounded mid-show and the frames stop arriving.
+    setTimeout(function () {
+      window.removeEventListener('resize', size);
+      if (canvas.parentNode) canvas.parentNode.removeChild(canvas);
+    }, 14000);
+  } catch (e) {}
+};
 </script>
 </body>
 </html>
