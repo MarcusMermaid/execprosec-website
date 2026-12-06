@@ -1228,7 +1228,7 @@ html.dk-open,html.dk-open body{overflow:hidden}
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="/petition/sign/vote7.js?v=1"></script>
+<script src="/petition/sign/vote7.js?v=2"></script>
 <script>
 (function () {
   'use strict';
@@ -2667,14 +2667,14 @@ html.dk-open,html.dk-open body{overflow:hidden}
   function demoV7() {
     var s = S.sig || 1;
     var P = function (slot, id, name, short, to, idx, role) {
-      return { slot: slot, kind: role ? 'whip' : 'peer', id: id, name: name, short: short, greeting: 'Dear ' + short + ',', role: role || '', to: [to], idx: idx, n: (s * 7 + slot) % 60 };
+      return { slot: slot, kind: role === 'jones' ? 'jones' : role ? 'whip' : 'peer', id: id, name: name, short: short, greeting: 'Dear ' + short + ',', role: role === 'jones' ? '' : role || '', to: [to], idx: idx, n: (s * 7 + slot) % 60 };
     };
     return { ok: true, when: v7When(), emails: [
       P(0, 738, 'Lord Alton of Liverpool', 'Lord Alton', 'altond@parliament.uk', 3),
       { slot: 1, kind: 'lemos', name: "Lord Lemos and the Bill's ministers", greeting: 'Dear Lord Lemos and Ministers,', to: ['Gerard.Lemos@justice.gov.uk', 'ps.gerardlemos@justice.gov.uk', 'ps.alexdavies-jones@justice.gov.uk'], idx: 0, n: s },
       P(2, 4354, 'The Earl of Kinnoull', 'Lord Kinnoull', 'kinnoull@parliament.uk', 6, 'Convenor of the Crossbench Peers'),
       { slot: 3, kind: 'mins', name: '3 Government ministers', names: ['Shabana Mahmood', 'Pat McFadden', 'Heidi Alexander'], greeting: 'Dear Ministers,', to: ['Shabana.Mahmood@homeoffice.gov.uk', 'Pat.McFadden@dwp.gov.uk', 'Heidi.Alexander@dft.gov.uk'], idx: 1 + s % 5, n: s },
-      P(4, 3804, 'Baroness Butler-Sloss', 'Baroness Butler-Sloss', 'butlerslosse@parliament.uk', 40),
+      P(4, 4297, 'Baroness Jones of Moulsecoomb', 'Baroness Jones', 'jonesjb@parliament.uk', 0, 'jones'),
       P(5, 56, 'Lord Arbuthnot of Edrom', 'Lord Arbuthnot', 'arbuthnotj@parliament.uk', 41),
       P(6, 14, 'Lord Redwood', 'Lord Redwood', 'redwoodj@parliament.uk', 42),
       P(7, 4241, 'Baroness Brinton', 'Baroness Brinton', 'brintons@parliament.uk', 43)
@@ -2708,12 +2708,13 @@ html.dk-open,html.dk-open body{overflow:hidden}
       nextMail('v7');     // past the last email: on to the money ask
     });
     S.v7i = i;
-    var e = S.v7.emails[i], lord = e.kind === 'peer' || e.kind === 'whip', many = e.to.length > 1;
+    var e = S.v7.emails[i], lord = e.kind === 'peer' || e.kind === 'whip' || e.kind === 'jones', many = e.to.length > 1;
     $('peerOk').hidden = i > 0 || !S.okTxt || !!resumed || !!S.peerOkShown;
     $('peerOkTxt').textContent = S.okTxt || '';
     S.peerOkShown = true;
     $('peerPick').hidden = true; $('peerShow').hidden = false;
     $('peerH').textContent = 'Email ' + (i + 1) + ' of 8: ' + (e.kind === 'lemos' ? 'the ministers in charge of the Bill'
+      : e.kind === 'jones' ? 'Baroness Jones, who tabled the amendments'
       : e.kind === 'mins' ? e.to.length + ' Government ministers' : i === 0 ? 'a member of the House of Lords' : 'another member of the House of Lords');
     $('peerWhyBox').hidden = i !== 0;
     $('peerWhy').textContent = 'Peers vote on Baroness Jones\'s amendments ' + v7When() + '. These are eight short emails, each to different people and each worded differently, so every one counts.';
@@ -2721,9 +2722,11 @@ html.dk-open,html.dk-open body{overflow:hidden}
     $('peerBack').hidden = $('peerBackDot').hidden = i === 0;
     $('peerFrom').textContent = e.kind === 'lemos' ? 'Lord Lemos runs the Bill in the House of Lords. This goes to him and the team working on it:'
       : e.kind === 'mins' ? 'This goes to ' + e.to.length + ' ministers at their departments:'
+      : e.kind === 'jones' ? 'Baroness Jones tabled the amendments to include MPs and peers. This email thanks her and asks her to force a vote, whatever happens:'
       : i === 0 ? 'We have shared out every member of the House of Lords among our signers. Yours is:' : 'Your next member of the House of Lords is:';
     $('peerName').textContent = e.kind === 'lemos' ? 'Lord Lemos and the Bill team' : e.kind === 'mins' ? e.to.length + ' Government ministers' : e.name;
-    $('peerParty').textContent = e.kind === 'lemos' ? 'Ministry of Justice' : e.kind === 'mins' ? (e.names || []).join(', ') : e.role || 'Member of the House of Lords';
+    $('peerParty').textContent = e.kind === 'lemos' ? 'Ministry of Justice' : e.kind === 'mins' ? (e.names || []).join(', ')
+      : e.kind === 'jones' ? 'Tabled the amendments to include MPs and peers' : e.role || 'Member of the House of Lords';
     $('peerDot').innerHTML = lord || e.kind === 'lemos' ? '<img src="https://members-api.parliament.uk/api/Members/' + (lord ? e.id : 5382) + '/Thumbnail" alt="" onerror="this.remove()">' : '';
     if (e.kind === 'mins') $('peerDot').textContent = String(e.to.length);
     $('peerMine').hidden = !lord;
