@@ -226,6 +226,7 @@ html.fund3 .rw{display:none!important}
 .f input,.f textarea{width:100%;height:48px;border:1.5px solid var(--field);border-radius:3px;background:var(--paper);color:var(--ink);
   padding:0 12px;font-size:16px;transition:border-color .15s,box-shadow .15s}
 .f textarea{height:auto;min-height:220px;padding:10px 12px;line-height:1.45;font-size:15px;resize:vertical}
+.v7own{margin:10px 0 4px}.v7own label{font-size:13px}.v7own textarea{min-height:64px}
 .f input:focus,.f textarea:focus{outline:none;border-color:var(--navy);box-shadow:0 0 0 3px rgba(221,188,102,.55)}
 .f.bad input,.f.bad textarea{border-color:var(--red)}
 .err{font-size:13px;color:var(--red-dk)}
@@ -923,6 +924,7 @@ html.dk-open,html.dk-open body{overflow:hidden}
       <div class="cp"><span class="cp-l" data-l="Subject"></span><span class="cp-v" id="peerSubj"></span><button class="cp-b" type="button" data-copy="peerSubj" data-l="Copy" aria-label="Copy"></button></div>
       <div class="cp cp-msg"><span class="cp-l" data-l="Message"></span><span class="cp-v" id="peerMsg" tabindex="0"></span><button class="cp-b" type="button" data-copy="peerMsg" data-l="Copy" aria-label="Copy"></button></div>
       <p class="mp-hint">Scroll the box to read it all. Copy copies the whole letter. If you leave to paste it, this page keeps it for you.</p>
+      <div class="f v7own" id="v7OwnBox" hidden><label for="v7Own">Add a line of your own (optional). It goes in every email after the first line.</label><textarea id="v7Own" rows="2" maxlength="300"></textarea></div>
       <p class="mp-hint" id="peerRules" hidden>Feel free to change it into your own words. Firm and polite works best: no swearing, no threats and nothing personal.</p>
       <button class="btn navy" type="button" id="peerDone">Done, next</button>
       <p class="alt"><button class="link" type="button" id="peerBack" hidden>Back</button><span id="peerBackDot" hidden> · </span><button class="link" type="button" id="peerSkip">Skip</button></p>
@@ -1226,6 +1228,7 @@ html.dk-open,html.dk-open body{overflow:hidden}
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<script src="/petition/sign/vote7.js?v=1"></script>
 <script>
 (function () {
   'use strict';
@@ -1366,18 +1369,25 @@ html.dk-open,html.dk-open body{overflow:hidden}
   var LORDS2 = true;
   // Marcus, 3 Dec 2026: "We need to stop the emails being sent out from the petition. We need to pause it." No email
   // step is shown; signers see the pause note and the money ask. Set MAIL_PAUSED to false to bring the emails back.
-  var MAIL_PAUSED = true;
+  // Marcus, 5 to 6 Dec 2026 (PREVIEW ONLY): eight emails before the Lords vote on Monday 7 December, switched off by
+  // themselves from Tuesday 8 December. Central gives each signer six peers, the Bill's ministers and a group of other
+  // ministers (petition/lords7); vote7.js words each email so that no recipient gets the same one twice.
+  var VOTE7 = Date.now() < Date.parse('2026-12-08T00:00:00Z') && !!window.V7;
+  var V7_KEYS = ['v0', 'v1', 'v2', 'v3', 'v4', 'v5', 'v6', 'v7'];
+  var MAIL_PAUSED = !VOTE7;
   function mailSeq() {
     if (MAIL_PAUSED) return [];
     var q = MAILS === 'e1' ? ['peer'] : MAILS === 'e2' ? ['peer', 'mp'] : ['peer', 'mp', 'min'];
     if (PEER_PAUSED) q = q.filter(function (k) { return k !== 'peer'; });
     if (LORDS2) q = ['peer', 'peer2', 'min'];
+    if (VOTE7) q = V7_KEYS.slice();
     // back from a thank-you email (?w=): only the letters they have not sent yet
     if (S.write && S.sentBefore) q = q.filter(function (k) { return S.sentBefore.indexOf(k) < 0; });
     return S.abroad ? q.filter(function (k) { return k !== 'mp'; }) : q;
   }
   function nextMail(after) {
     var q = mailSeq(), k = q[q.indexOf(after) + 1];
+    if (/^v\d$/.test(k || '')) return toV7(+k.charAt(1));
     if (k === 'peer') return toPeer();
     if (k === 'peer2') return toPeer2();
     if (k === 'mp') return toMp();
@@ -1807,15 +1817,16 @@ html.dk-open,html.dk-open body{overflow:hidden}
     if (w) waitStart(); else waitStop();
     for (var i = 1; i <= 5; i++) $('p' + i).hidden = i !== n;
     // sign, then the one, two or three emails this signer is asked for (22 Nov 2026), then give
-    var q = mailSeq(), all = q.length + 2, k = n === 3 ? 'mp' : pe ? (S.lordIdx ? 'peer2' : 'peer') : mi ? 'min' : '';
+    var q = mailSeq(), all = q.length + 2, k = n === 3 ? 'mp' : pe ? (VOTE7 && S.v7 ? 'v' + (S.v7i || 0) : S.lordIdx ? 'peer2' : 'peer') : mi ? 'min' : '';
     var at = k ? 2 + Math.max(0, q.indexOf(k)) : (pt || n === 4 || c || sh) ? all : n;
     if (MONEY) at = (pt || n === 4 || (n === 5 && !S.signed)) ? 1 : (n === 1 || w) ? 2 : k ? 3 + Math.max(0, q.indexOf(k)) : all + 1;
     var dots = $('dots').children;
+    while (dots.length < all) $('dots').appendChild(document.createElement('li'));
     for (var j = 0; j < dots.length; j++) { dots[j].hidden = j >= all; dots[j].classList.toggle('on', j < at); }
     $('stepLbl').textContent = at <= all ? 'Step ' + at + ' of ' + all : 'Done';
     if (MONEY && S.deck) {   // from the pitch: 1/3 Back the campaign, 2/3 Sign our petition, 3/3 the emails (Marcus, 26 Nov 2026)
       var st3 = at === 1 ? 1 : at === 2 ? 2 : k ? 3 : 0;
-      var lb3 = ['', 'Back the campaign', 'Sign our petition', k === 'mp' ? 'Email your MP' : k === 'min' ? 'Email the Minister' : 'Email a member of the Lords'][st3];
+      var lb3 = ['', 'Back the campaign', 'Sign our petition', k === 'mp' ? 'Email your MP' : k === 'min' ? 'Email the Minister' : /^v/.test(k) ? 'Email ' + (+k.charAt(1) + 1) + ' of 8' : 'Email a member of the Lords'][st3];
       for (var j3 = 0; j3 < dots.length; j3++) { dots[j3].hidden = j3 >= 3; dots[j3].classList.toggle('on', st3 ? j3 < st3 : true); }
       $('stepLbl').innerHTML = st3 ? '<b>' + st3 + '/3</b>' + lb3 : 'Done';
     }
@@ -2296,7 +2307,7 @@ html.dk-open,html.dk-open body{overflow:hidden}
     setTimeout(function () { if (window.gvEnds) gvEnds(); }, 60);
     var days = Math.max(1, Math.ceil((VOTE - Date.now()) / 864e5));
     $('gvDays').textContent = days === 1 ? '1 day' : days + ' days';
-    var sent = ['mp', 'peer', 'peer2', 'min'].filter(function (k) { return S.done && S.done[k]; }).length;
+    var sent = ['mp', 'peer', 'peer2', 'min'].concat(V7_KEYS).filter(function (k) { return S.done && S.done[k]; }).length;
     $('gvOkTxt').textContent = sent ? "You've signed and sent " + (sent === 1 ? 'an email' : sent + ' emails') + '.' + (sent >= mailSeq().length ? ' Earn your last star here.' : '') : 'Signature confirmed';
     getJson('social/summary').then(function (d) {
       var f = d && d.followers; if (!f || !f.now) return;
@@ -2478,7 +2489,7 @@ html.dk-open,html.dk-open body{overflow:hidden}
   var MP_KEEP = 'ep_petition_mp';
   function keepMp(step) {
     if (DEMO) return;
-    try { localStorage.setItem(MP_KEEP, JSON.stringify({ at: Date.now(), step: step || 'mp', peer: S.peer || null, lords: S.lords || null, lordIdx: S.lordIdx || 0, untabled: !!S.untabled, peerParty: S.peerParty || 0, done: S.done || {}, mpDone: !!S.mpDone, me: { first: S.me.first, last: S.me.last, pc: S.me.pc, town: S.me.town, emailOk: S.me.emailOk },
+    try { localStorage.setItem(MP_KEEP, JSON.stringify({ at: Date.now(), step: step || 'mp', peer: S.peer || null, lords: S.lords || null, lordIdx: S.lordIdx || 0, v7: S.v7 || null, v7own: S.v7own || '', untabled: !!S.untabled, peerParty: S.peerParty || 0, done: S.done || {}, mpDone: !!S.mpDone, me: { first: S.me.first, last: S.me.last, pc: S.me.pc, town: S.me.town, emailOk: S.me.emailOk },
       mp: S.mp, turnMp: S.turnMp, count: S.count, sig: S.sig, key: S.key, backer: !!S.backer, fundSeen: !!S.fundSeen, paid: !!S.paid, shareSeen: !!S.shareSeen, myNumber: S.myNumber })); } catch (e) {}
   }
   function dropMp() { try { localStorage.removeItem(MP_KEEP); } catch (e) {} }
@@ -2489,13 +2500,13 @@ html.dk-open,html.dk-open body{overflow:hidden}
     S.me = k.me; S.mp = k.mp; S.turnMp = k.turnMp != null ? k.turnMp : null; S.count = Math.max(S.count || 0, k.count || 0); S.sig = k.sig || 0; S.key = k.key || '';
     S.backer = k.backer; S.fundSeen = k.fundSeen; S.paid = k.paid; S.shareSeen = k.shareSeen; S.myNumber = k.myNumber || 0;
     S.abroad = false; S.signed = true; S.peer = k.peer || null; S.peerParty = k.peerParty || 0; S.done = k.done || {}; S.mpDone = !!k.mpDone;
-    S.lords = k.lords || null; S.lordIdx = k.lordIdx || 0; S.untabled = !!k.untabled;
+    S.lords = k.lords || null; S.lordIdx = k.lordIdx || 0; S.untabled = !!k.untabled; S.v7 = k.v7 || null; S.v7own = k.v7own || '';
     // a peer taken off the list since (1547: the Lord Chamberlain, who does not vote; Marcus, 1 Dec 2026) is asked for again
     if (S.lords && S.lords.some(function (l) { return l && [1547].indexOf(+l.id) >= 0; })) S.lords = null;
     if (S.lords) S.peerAsked = true;
     updateSticky();
     document.querySelectorAll('.me-first').forEach(function (el) { el.textContent = S.me.first; });
-    if (k.step === 'min') toMin(true); else if (k.step === 'mp') toMp(true); else if (k.step === 'peer2') toPeer2(true); else toPeer(true);
+    if (VOTE7 && /^v\d$/.test(k.step || '')) toV7(+k.step.charAt(1), true); else if (k.step === 'min') toMin(true); else if (k.step === 'mp') toMp(true); else if (k.step === 'peer2') toPeer2(true); else toPeer(true);
     return true;
   }
   function toMp(resumed) {
@@ -2537,10 +2548,11 @@ html.dk-open,html.dk-open body{overflow:hidden}
     b.addEventListener('click', function () {
       var id = b.getAttribute('data-copy'), text = $(id).textContent, kind = (id.match(/^(mp|peer|min)/) || ['', 'mp'])[1];
       if (kind === 'peer' && LORDS2 && S.lordIdx) kind = 'peer2';
+      if (kind === 'peer' && VOTE7 && S.v7) kind = 'v' + (S.v7i || 0);
       var shown = function () {
         b.classList.add('done'); b.setAttribute('data-l', 'Copied'); b.setAttribute('aria-label', 'Copied');
         S[kind + 'Copied'] = true;
-        track(kind + '_copied', id + (/^peer/.test(kind) ? ' ' + pickPeer().id : ''));
+        if (/^v\d$/.test(kind)) track('v7_copied', id + ' ' + kind.charAt(1)); else track(kind + '_copied', id + (/^peer/.test(kind) ? ' ' + pickPeer().id : ''));
       };
       var letter = LORDS2 && (id === 'peerMsg' || id === 'minMsg') ? null : { mpMsg: mpLetter, peerMsg: peerLetter, minMsg: minLetter }[id] || null;
       // the letter goes as rich text too, so its bold titles stay bold when pasted into an email
@@ -2632,10 +2644,113 @@ html.dk-open,html.dk-open body{overflow:hidden}
     if (resumed) toast('Welcome back. Your letter is still here, ready to copy.');
   }
   $('peerDone').addEventListener('click', function () {
+    if (VOTE7 && S.v7) { var vi = S.v7i || 0; track('v7_done', vi + ' ' + v7Rid(vi)); earn('v' + vi); return nextMail('v' + vi); }
     var k = LORDS2 && S.lordIdx ? 'peer2' : 'peer';
     track(k + '_done', String(pickPeer().id)); S[k + 'Done'] = true; earn(k); nextMail(k);
   });
-  $('peerSkip').addEventListener('click', function () { var k = LORDS2 && S.lordIdx ? 'peer2' : 'peer'; track(k + '_skip', String(pickPeer().id)); nextMail(k); });
+  $('peerSkip').addEventListener('click', function () { if (VOTE7 && S.v7) { track('v7_skip', (S.v7i || 0) + ' ' + v7Rid(S.v7i || 0)); return nextMail('v' + (S.v7i || 0)); } var k = LORDS2 && S.lordIdx ? 'peer2' : 'peer'; track(k + '_skip', String(pickPeer().id)); nextMail(k); });
+
+  // ---------------------------------------------------------------- eight emails before the Lords vote (Marcus, 5 to 6 Dec 2026)
+  // Central gives each signer theirs once and keeps them: six different peers (spread evenly, the party leaders, chief
+  // whips and the Crossbench Convenor at three times the share), Lord Lemos and the Bill team, and a group of about ten
+  // other ministers at their departments. Windows email programs want addresses split by semicolons, others by commas.
+  var V7_SEP = /Windows/i.test(navigator.userAgent || '') ? '; ' : ', ';
+  function v7When() {
+    try {
+      var p = new Date().toLocaleDateString('en-GB', { timeZone: 'Europe/London' }).split('/');
+      var days = Math.round((Date.UTC(2026, 11, 7) - Date.UTC(+p[2], +p[1] - 1, +p[0])) / 864e5);
+      if (!isNaN(days)) return days <= 0 ? 'today' : days === 1 ? 'tomorrow' : 'on Monday';
+    } catch (e) {}
+    return (S.v7 && S.v7.when) || 'on Monday';
+  }
+  function v7Rid(i) { var e = S.v7 && S.v7.emails[i]; return e ? (e.id ? String(e.id) : e.kind + e.idx) : ''; }
+  function demoV7() {
+    var s = S.sig || 1;
+    var P = function (slot, id, name, short, to, idx, role) {
+      return { slot: slot, kind: role ? 'whip' : 'peer', id: id, name: name, short: short, greeting: 'Dear ' + short + ',', role: role || '', to: [to], idx: idx, n: (s * 7 + slot) % 60 };
+    };
+    return { ok: true, when: v7When(), emails: [
+      P(0, 738, 'Lord Alton of Liverpool', 'Lord Alton', 'altond@parliament.uk', 3),
+      { slot: 1, kind: 'lemos', name: "Lord Lemos and the Bill's ministers", greeting: 'Dear Lord Lemos and Ministers,', to: ['Gerard.Lemos@justice.gov.uk', 'ps.gerardlemos@justice.gov.uk', 'ps.alexdavies-jones@justice.gov.uk'], idx: 0, n: s },
+      P(2, 4354, 'The Earl of Kinnoull', 'Lord Kinnoull', 'kinnoull@parliament.uk', 6, 'Convenor of the Crossbench Peers'),
+      { slot: 3, kind: 'mins', name: '3 Government ministers', names: ['Shabana Mahmood', 'Pat McFadden', 'Heidi Alexander'], greeting: 'Dear Ministers,', to: ['Shabana.Mahmood@homeoffice.gov.uk', 'Pat.McFadden@dwp.gov.uk', 'Heidi.Alexander@dft.gov.uk'], idx: 1 + s % 5, n: s },
+      P(4, 3804, 'Baroness Butler-Sloss', 'Baroness Butler-Sloss', 'butlerslosse@parliament.uk', 40),
+      P(5, 56, 'Lord Arbuthnot of Edrom', 'Lord Arbuthnot', 'arbuthnotj@parliament.uk', 41),
+      P(6, 14, 'Lord Redwood', 'Lord Redwood', 'redwoodj@parliament.uk', 42),
+      P(7, 4241, 'Baroness Brinton', 'Baroness Brinton', 'brintons@parliament.uk', 43)
+    ] };
+  }
+  function getV7(then) {
+    if (S.v7) return then(true);
+    if (DEMO) { S.v7 = demoV7(); return then(true); }
+    if (!S.sig || !S.key) return then(false);
+    var tries = 0, again = function () { if (++tries < 3) setTimeout(ask, 2500); else then(false); };
+    function ask() {
+      post('petition/lords7', { sig: S.sig, key: S.key }).then(function (d) {
+        if (d && d.ok && d.emails && d.emails.length === 8) { S.v7 = d; return then(true); }
+        if (d && d.field === 'closed') return then(false);
+        again();
+      }, again);
+    }
+    ask();
+  }
+  function v7Mail(e) { return V7.compose(e, { when: v7When(), sig: S.sig || 1, own: S.v7own || '', me: S.me || {} }); }
+  function v7Draw() {
+    var e = S.v7.emails[S.v7i || 0], m = v7Mail(e);
+    $('peerSubj').textContent = m.subject;
+    $('peerMsg').innerHTML = esc(m.text);
+  }
+  function toV7(i, resumed) {
+    if (!S.v7) return getV7(function (ok) {
+      if (ok) return toV7(i, resumed);
+      S.v7Failed = true;
+      track('v7_failed');
+      nextMail('v7');     // past the last email: on to the money ask
+    });
+    S.v7i = i;
+    var e = S.v7.emails[i], lord = e.kind === 'peer' || e.kind === 'whip', many = e.to.length > 1;
+    $('peerOk').hidden = i > 0 || !S.okTxt || !!resumed || !!S.peerOkShown;
+    $('peerOkTxt').textContent = S.okTxt || '';
+    S.peerOkShown = true;
+    $('peerPick').hidden = true; $('peerShow').hidden = false;
+    $('peerH').textContent = 'Email ' + (i + 1) + ' of 8: ' + (e.kind === 'lemos' ? 'the ministers in charge of the Bill'
+      : e.kind === 'mins' ? e.to.length + ' Government ministers' : i === 0 ? 'a member of the House of Lords' : 'another member of the House of Lords');
+    $('peerWhyBox').hidden = i !== 0;
+    $('peerWhy').textContent = 'Peers vote on Baroness Jones\'s amendments ' + v7When() + '. These are eight short emails, each to different people and each worded differently, so every one counts.';
+    $('peerCopyHint').hidden = false;
+    $('peerBack').hidden = $('peerBackDot').hidden = i === 0;
+    $('peerFrom').textContent = e.kind === 'lemos' ? 'Lord Lemos runs the Bill in the House of Lords. This goes to him and the team working on it:'
+      : e.kind === 'mins' ? 'This goes to ' + e.to.length + ' ministers at their departments:'
+      : i === 0 ? 'We have shared out every member of the House of Lords among our signers. Yours is:' : 'Your next member of the House of Lords is:';
+    $('peerName').textContent = e.kind === 'lemos' ? 'Lord Lemos and the Bill team' : e.kind === 'mins' ? e.to.length + ' Government ministers' : e.name;
+    $('peerParty').textContent = e.kind === 'lemos' ? 'Ministry of Justice' : e.kind === 'mins' ? (e.names || []).join(', ') : e.role || 'Member of the House of Lords';
+    $('peerDot').innerHTML = lord || e.kind === 'lemos' ? '<img src="https://members-api.parliament.uk/api/Members/' + (lord ? e.id : 5382) + '/Thumbnail" alt="" onerror="this.remove()">' : '';
+    if (e.kind === 'mins') $('peerDot').textContent = String(e.to.length);
+    $('peerMine').hidden = !lord;
+    $('peerMine').textContent = lord ? 'You are one of a small group of people writing to ' + e.name + '.' : '';
+    $('peerVia').hidden = !many;
+    $('peerVia').textContent = many ? 'Paste all ' + e.to.length + ' addresses into the To box.' : '';
+    $('peerRules').hidden = false;
+    $('v7OwnBox').hidden = false;
+    $('v7Own').value = S.v7own || '';
+    $('peerDone').textContent = i === 7 ? 'I have sent the last email' : 'I have sent it';
+    $('peerMail').textContent = e.to.join(V7_SEP);
+    v7Draw();
+    document.querySelectorAll('#ppeer .cp-b').forEach(function (b) { b.classList.remove('done'); b.setAttribute('data-l', 'Copy'); b.setAttribute('aria-label', 'Copy'); });
+    S.peerSeen = true;
+    track(resumed ? 'v7_resumed' : 'v7_seen', i + ' ' + v7Rid(i));
+    keepMp('v' + i);
+    go('peer');
+    if (resumed) toast('Welcome back. Your email is still here, ready to copy.');
+  }
+  $('v7Own').addEventListener('input', function () {
+    S.v7own = $('v7Own').value.replace(/\s+/g, ' ').slice(0, 300);
+    if (!S.v7) return;
+    v7Draw();
+    var b = document.querySelector('[data-copy="peerMsg"]');
+    if (b) { b.classList.remove('done'); b.setAttribute('data-l', 'Copy'); b.setAttribute('aria-label', 'Copy'); }
+    keepMp('v' + (S.v7i || 0));
+  });
 
   // ---------------------------------------------------------------- two Lords, then the ministers (Marcus, 30 Nov 2026)
   // Central gives each signer two members of the House of Lords and keeps them: the party leads on the Bill and the
@@ -2689,7 +2804,7 @@ html.dk-open,html.dk-open body{overflow:hidden}
   }
   var LORD_ROLE = { lead: 1 };
   function toPeer2(resumed) { S.lordIdx = 1; toLord(resumed); }
-  $('peerBack').addEventListener('click', function () { track('peer2_back', String(pickPeer().id)); toPeer(); });
+  $('peerBack').addEventListener('click', function () { if (VOTE7 && S.v7) { track('v7_back', String(S.v7i || 0)); return toV7(Math.max(0, (S.v7i || 0) - 1)); } track('peer2_back', String(pickPeer().id)); toPeer(); });
   $('minBack').addEventListener('click', function () { track('min_back'); toPeer2(); });
   $('ptBack').addEventListener('click', function () { track('pitch_back'); dropCard(); toMin(); });
   function toLord(resumed) {
@@ -3063,6 +3178,16 @@ html.dk-open,html.dk-open body{overflow:hidden}
     give: '<b>Star earned.</b> You are backing the campaign.',
     sign: '<b>Star earned.</b> You have signed our petition.'
   };
+  V7_KEYS.forEach(function (k, i) { RW_TXT[k] = '<b>Star earned.</b> Email ' + (i + 1) + ' of 8 sent.'; });
+  if (VOTE7) (function () {
+    var row = document.querySelector('#rw .rw-row'), give = row && row.querySelector('[data-rw="give"]');
+    if (!row) return;
+    V7_KEYS.forEach(function (k, i) {
+      var el = document.createElement('span'); el.className = 'rw-i'; el.setAttribute('data-rw', k);
+      el.innerHTML = '<span class="rw-b" aria-hidden="true">&#9733;</span>' + (i + 1);
+      row.insertBefore(el, give);
+    });
+  })();
   function earn(k) {
     S.done = S.done || {};
     if (S.done[k]) return;
@@ -3639,7 +3764,7 @@ html.dk-open,html.dk-open body{overflow:hidden}
   // ---------------------------------------------------------------- 5: done
   function finish() {
     if (MONEY) {
-      var sent = ['mp', 'peer', 'peer2', 'min'].filter(function (k) { return S.done && S.done[k]; }).length;
+      var sent = ['mp', 'peer', 'peer2', 'min'].concat(V7_KEYS).filter(function (k) { return S.done && S.done[k]; }).length;
       var did = (S.paid ? ['funded the campaign'] : []).concat(['signed our petition'])
         .concat(sent ? ['emailed ' + (sent === 1 ? 'a lawmaker' : sent + ' lawmakers')] : []);
       $('doneTick').hidden = false;
