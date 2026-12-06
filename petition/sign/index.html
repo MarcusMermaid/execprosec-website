@@ -226,7 +226,6 @@ html.fund3 .rw{display:none!important}
 .f input,.f textarea{width:100%;height:48px;border:1.5px solid var(--field);border-radius:3px;background:var(--paper);color:var(--ink);
   padding:0 12px;font-size:16px;transition:border-color .15s,box-shadow .15s}
 .f textarea{height:auto;min-height:220px;padding:10px 12px;line-height:1.45;font-size:15px;resize:vertical}
-.v7own{margin:10px 0 4px}.v7own label{font-size:13px}.v7own textarea{min-height:64px}
 .f input:focus,.f textarea:focus{outline:none;border-color:var(--navy);box-shadow:0 0 0 3px rgba(221,188,102,.55)}
 .f.bad input,.f.bad textarea{border-color:var(--red)}
 .err{font-size:13px;color:var(--red-dk)}
@@ -474,6 +473,8 @@ legend{padding:0;margin:0 0 8px;font-size:14px;font-weight:600;line-height:1.4;c
    the address by hand and got "morrowm@parliament.ukCopy", so their letters bounced. Tapping an address or subject
    now selects exactly that. */
 .cp-l::before,.cp-b::before{content:attr(data-l)}
+.cp-note{margin-left:6px;font-style:normal;font-weight:500;letter-spacing:0;text-transform:none;color:var(--muted)}
+.rw-i.tap{cursor:pointer}.rw-i.tap:hover .rw-b{border-color:var(--navy)}
 .cp-l,.cp-b{-webkit-user-select:none;user-select:none}
 .cp:not(.cp-msg) .cp-v{-webkit-user-select:all;user-select:all}
 .cp-b:disabled{opacity:.4;cursor:default}
@@ -896,7 +897,6 @@ html.dk-open,html.dk-open body{overflow:hidden}
       <div class="cp"><span class="cp-l" data-l="Subject"></span><span class="cp-v" id="mpSubj"></span><button class="cp-b" type="button" data-copy="mpSubj" data-l="Copy" aria-label="Copy"></button></div>
       <p class="notice gold mp-back" id="mpBack" hidden>Welcome back. Your letter is still here, ready to copy.</p>
       <div class="cp cp-msg"><span class="cp-l" data-l="Message"></span><span class="cp-v" id="mpMsg" tabindex="0"></span><button class="cp-b" type="button" data-copy="mpMsg" data-l="Copy" aria-label="Copy"></button></div>
-      <p class="mp-hint">Scroll the box to read it all. Copy copies the whole letter. If you leave to paste it, this page keeps it for you.</p>
       <button class="btn navy" type="button" id="mpDone">Done, next</button>
       <p class="alt"><button class="link" type="button" id="mpSkip">Skip</button></p>
     </div>
@@ -922,9 +922,7 @@ html.dk-open,html.dk-open body{overflow:hidden}
       <p class="mp-hint" id="peerVia" hidden></p>
       <div class="cp"><span class="cp-l" data-l="To"></span><span class="cp-v" id="peerMail"></span><button class="cp-b" type="button" data-copy="peerMail" data-l="Copy" aria-label="Copy"></button></div>
       <div class="cp"><span class="cp-l" data-l="Subject"></span><span class="cp-v" id="peerSubj"></span><button class="cp-b" type="button" data-copy="peerSubj" data-l="Copy" aria-label="Copy"></button></div>
-      <div class="cp cp-msg"><span class="cp-l" data-l="Message"></span><span class="cp-v" id="peerMsg" tabindex="0"></span><button class="cp-b" type="button" data-copy="peerMsg" data-l="Copy" aria-label="Copy"></button></div>
-      <p class="mp-hint">Scroll the box to read it all. Copy copies the whole letter. If you leave to paste it, this page keeps it for you.</p>
-      <div class="f v7own" id="v7OwnBox" hidden><label for="v7Own">Add a line of your own (optional). It goes in every email after the first line.</label><textarea id="v7Own" rows="2" maxlength="300"></textarea></div>
+      <div class="cp cp-msg"><span class="cp-l" data-l="Message"><em class="cp-note">(Uniquely worded for each email, not a template)</em></span><span class="cp-v" id="peerMsg" tabindex="0"></span><button class="cp-b" type="button" data-copy="peerMsg" data-l="Copy" aria-label="Copy"></button></div>
       <p class="mp-hint" id="peerRules" hidden>Feel free to change it into your own words. Firm and polite works best: no swearing, no threats and nothing personal.</p>
       <button class="btn navy" type="button" id="peerDone">Done, next</button>
       <p class="alt"><button class="link" type="button" id="peerBack" hidden>Back</button><span id="peerBackDot" hidden> · </span><button class="link" type="button" id="peerSkip">Skip</button></p>
@@ -947,7 +945,6 @@ html.dk-open,html.dk-open body{overflow:hidden}
       <div class="cp"><span class="cp-l" data-l="To"></span><span class="cp-v" id="minMail"></span><button class="cp-b" type="button" data-copy="minMail" data-l="Copy" aria-label="Copy"></button></div>
       <div class="cp"><span class="cp-l" data-l="Subject"></span><span class="cp-v" id="minSubj"></span><button class="cp-b" type="button" data-copy="minSubj" data-l="Copy" aria-label="Copy"></button></div>
       <div class="cp cp-msg"><span class="cp-l" data-l="Message"></span><span class="cp-v" id="minMsg" tabindex="0"></span><button class="cp-b" type="button" data-copy="minMsg" data-l="Copy" aria-label="Copy"></button></div>
-      <p class="mp-hint">Scroll the box to read it all. Copy copies the whole letter. If you leave to paste it, this page keeps it for you.</p>
       <button class="btn navy" type="button" id="minDone">Done, next</button>
       <p class="alt"><button class="link" type="button" id="minBack" hidden>Back</button><span id="minBackDot" hidden> · </span><button class="link" type="button" id="minSkip">Skip</button></p>
     </div>
@@ -1228,7 +1225,7 @@ html.dk-open,html.dk-open body{overflow:hidden}
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<script src="/petition/sign/vote7.js?v=2"></script>
+<script src="/petition/sign/vote7.js?v=3"></script>
 <script>
 (function () {
   'use strict';
@@ -1369,11 +1366,12 @@ html.dk-open,html.dk-open body{overflow:hidden}
   var LORDS2 = true;
   // Marcus, 3 Dec 2026: "We need to stop the emails being sent out from the petition. We need to pause it." No email
   // step is shown; signers see the pause note and the money ask. Set MAIL_PAUSED to false to bring the emails back.
-  // Marcus, 5 to 6 Dec 2026 (PREVIEW ONLY): eight emails before the Lords vote on Monday 7 December, switched off by
-  // themselves from Tuesday 8 December. Central gives each signer six peers, the Bill's ministers and a group of other
-  // ministers (petition/lords7); vote7.js words each email so that no recipient gets the same one twice.
+  // Marcus, 5 to 6 Dec 2026 (PREVIEW ONLY): seven emails before the Lords vote on Monday 7 December, switched off by
+  // themselves from Tuesday 8 December. Central gives each signer six peers and the Bill's ministers (petition/lords7);
+  // vote7.js words each email so that no recipient gets the same one twice.
   var VOTE7 = Date.now() < Date.parse('2026-12-08T00:00:00Z') && !!window.V7;
-  var V7_KEYS = ['v0', 'v1', 'v2', 'v3', 'v4', 'v5', 'v6', 'v7'];
+  // Marcus, 6 Dec 2026: seven emails, not eight (the rotating ministers' email is gone)
+  var V7_KEYS = ['v0', 'v1', 'v2', 'v3', 'v4', 'v5', 'v6'];
   var MAIL_PAUSED = !VOTE7;
   function mailSeq() {
     if (MAIL_PAUSED) return [];
@@ -1826,7 +1824,7 @@ html.dk-open,html.dk-open body{overflow:hidden}
     $('stepLbl').textContent = at <= all ? 'Step ' + at + ' of ' + all : 'Done';
     if (MONEY && S.deck) {   // from the pitch: 1/3 Back the campaign, 2/3 Sign our petition, 3/3 the emails (Marcus, 26 Nov 2026)
       var st3 = at === 1 ? 1 : at === 2 ? 2 : k ? 3 : 0;
-      var lb3 = ['', 'Back the campaign', 'Sign our petition', k === 'mp' ? 'Email your MP' : k === 'min' ? 'Email the Minister' : /^v/.test(k) ? 'Email ' + (+k.charAt(1) + 1) + ' of 8' : 'Email a member of the Lords'][st3];
+      var lb3 = ['', 'Back the campaign', 'Sign our petition', k === 'mp' ? 'Email your MP' : k === 'min' ? 'Email the Minister' : /^v/.test(k) ? 'Email ' + (+k.charAt(1) + 1) + ' of ' + V7_KEYS.length : 'Email a member of the Lords'][st3];
       for (var j3 = 0; j3 < dots.length; j3++) { dots[j3].hidden = j3 >= 3; dots[j3].classList.toggle('on', st3 ? j3 < st3 : true); }
       $('stepLbl').innerHTML = st3 ? '<b>' + st3 + '/3</b>' + lb3 : 'Done';
     }
@@ -2489,7 +2487,7 @@ html.dk-open,html.dk-open body{overflow:hidden}
   var MP_KEEP = 'ep_petition_mp';
   function keepMp(step) {
     if (DEMO) return;
-    try { localStorage.setItem(MP_KEEP, JSON.stringify({ at: Date.now(), step: step || 'mp', peer: S.peer || null, lords: S.lords || null, lordIdx: S.lordIdx || 0, v7: S.v7 || null, v7own: S.v7own || '', untabled: !!S.untabled, peerParty: S.peerParty || 0, done: S.done || {}, mpDone: !!S.mpDone, me: { first: S.me.first, last: S.me.last, pc: S.me.pc, town: S.me.town, emailOk: S.me.emailOk },
+    try { localStorage.setItem(MP_KEEP, JSON.stringify({ at: Date.now(), step: step || 'mp', peer: S.peer || null, lords: S.lords || null, lordIdx: S.lordIdx || 0, v7: S.v7 || null, untabled: !!S.untabled, peerParty: S.peerParty || 0, done: S.done || {}, mpDone: !!S.mpDone, me: { first: S.me.first, last: S.me.last, pc: S.me.pc, town: S.me.town, emailOk: S.me.emailOk },
       mp: S.mp, turnMp: S.turnMp, count: S.count, sig: S.sig, key: S.key, backer: !!S.backer, fundSeen: !!S.fundSeen, paid: !!S.paid, shareSeen: !!S.shareSeen, myNumber: S.myNumber })); } catch (e) {}
   }
   function dropMp() { try { localStorage.removeItem(MP_KEEP); } catch (e) {} }
@@ -2500,7 +2498,7 @@ html.dk-open,html.dk-open body{overflow:hidden}
     S.me = k.me; S.mp = k.mp; S.turnMp = k.turnMp != null ? k.turnMp : null; S.count = Math.max(S.count || 0, k.count || 0); S.sig = k.sig || 0; S.key = k.key || '';
     S.backer = k.backer; S.fundSeen = k.fundSeen; S.paid = k.paid; S.shareSeen = k.shareSeen; S.myNumber = k.myNumber || 0;
     S.abroad = false; S.signed = true; S.peer = k.peer || null; S.peerParty = k.peerParty || 0; S.done = k.done || {}; S.mpDone = !!k.mpDone;
-    S.lords = k.lords || null; S.lordIdx = k.lordIdx || 0; S.untabled = !!k.untabled; S.v7 = k.v7 || null; S.v7own = k.v7own || '';
+    S.lords = k.lords || null; S.lordIdx = k.lordIdx || 0; S.untabled = !!k.untabled; S.v7 = k.v7 || null;
     // a peer taken off the list since (1547: the Lord Chamberlain, who does not vote; Marcus, 1 Dec 2026) is asked for again
     if (S.lords && S.lords.some(function (l) { return l && [1547].indexOf(+l.id) >= 0; })) S.lords = null;
     if (S.lords) S.peerAsked = true;
@@ -2673,11 +2671,10 @@ html.dk-open,html.dk-open body{overflow:hidden}
       P(0, 738, 'Lord Alton of Liverpool', 'Lord Alton', 'altond@parliament.uk', 3),
       { slot: 1, kind: 'lemos', name: "Lord Lemos and the Bill's ministers", greeting: 'Dear Lord Lemos and Ministers,', to: ['Gerard.Lemos@justice.gov.uk', 'ps.gerardlemos@justice.gov.uk', 'ps.alexdavies-jones@justice.gov.uk'], idx: 0, n: s },
       P(2, 4354, 'The Earl of Kinnoull', 'Lord Kinnoull', 'kinnoull@parliament.uk', 6, 'Convenor of the Crossbench Peers'),
-      { slot: 3, kind: 'mins', name: '3 Government ministers', names: ['Shabana Mahmood', 'Pat McFadden', 'Heidi Alexander'], greeting: 'Dear Ministers,', to: ['Shabana.Mahmood@homeoffice.gov.uk', 'Pat.McFadden@dwp.gov.uk', 'Heidi.Alexander@dft.gov.uk'], idx: 1 + s % 5, n: s },
-      P(4, 4297, 'Baroness Jones of Moulsecoomb', 'Baroness Jones', 'jonesjb@parliament.uk', 0, 'jones'),
-      P(5, 56, 'Lord Arbuthnot of Edrom', 'Lord Arbuthnot', 'arbuthnotj@parliament.uk', 41),
-      P(6, 14, 'Lord Redwood', 'Lord Redwood', 'redwoodj@parliament.uk', 42),
-      P(7, 4241, 'Baroness Brinton', 'Baroness Brinton', 'brintons@parliament.uk', 43)
+      P(3, 4297, 'Baroness Jones of Moulsecoomb', 'Baroness Jones', 'jonesjb@parliament.uk', 0, 'jones'),
+      P(4, 56, 'Lord Arbuthnot of Edrom', 'Lord Arbuthnot', 'arbuthnotj@parliament.uk', 41),
+      P(5, 14, 'Lord Redwood', 'Lord Redwood', 'redwoodj@parliament.uk', 42),
+      P(6, 4241, 'Baroness Brinton', 'Baroness Brinton', 'brintons@parliament.uk', 43)
     ] };
   }
   function getV7(then) {
@@ -2687,14 +2684,14 @@ html.dk-open,html.dk-open body{overflow:hidden}
     var tries = 0, again = function () { if (++tries < 3) setTimeout(ask, 2500); else then(false); };
     function ask() {
       post('petition/lords7', { sig: S.sig, key: S.key }).then(function (d) {
-        if (d && d.ok && d.emails && d.emails.length === 8) { S.v7 = d; return then(true); }
+        if (d && d.ok && d.emails && d.emails.length === V7_KEYS.length) { S.v7 = d; return then(true); }
         if (d && d.field === 'closed') return then(false);
         again();
       }, again);
     }
     ask();
   }
-  function v7Mail(e) { return V7.compose(e, { when: v7When(), sig: S.sig || 1, own: S.v7own || '', me: S.me || {} }); }
+  function v7Mail(e) { return V7.compose(e, { when: v7When(), sig: S.sig || 1, own: '', me: S.me || {} }); }
   function v7Draw() {
     var e = S.v7.emails[S.v7i || 0], m = v7Mail(e);
     $('peerSubj').textContent = m.subject;
@@ -2713,17 +2710,18 @@ html.dk-open,html.dk-open body{overflow:hidden}
     $('peerOkTxt').textContent = S.okTxt || '';
     S.peerOkShown = true;
     $('peerPick').hidden = true; $('peerShow').hidden = false;
-    $('peerH').textContent = 'Email ' + (i + 1) + ' of 8: ' + (e.kind === 'lemos' ? 'the ministers in charge of the Bill'
+    $('peerH').textContent = 'Email ' + (i + 1) + ' of ' + V7_KEYS.length + ': ' + (e.kind === 'lemos' ? 'the ministers in charge of the Bill'
       : e.kind === 'jones' ? 'Baroness Jones, who tabled the amendments'
       : e.kind === 'mins' ? e.to.length + ' Government ministers' : i === 0 ? 'a member of the House of Lords' : 'another member of the House of Lords');
     $('peerWhyBox').hidden = i !== 0;
-    $('peerWhy').textContent = 'Peers vote on Baroness Jones\'s amendments ' + v7When() + '. These are eight short emails, each to different people and each worded differently, so every one counts.';
+    $('peerWhy').textContent = 'Peers vote on Baroness Jones\'s amendments ' + v7When() + '. These are seven short emails, each to different people and each worded differently, so every one counts.';
     $('peerCopyHint').hidden = false;
     $('peerBack').hidden = $('peerBackDot').hidden = i === 0;
     $('peerFrom').textContent = e.kind === 'lemos' ? 'Lord Lemos runs the Bill in the House of Lords. This goes to him and the team working on it:'
       : e.kind === 'mins' ? 'This goes to ' + e.to.length + ' ministers at their departments:'
       : e.kind === 'jones' ? 'Baroness Jones tabled the amendments to include MPs and peers. This email thanks her and asks her to force a vote, whatever happens:'
-      : i === 0 ? 'We have shared out every member of the House of Lords among our signers. Yours is:' : 'Your next member of the House of Lords is:';
+      : '';
+    $('peerFrom').hidden = !$('peerFrom').textContent;
     $('peerName').textContent = e.kind === 'lemos' ? 'Lord Lemos and the Bill team' : e.kind === 'mins' ? e.to.length + ' Government ministers' : e.name;
     $('peerParty').textContent = e.kind === 'lemos' ? 'Ministry of Justice' : e.kind === 'mins' ? (e.names || []).join(', ')
       : e.kind === 'jones' ? 'Tabled the amendments to include MPs and peers' : e.role || 'Member of the House of Lords';
@@ -2734,9 +2732,7 @@ html.dk-open,html.dk-open body{overflow:hidden}
     $('peerVia').hidden = !many;
     $('peerVia').textContent = many ? 'Paste all ' + e.to.length + ' addresses into the To box.' : '';
     $('peerRules').hidden = false;
-    $('v7OwnBox').hidden = false;
-    $('v7Own').value = S.v7own || '';
-    $('peerDone').textContent = i === 7 ? 'I have sent the last email' : 'I have sent it';
+    $('peerDone').textContent = i === V7_KEYS.length - 1 ? 'I have sent the last email' : 'I have sent it';
     $('peerMail').textContent = e.to.join(V7_SEP);
     v7Draw();
     document.querySelectorAll('#ppeer .cp-b').forEach(function (b) { b.classList.remove('done'); b.setAttribute('data-l', 'Copy'); b.setAttribute('aria-label', 'Copy'); });
@@ -2746,14 +2742,6 @@ html.dk-open,html.dk-open body{overflow:hidden}
     go('peer');
     if (resumed) toast('Welcome back. Your email is still here, ready to copy.');
   }
-  $('v7Own').addEventListener('input', function () {
-    S.v7own = $('v7Own').value.replace(/\s+/g, ' ').slice(0, 300);
-    if (!S.v7) return;
-    v7Draw();
-    var b = document.querySelector('[data-copy="peerMsg"]');
-    if (b) { b.classList.remove('done'); b.setAttribute('data-l', 'Copy'); b.setAttribute('aria-label', 'Copy'); }
-    keepMp('v' + (S.v7i || 0));
-  });
 
   // ---------------------------------------------------------------- two Lords, then the ministers (Marcus, 30 Nov 2026)
   // Central gives each signer two members of the House of Lords and keeps them: the party leads on the Bill and the
@@ -2856,9 +2844,10 @@ html.dk-open,html.dk-open body{overflow:hidden}
       .then(function (d) { if (d && d.args && d.args.length === L_ARGS.length) L_ARGS = d.args; go(); }, go);
   }
   var L_ARGS = [["I understand the Public Office (Accountability) Bill, the Hillsborough Law, will make misleading the public a criminal offence for civil servants, police officers and NHS staff. It leaves out every MP, every peer and every devolved legislator. That is a double standard, and it would do real harm to trust in Parliament.", "A law that makes misleading the public a crime for nearly every public servant, but not for MPs, peers or devolved legislators, will be hard for anyone to take seriously. That is where the Hillsborough Law stands today. One rule for lawmakers and another for everyone else would weaken public trust.", "I was surprised to learn that the Public Office (Accountability) Bill, the Hillsborough Law, creates an offence of misleading the public for almost everyone in public office except the people writing it. Civil servants, police and NHS staff are covered, while MPs, peers and devolved legislators are not. That double standard would damage confidence in Parliament."], ["Under this Bill, a nurse who misleads the public commits a crime, but a member of the House of Lords who does the same does not. I would ask you to consider whether that can be defended.", "A police officer, a nurse and a council official would all be breaking the law if they lied to the public. No peer or MP would be. I do not think that can be justified.", "It would be a crime for a nurse to lie to us, but not for MPs and peers. I would ask you to read that sentence again and consider whether it is fair."], ["If lawmakers are left out, public trust in Parliament would be seriously damaged. People care about this far more than may be apparent from Westminster.", "I hope you will appreciate how strongly people feel about this. Leaving lawmakers out would do real harm to public trust in Parliament.", "I am deeply concerned, and I am far from the only one. Exempting lawmakers would seriously weaken public confidence in Parliament."], ["Trust in every parliament in the UK would be seriously damaged by this. Westminster, Holyrood, the Senedd and Stormont would all sit outside a law that covers everyone else.", "If this goes through as it stands, trust in all four of the UK's parliaments would suffer, and the damage would be self-inflicted.", "I can think of little that would damage public trust in our parliaments more than lawmakers being exempt from a law against misleading the public."], ["The Hillsborough Law was born of a cover-up. Using it to leave lawmakers outside its reach would undermine its purpose and damage public trust.", "Leaving lawmakers out would disappoint everyone who believed this law would finally hold the powerful to account.", "This is meant to be the Hillsborough Law. Using it to create an exemption for lawmakers would work against everything it stands for."], ["Ministers are covered only while they act as ministers. Every legislator, in all four UK parliaments, is left out entirely.", "It is not accurate to say lawmakers are covered. Ministers are covered as ministers, but one hundred per cent of legislators, at Westminster and in the devolved parliaments, are not.", "It has been said that MPs and peers are included. In fact only ministers are, and only in their ministerial role. Every MP, every peer and every devolved lawmaker is outside it."], ["As it stands, the Government of the day is bound by this law and those scrutinising it are not. Ministers could say that only they should be trusted, because only they are legally required to tell the truth.", "One rule for ministers and none for the opposition and backbenches would unbalance our democracy. It would give the public a legal reason to trust the Government and none to trust those holding it to account.", "Holding only one side to account under the criminal law would be unjust. The opposition and backbenchers should be covered too."], ["Members of the public funded {M} to solve exactly this problem, and that work is now complete. The amendment has already been written.", "Members of the public paid {M} to fix this. {MAc} is ready, and all that remains is for it to be tabled.", "Thousands of ordinary people paid for {M} to do this work. The solution is already worded and ready to use."], ["{Mc} and his lawyers have already worded the amendment. No drafting is needed from anyone in Parliament.", "The hardest part is done. {MAc} was written with lawyers and sits in exactly the right place in the Bill.", "{Mc} has made this solution straightforward. The wording is finished, checked by lawyers and in the proper form to table."], ["It covers only six acts, such as lying to take the country to war or lying to cover up how someone died. That is the bare minimum.", "{MAc} is very narrow. Lawmakers would be caught for six deliberate lies only, including lying about how £50 million or more of public money was spent.", "Six acts, and nothing else. They include lying to win a referendum, lying to hide the cause of a death and lying about pandemic protections, plus three more."], ["It protects lawmakers' work in Parliament. Nothing said in the Commons or the Lords is affected, and proceedings in all four UK parliaments are expressly protected.", "Not one word said in Parliament could be prosecuted under this. The amendment states it plainly, for Westminster and for the devolved parliaments.", "Debate stays free. The amendment applies only to what lawmakers say to the public outside Parliamentary proceedings: on TV, on the radio, on social media and at events."], ["Opinions, honest mistakes and broken promises are all safe. Only a statement of fact the lawmaker knows to be false would count.", "Nobody goes to court for an opinion or an honest error. The lawmaker has to know the statement is false.", "An opinion alone does not qualify, and a genuine mistake is not a crime. It is only knowing lies on the most serious matters."], ["This allows Parliament to say legislators are included while keeping lawmakers safe, because political debate is protected. There is nothing to lose by backing it.", "Backing it means the public can be told that lawmakers are included, without opening ordinary political argument to prosecution. It is a straightforward win.", "It includes legislators and protects political debate at the same time. I cannot see a good reason to refuse it."], ["Who decides what counts as a lie? Not political rivals. The Director of Public Prosecutions has to consent, and a jury decides on the evidence.", "Every prosecution needs the DPP's consent, and a jury has to be sure. That rules out a free-for-all of politically motivated cases.", "Judges and juries have decided questions of dishonesty for centuries. They can decide this too."], ["The Government says lawmakers do not have the information ministers have. But no one needs inside information to say something untrue. A false claim can be made from nothing.", "Deceiving the public does not depend on inside information. And lawmakers speak to the public nearly every week of the year.", "I do not find the argument that backbenchers lack ministers' information persuasive. Saying something false needs no special access, only the decision to say it."], ["Being unelected is not a reason to be exempt from honesty. Peers help make our laws, and when they speak, people listen.", "Peers are regularly on television, on the radio and in the papers. Not being elected should not mean being free to mislead the public.", "Members of the House of Lords hold real power and standing. With that comes a duty to tell the public the truth."], ["Parliament's own rules do not cover misleading the public outside its proceedings. That gap is exactly what this amendment would close.", "The point that Parliament can regulate its own members does not answer this. Parliament does not regulate what lawmakers say on TV, radio or social media.", "The standards system deals with misleading the House, not misleading the public. Those are two different things."], ["The amendment must be tabled by Thursday 3 December, or there can be no vote on it on Monday 7 December. Time is now very short.", "Thursday 3 December is the deadline for tabling. After that it will be too late, so I am asking for action this week.", "The amendment can be tabled until Thursday 3 December, with the vote on Monday 7 December. I hope you will help make sure it is on the paper."], ["This is not about one party. Regardless of which party is in power, every lawmaker should be under the same law as everyone else.", "The amendment applies equally to every party in every parliament. No side is singled out, and everyone is held to the same standard.", "Regardless of which party is in power, the public deserve a law that holds every lawmaker to the truth."], ["Honest lawmakers have nothing to fear from this amendment. It applies only to deliberate deception, not to anyone acting in good faith.", "A lawmaker who tells the public the truth will never be affected by this amendment. That should make it easy to support.", "A democracy where honesty is rewarded and deceit is not would attract better people into public life, not fewer."]];
-  var L_NAMES = [["Marcus Ball", "Marcus Ball's amendment"], ["Mr Ball", "Mr Ball's amendment"], ["ExecProsec", "ExecProsec's amendment"], ["ExecProsec founder Marcus Ball", "the amendment from ExecProsec founder Marcus Ball"], ["the guy who founded ExecProsec", "the amendment from the guy who founded ExecProsec"], ["Marcus from ExecProsec", "the amendment from Marcus at ExecProsec"], ["Marcus J Ball", "Marcus J Ball's amendment"]];
-  var L_SUBJ = ['Public Office (Accountability) Bill: please include all legislators', 'Hillsborough Law: lawmakers should be covered too', 'Misleading the public offence: include MPs and peers', 'Please table the amendment to include legislators', 'Public Office (Accountability) Bill, Report stage', 'A nurse would be covered, a peer would not', 'Hillsborough Law: one rule for everyone', 'Please back Marcus Ball\'s amendment', 'Include all lawmakers in the misleading the public offence', 'Request from a member of the public: Hillsborough Law', 'Please table it by Thursday 3 December', 'The exemption for legislators in the Hillsborough Law', 'Misleading the public: include legislators', 'Why are legislators left out of the Hillsborough Law?', 'Six serious acts: please table the amendment', 'Hillsborough Law: please close the gap for lawmakers', 'Report stage: include lawmakers', 'Public Office (Accountability) Bill: the vote on 7 December', 'Include legislators in the Hillsborough Law', 'please table the amendment on legislators', 'Lawmakers left out of the Hillsborough Law', 'The same standard for lawmakers', 'The amendment is written: please table it', 'Hillsborough Law - lawmakers must be covered', 'Vote on 7 December: include lawmakers', 'Who will table the amendment on legislators?', 're: the Public Office (Accountability) Bill', 'Duty of candour and the misleading the public offence', 'Please sponsor the amendment to include legislators', 'Hillsborough Law: a request about legislators'];
-  var L_SUBJ_MIN = ['Public Office (Accountability) Bill: please include legislators', 'Please accept the amendment on legislators', 'Hillsborough Law: ministers covered, legislators not', 'Misleading the public offence: include MPs and peers', 'Please back Marcus Ball\'s amendment', 'Include all legislators in the Hillsborough Law', 'Report stage: include lawmakers', 'Hillsborough Law: one rule for everyone', 'The exemption for legislators', 'Public Office (Accountability) Bill: a request to the Government', 'Hillsborough Law: include legislators', 'Please put it in the Bill'];
+  // Marcus, 6 Dec 2026: never call the amendments his. They are Baroness Jones's.
+  var L_NAMES = [["ExecProsec", "Baroness Jones's amendments"]];
+  var L_SUBJ = ['Public Office (Accountability) Bill: please include all legislators', 'Hillsborough Law: lawmakers should be covered too', 'Misleading the public offence: include MPs and peers', 'Please table the amendment to include legislators', 'Public Office (Accountability) Bill, Report stage', 'A nurse would be covered, a peer would not', 'Hillsborough Law: one rule for everyone', 'Please back Baroness Jones\'s amendments', 'Include all lawmakers in the misleading the public offence', 'Request from a member of the public: Hillsborough Law', 'Please table it by Thursday 3 December', 'The exemption for legislators in the Hillsborough Law', 'Misleading the public: include legislators', 'Why are legislators left out of the Hillsborough Law?', 'Six serious acts: please table the amendment', 'Hillsborough Law: please close the gap for lawmakers', 'Report stage: include lawmakers', 'Public Office (Accountability) Bill: the vote on 7 December', 'Include legislators in the Hillsborough Law', 'please table the amendment on legislators', 'Lawmakers left out of the Hillsborough Law', 'The same standard for lawmakers', 'The amendment is written: please table it', 'Hillsborough Law - lawmakers must be covered', 'Vote on 7 December: include lawmakers', 'Who will table the amendment on legislators?', 're: the Public Office (Accountability) Bill', 'Duty of candour and the misleading the public offence', 'Please sponsor the amendment to include legislators', 'Hillsborough Law: a request about legislators'];
+  var L_SUBJ_MIN = ['Public Office (Accountability) Bill: please include legislators', 'Please accept the amendment on legislators', 'Hillsborough Law: ministers covered, legislators not', 'Misleading the public offence: include MPs and peers', 'Please back Baroness Jones\'s amendments', 'Include all legislators in the Hillsborough Law', 'Report stage: include lawmakers', 'Hillsborough Law: one rule for everyone', 'The exemption for legislators', 'Public Office (Accountability) Bill: a request to the Government', 'Hillsborough Law: include legislators', 'Please put it in the Bill'];
   var L_OPEN = ['', '', '', 'I am writing to you as a member of the public.', 'I am writing about a Bill that is now before the House of Lords.', 'I signed the petition to include all lawmakers, and I am writing to ask for your help.', 'I will keep this short.', 'I am writing about the offence of misleading the public.', 'I hope you will read this short note.'];
   var L_STATUS = ['So far, nobody has tabled an amendment to include lawmakers at Report stage.', 'As I write, not one amendment to include lawmakers has been tabled.',
     'Right now, nobody has tabled an amendment that would include lawmakers.'];
@@ -3181,7 +3170,7 @@ html.dk-open,html.dk-open body{overflow:hidden}
     give: '<b>Star earned.</b> You are backing the campaign.',
     sign: '<b>Star earned.</b> You have signed our petition.'
   };
-  V7_KEYS.forEach(function (k, i) { RW_TXT[k] = '<b>Star earned.</b> Email ' + (i + 1) + ' of 8 sent.'; });
+  V7_KEYS.forEach(function (k, i) { RW_TXT[k] = '<b>Star earned.</b> Email ' + (i + 1) + ' of ' + V7_KEYS.length + ' sent.'; });
   if (VOTE7) (function () {
     var row = document.querySelector('#rw .rw-row'), give = row && row.querySelector('[data-rw="give"]');
     if (!row) return;
@@ -3190,6 +3179,25 @@ html.dk-open,html.dk-open body{overflow:hidden}
       el.innerHTML = '<span class="rw-b" aria-hidden="true">&#9733;</span>' + (i + 1);
       row.insertBefore(el, give);
     });
+  })();
+  // Marcus, 6 Dec 2026: tap a star to jump to that email, or to the backing step
+  if (VOTE7) (function () {
+    var row = document.querySelector('#rw .rw-row');
+    if (!row) return;
+    row.querySelectorAll('.rw-i').forEach(function (el) {
+      var k = el.getAttribute('data-rw');
+      if (!/^v\d$/.test(k) && k !== 'give') return;
+      el.classList.add('tap'); el.setAttribute('role', 'button'); el.setAttribute('tabindex', '0');
+      el.setAttribute('aria-label', k === 'give' ? 'Go to backing the campaign' : 'Go to email ' + (+k.charAt(1) + 1));
+    });
+    function jump(el) {
+      var k = el && el.getAttribute('data-rw');
+      if (!k || (!S.signed && !S.sig && !DEMO)) return;
+      if (/^v\d$/.test(k)) { track('v7_star', k); return toV7(+k.charAt(1)); }
+      if (k === 'give' && !MONEY && !S.noAsk) { track('v7_star', k); return toPitch(); }
+    }
+    row.addEventListener('click', function (e) { jump(e.target.closest && e.target.closest('.rw-i.tap')); });
+    row.addEventListener('keydown', function (e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); jump(e.target.closest && e.target.closest('.rw-i.tap')); } });
   })();
   function earn(k) {
     S.done = S.done || {};
