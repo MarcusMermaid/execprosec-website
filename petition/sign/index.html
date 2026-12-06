@@ -3851,7 +3851,7 @@ html.dk-open,html.dk-open body{overflow:hidden}
       document.querySelectorAll('.me-first').forEach(function (el) { el.textContent = S.me.first; });
       S.okTxt = 'Confirmed. Thank you, Sam.';
       S.sig = 40000 + Math.floor(Math.random() * 999); S.count = Math.max(S.count || 0, 40814);
-      if (VOTE7 && /[?&]step=v7/.test(q)) toV7(0); else if (/[?&]step=mp\b/.test(q)) toMp(); else if (/[?&]step=peer\b/.test(q)) toPeer(); else if (/[?&]step=peer2\b/.test(q)) { S.lordIdx = 1; getLords(function () { toPeer2(); }); }
+      if (VOTE7 && /[?&]step=v7\b/.test(q)) toV7(0); else if (/[?&]step=mp\b/.test(q)) toMp(); else if (/[?&]step=peer\b/.test(q)) toPeer(); else if (/[?&]step=peer2\b/.test(q)) { S.lordIdx = 1; getLords(function () { toPeer2(); }); }
       else if (/[?&]step=min\b/.test(q)) toMin(); else toPitch();
     }
     loadStats(true);
