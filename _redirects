@@ -11,6 +11,9 @@
 # the top of the petitions page. And if they cross it off, then it can disappear").
 /fund /petition/ 200
 /fund/* /petition/ 200
+# 6 Dec 2026: Marcus's personal Instagram link. Central notes the click (time and browser only), then sends the
+# person on to his Instagram profile. Clicks: warehouse_sync ty_personal_clicks 7_s62Y3ulPJacNaT
+/ig/m https://central-2-mcp-production.up.railway.app/public/ty/c/7_s62Y3ulPJacNaT/ig 302
 # A door on our own domain to the preview build, so a preview link carries our name, not pages.dev.
 /go/preview https://backer-feedback-oct-2026.execprosec-website.pages.dev/story-app/ 302
 /go/preview-home https://backer-feedback-oct-2026.execprosec-website.pages.dev/ 302
