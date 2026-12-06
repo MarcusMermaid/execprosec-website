@@ -3275,7 +3275,7 @@ html.dk-open,html.dk-open body{overflow:hidden}
     var got = 0, q = mailSeq();
     box.querySelectorAll('.rw-i').forEach(function (el) {
       var k = el.getAttribute('data-rw'), on = !!S.done[k];
-      el.style.display = k === 'give' || (k === 'sign' && MONEY) || (q.indexOf(k) >= 0 && (!/^v\d$/.test(k) || on || k === now)) ? '' : 'none';
+      el.style.display = k === 'give' || (k === 'sign' && MONEY) || (/^v\d$/.test(k) ? on || (k === now && q.indexOf(k) >= 0) : q.indexOf(k) >= 0) ? '' : 'none';
       if (on) got++;
       el.classList.toggle('on', on);
       el.classList.toggle('now', k === now && !on);
