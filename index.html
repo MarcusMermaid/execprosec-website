@@ -1396,6 +1396,22 @@ a.contact-v:hover{color:var(--gold)}
 .site-foot .sf-line{display:block}
 .site-foot .sf-num{letter-spacing:.12em}
 </style>
+<style>
+/* Social links (Marcus, 6 December 2026): under the fold on every screen, and under the contact
+   form. White on the navy, dimmed until pointed at, same six channels as marcusjball.com. */
+.ep-socials{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+/* The padding is the thumb target: 22px of icon reads well but is too small to tap. */
+.ep-socials a{display:inline-flex;padding:8px;color:#fff;opacity:.46;
+  transition:opacity .15s ease,transform .12s ease}
+.ep-socials a:hover,.ep-socials a:focus-visible{opacity:1;transform:translateY(-2px)}
+.ep-socials svg{width:22px;height:22px;display:block}
+.site-foot .ep-socials{justify-content:center;margin:0 auto 12px}
+.cf-socials{max-width:640px;margin:26px 0 0}
+.cf-socials .ep-socials{margin-left:-8px}
+.cf-socials-h{font:700 11px/1.9 'DM Sans',sans-serif;letter-spacing:.16em;
+  text-transform:uppercase;color:rgba(255,255,255,.5);margin:0 0 14px}
+@media(max-width:640px){.ep-socials{gap:8px}.ep-socials a{padding:9px}}
+</style>
 <link rel="icon" href="/_web/brand/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="32x32" href="/_web/brand/icon-32.png">
 <link rel="icon" type="image/png" sizes="192x192" href="/_web/brand/icon-192.png">
@@ -3187,6 +3203,14 @@ header#nav > span:empty{ display:none; }
   <div class="screen" id="screen-page"><div id="page-stage"></div></div>
 
   <footer class="site-foot">
+    <div class="ep-socials">
+      <a href="https://www.instagram.com/marcusjball/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.8"/><circle cx="17.6" cy="6.4" r="1.3" fill="currentColor" stroke="none"/></svg></a>
+      <a href="https://x.com/MarcusJBall" target="_blank" rel="noopener" aria-label="X"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></a>
+      <a href="https://www.facebook.com/MarcusJBallUK/" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M13.5 21v-7H16l.4-3h-2.9V9c0-.85.25-1.4 1.5-1.4H16.5V5c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.45-4 4.1V11H8v3h2.1v7z"/></svg></a>
+      <a href="https://www.youtube.com/@MarcusJBall" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1.8" y="5.2" width="20.4" height="13.6" rx="4.4" fill="currentColor"/><path d="M10 8.8l5.6 3.2-5.6 3.2z" fill="#041440"/></svg></a>
+      <a href="https://www.tiktok.com/@marcusjball" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M14 3c.35 2.1 1.7 3.75 3.9 4.05v2.5c-1.3 0-2.6-.42-3.9-1.15V15a5.05 5.05 0 1 1-5.05-5.05c.32 0 .64.03.95.08v2.6a2.45 2.45 0 1 0 1.7 2.34V3z"/></svg></a>
+      <a href="https://uk.linkedin.com/in/marcus-j-ball-b7110a26" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M4.5 3.5a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM3 9h3v12H3zM9 9h2.85v1.7h.04c.4-.75 1.4-1.55 2.9-1.55 3.05 0 3.6 2 3.6 4.6V21h-3v-5.4c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9V21H9z"/></svg></a>
+    </div>
     <span class="sf-line">ExecProsec Ltd &middot; Not-for-profit &middot; Funded entirely by the public</span>
     <span class="sf-line"><a href="#" class="sf-manage" onclick="return epBackingManage();">Change or stop your monthly backing</a></span>
     <span class="sf-line">Registered in England and Wales</span>
@@ -4419,7 +4443,18 @@ var PAGES = {
 <p><b class="tc-clause">21.6</b> The courts of England and Wales have jurisdiction, subject to any mandatory rights to bring proceedings elsewhere or rely on protections under the law of a supporter’s country of residence.</p><h3 class="tc-h" id="tc-s22">22. Confidentiality and non-disclosure</h3><p><b class="tc-clause">22.1</b> In this clause, “confidential material” means information, documents, images, recordings, evidence, analysis, correspondence and reports that we make available to supporters or to invited readers and that we have not published ourselves. It includes our updates and briefings, any private presentation or online report we give access to, and any part, copy, screenshot, summary or paraphrase of them.</p><p><b class="tc-clause">22.2</b> Confidential material is provided in confidence, for your own information. It remains ours to publish, and when and how it is published is our decision. By accepting these terms, by requesting or entering an access code, or by opening material presented as confidential, you agree not to publish, broadcast, post, forward, quote, paraphrase or otherwise disclose confidential material to anyone else, including journalists, publishers, broadcasters, campaigning organisations and social media platforms, without our written consent.</p><p><b class="tc-clause">22.3</b> This does not apply to information which (a) is already in the public domain other than through a breach of this clause; (b) you already held free of any duty of confidence; (c) we publish ourselves or expressly permit you to share; or (d) you are required to disclose by law, by a court, by a regulator, or under legislation protecting disclosures made in the public interest.</p><p><b class="tc-clause">22.4</b> Nothing in this clause prevents you from saying that you support our work, from discussing material we have already published, or from raising a concern with a regulator, a lawyer or the police.</p><p><b class="tc-clause">22.5</b> Unauthorised disclosure can damage an investigation, prejudice legal proceedings and expose people who have come forward to us. Damages alone may therefore not be an adequate remedy, and we may seek an injunction or other equitable relief in addition to any other remedy available to us.</p><p><b class="tc-clause">22.6</b> This clause applies to each item of confidential material for as long as it remains unpublished by us, and it survives the ending of any contribution or subscription.</p>
 </div>
 ` },
-  contact:{ nav:'Contact', eyebrow:'', title:'<span style="color:var(--gold)">Get</span> in touch.', html:`
+  contact:{ nav:'Contact', eyebrow:'', title:'<span style="color:var(--gold)">Contact</span> Us', html:`
+    <div class="cf-socials">
+      <p class="cf-socials-h">Follow the campaign</p>
+      <div class="ep-socials">
+        <a href="https://www.instagram.com/marcusjball/" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5"/><circle cx="12" cy="12" r="4.8"/><circle cx="17.6" cy="6.4" r="1.3" fill="currentColor" stroke="none"/></svg></a>
+        <a href="https://x.com/MarcusJBall" target="_blank" rel="noopener" aria-label="X"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round"><path d="M5 5l14 14M19 5L5 19"/></svg></a>
+        <a href="https://www.facebook.com/MarcusJBallUK/" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M13.5 21v-7H16l.4-3h-2.9V9c0-.85.25-1.4 1.5-1.4H16.5V5c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.45-4 4.1V11H8v3h2.1v7z"/></svg></a>
+        <a href="https://www.youtube.com/@MarcusJBall" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="1.8" y="5.2" width="20.4" height="13.6" rx="4.4" fill="currentColor"/><path d="M10 8.8l5.6 3.2-5.6 3.2z" fill="#041440"/></svg></a>
+        <a href="https://www.tiktok.com/@marcusjball" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M14 3c.35 2.1 1.7 3.75 3.9 4.05v2.5c-1.3 0-2.6-.42-3.9-1.15V15a5.05 5.05 0 1 1-5.05-5.05c.32 0 .64.03.95.08v2.6a2.45 2.45 0 1 0 1.7 2.34V3z"/></svg></a>
+        <a href="https://uk.linkedin.com/in/marcus-j-ball-b7110a26" target="_blank" rel="noopener" aria-label="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M4.5 3.5a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM3 9h3v12H3zM9 9h2.85v1.7h.04c.4-.75 1.4-1.55 2.9-1.55 3.05 0 3.6 2 3.6 4.6V21h-3v-5.4c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9V21H9z"/></svg></a>
+      </div>
+    </div>
     <form class="cform" id="cform" onsubmit="return cformSend(this);" novalidate>
       <div class="cf-row">
         <label class="cf-f"><span>First name</span><input name="first" type="text" autocomplete="given-name" required></label>
