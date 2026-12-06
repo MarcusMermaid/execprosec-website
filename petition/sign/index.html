@@ -227,6 +227,8 @@ button.press-item{background:none;border:0;cursor:pointer;position:relative}
 .steps li.on{background:var(--navy)}
 #stepLbl{font-size:12px;font-weight:600;color:var(--muted);white-space:nowrap}
 html.fund3 #stepLbl{font-size:14px;font-weight:700;color:var(--navy)}
+html.v3 #stepLbl{font-size:14px;font-weight:700;color:var(--navy)}
+html.v3 #stepLbl b{display:inline-block;margin-right:6px;padding:3px 8px;border-radius:10px;background:var(--gold);color:var(--navy);font-size:12px;font-weight:800}
 html.fund3 #stepLbl b{display:inline-block;margin-right:6px;padding:3px 8px;border-radius:10px;background:var(--gold);color:var(--navy);font-size:12px;font-weight:800}
 html.fund3 .rw{display:none!important}
 
@@ -1392,7 +1394,13 @@ html.dk-open,html.dk-open body{overflow:hidden}
   // vote7.js words each email so that no recipient gets the same one twice.
   var VOTE7 = Date.now() < Date.parse('2026-12-08T00:00:00Z') && !!window.V7;
   // Marcus, 6 Dec 2026: seven emails, not eight (the rotating ministers' email is gone)
-  var V7_KEYS = ['v0', 'v1', 'v2', 'v3', 'v4', 'v5', 'v6'];
+  // Marcus, 6 Dec 2026, late: the fresh link in the 100,000 email (?ref=vote3) is three more emails, to three new peers
+  // (Central's slots 7 to 9), shown as 1/3, 2/3, 3/3
+  var ROUND3 = VOTE7 && /[?&]ref=vote3(?![A-Za-z0-9])/.test(location.search);
+  var V7_BASE = ROUND3 ? 7 : 0;
+  var V7_KEYS = ROUND3 ? ['v7', 'v8', 'v9'] : ['v0', 'v1', 'v2', 'v3', 'v4', 'v5', 'v6'];
+  function v7n(i) { return i - V7_BASE + 1; }      // the email's number in this round
+  if (ROUND3) document.documentElement.classList.add('v3');
   var MAIL_PAUSED = !VOTE7;
   function mailSeq() {
     if (MAIL_PAUSED) return [];
@@ -1872,16 +1880,22 @@ html.dk-open,html.dk-open body{overflow:hidden}
     for (var j = 0; j < dots.length; j++) { dots[j].hidden = j >= all; dots[j].classList.toggle('on', j < at); }
     $('stepLbl').textContent = at <= all ? 'Step ' + at + ' of ' + all : 'Done';
     if (/^v\d$/.test(k) && !MONEY) {   // one email at a time (Marcus, 6 Dec 2026)
-      for (var jv = 0; jv < dots.length; jv++) { dots[jv].hidden = jv >= at; dots[jv].classList.add('on'); }
-      $('stepLbl').textContent = 'Email ' + (+k.charAt(1) + 1);
+      var en = v7n(+k.charAt(1)), left = V7_KEYS.length - en + 1;
+      if (ROUND3) {
+        for (var j3v = 0; j3v < dots.length; j3v++) { dots[j3v].hidden = j3v >= V7_KEYS.length; dots[j3v].classList.toggle('on', j3v < en); }
+        $('stepLbl').innerHTML = '<b>' + en + '/' + V7_KEYS.length + '</b>' + (left === 1 ? 'Last one' : left + ' to complete');
+      } else {
+        for (var jv = 0; jv < dots.length; jv++) { dots[jv].hidden = jv >= at; dots[jv].classList.add('on'); }
+        $('stepLbl').textContent = 'Email ' + en;
+      }
     } else if (VOTE7 && !MONEY && S.v7 && at === all) {
-      var reached = 3 + (S.v7i || 0) + 1;
+      var reached = 3 + (S.v7i || 0) - V7_BASE + 1;
       for (var jl = 0; jl < dots.length; jl++) { dots[jl].hidden = jl >= reached; dots[jl].classList.add('on'); }
       $('stepLbl').textContent = 'Last step';
     }
     if (MONEY && S.deck) {   // from the pitch: 1/3 Back the campaign, 2/3 Sign our petition, 3/3 the emails (Marcus, 26 Nov 2026)
       var st3 = at === 1 ? 1 : at === 2 ? 2 : k ? 3 : 0;
-      var lb3 = ['', 'Back the campaign', 'Sign our petition', k === 'mp' ? 'Email your MP' : k === 'min' ? 'Email the Minister' : /^v/.test(k) ? 'Email ' + (+k.charAt(1) + 1) : 'Email a member of the Lords'][st3];
+      var lb3 = ['', 'Back the campaign', 'Sign our petition', k === 'mp' ? 'Email your MP' : k === 'min' ? 'Email the Minister' : /^v/.test(k) ? 'Email ' + v7n(+k.charAt(1)) : 'Email a member of the Lords'][st3];
       for (var j3 = 0; j3 < dots.length; j3++) { dots[j3].hidden = j3 >= 3; dots[j3].classList.toggle('on', st3 ? j3 < st3 : true); }
       $('stepLbl').innerHTML = st3 ? '<b>' + st3 + '/3</b>' + lb3 : 'Done';
     }
@@ -2227,8 +2241,8 @@ html.dk-open,html.dk-open body{overflow:hidden}
     $('wS').hidden = true; $('wOpen').hidden = true; $('wMore').hidden = true; $('wJunk').hidden = true; $('wApp').hidden = true;
     $('wWait').textContent = 'One moment\u2026';
     go('w', true);
-    post('petition/confirm', { t: t, round: VOTE7 ? 'vote7' : LORDS2 ? 'lords2' : '' }).then(function (d) {
-      try { history.replaceState({}, '', location.pathname); } catch (e) {}
+    post('petition/confirm', { t: t, round: ROUND3 ? 'vote3' : VOTE7 ? 'vote7' : LORDS2 ? 'lords2' : '' }).then(function (d) {
+      try { history.replaceState({}, '', location.pathname + (ROUND3 ? '?ref=vote3' : '')); } catch (e) {}
       if (!d.ok) { go(1, true); toast(d.reason || "That link didn't work. Try tapping it in the email again."); return; }
       S.sig = d.sig;
       S.key = d.key || '';
@@ -2558,13 +2572,13 @@ html.dk-open,html.dk-open body{overflow:hidden}
     S.me = k.me; S.mp = k.mp; S.turnMp = k.turnMp != null ? k.turnMp : null; S.count = Math.max(S.count || 0, k.count || 0); S.sig = k.sig || 0; S.key = k.key || '';
     S.backer = k.backer; S.fundSeen = k.fundSeen; S.paid = k.paid; S.shareSeen = k.shareSeen; S.myNumber = k.myNumber || 0;
     S.abroad = false; S.signed = true; S.peer = k.peer || null; S.peerParty = k.peerParty || 0; S.done = k.done || {}; S.mpDone = !!k.mpDone;
-    S.lords = k.lords || null; S.lordIdx = k.lordIdx || 0; S.untabled = !!k.untabled; S.v7 = k.v7 || null;
+    S.lords = k.lords || null; S.lordIdx = k.lordIdx || 0; S.untabled = !!k.untabled; S.v7 = k.v7 && String(k.v7.round || '7') === (ROUND3 ? '3' : '7') ? k.v7 : null;
     // a peer taken off the list since (1547: the Lord Chamberlain, who does not vote; Marcus, 1 Dec 2026) is asked for again
     if (S.lords && S.lords.some(function (l) { return l && [1547].indexOf(+l.id) >= 0; })) S.lords = null;
     if (S.lords) S.peerAsked = true;
     updateSticky();
     document.querySelectorAll('.me-first').forEach(function (el) { el.textContent = S.me.first; });
-    if (VOTE7 && /^v\d$/.test(k.step || '')) toV7(+k.step.charAt(1), true); else if (k.step === 'min') toMin(true); else if (k.step === 'mp') toMp(true); else if (k.step === 'peer2') toPeer2(true); else toPeer(true);
+    if (VOTE7 && V7_KEYS.indexOf(k.step) >= 0) toV7(+k.step.charAt(1), true); else if (VOTE7 && /^v\d$/.test(k.step || '')) toV7(V7_BASE, true); else if (k.step === 'min') toMin(true); else if (k.step === 'mp') toMp(true); else if (k.step === 'peer2') toPeer2(true); else toPeer(true);
     return true;
   }
   function toMp(resumed) {
@@ -2723,12 +2737,17 @@ html.dk-open,html.dk-open body{overflow:hidden}
     } catch (e) {}
     return (S.v7 && S.v7.when) || 'on Monday';
   }
-  function v7Rid(i) { var e = S.v7 && S.v7.emails[i]; return e ? (e.id ? String(e.id) : e.kind + e.idx) : ''; }
+  function v7Rid(i) { var e = S.v7 && S.v7.emails[i - V7_BASE]; return e ? (e.id ? String(e.id) : e.kind + e.idx) : ''; }
   function demoV7() {
     var s = S.sig || 1;
     var P = function (slot, id, name, short, to, idx, role) {
       return { slot: slot, kind: role === 'jones' ? 'jones' : role ? 'whip' : 'peer', id: id, name: name, short: short, greeting: 'Dear ' + short + ',', role: role === 'jones' ? '' : role || '', to: [to], idx: idx, n: (s * 7 + slot) % 60 };
     };
+    if (ROUND3) return { ok: true, round: '3', when: v7When(), emails: [
+      P(7, 56, 'Lord Arbuthnot of Edrom', 'Lord Arbuthnot', 'arbuthnotj@parliament.uk', 41),
+      P(8, 4354, 'The Earl of Kinnoull', 'Lord Kinnoull', 'kinnoull@parliament.uk', 6, 'Convenor of the Crossbench Peers'),
+      P(9, 14, 'Lord Redwood', 'Lord Redwood', 'redwoodj@parliament.uk', 42)
+    ] };
     return { ok: true, when: v7When(), emails: [
       P(0, 738, 'Lord Alton of Liverpool', 'Lord Alton', 'altond@parliament.uk', 3),
       { slot: 1, kind: 'lemos', name: "Lord Lemos and the Bill's ministers", greeting: 'Dear Lord Lemos and Ministers,', to: ['Gerard.Lemos@justice.gov.uk', 'ps.gerardlemos@justice.gov.uk', 'ps.alexdavies-jones@justice.gov.uk'], idx: 0, n: s },
@@ -2745,7 +2764,7 @@ html.dk-open,html.dk-open body{overflow:hidden}
     if (!S.sig || !S.key) return then(false);
     var tries = 0, again = function () { if (++tries < 3) setTimeout(ask, 2500); else then(false); };
     function ask() {
-      post('petition/lords7', { sig: S.sig, key: S.key }).then(function (d) {
+      post('petition/lords7', { sig: S.sig, key: S.key, round: ROUND3 ? '3' : '' }).then(function (d) {
         if (d && d.ok && d.emails && d.emails.length === V7_KEYS.length) { S.v7 = d; return then(true); }
         if (d && d.field === 'closed') return then(false);
         again();
@@ -2755,7 +2774,7 @@ html.dk-open,html.dk-open body{overflow:hidden}
   }
   function v7Mail(e) { return V7.compose(e, { when: v7When(), sig: S.sig || 1, own: '', me: S.me || {} }); }
   function v7Draw() {
-    var e = S.v7.emails[S.v7i || 0], m = v7Mail(e);
+    var e = S.v7.emails[(S.v7i || 0) - V7_BASE], m = v7Mail(e);
     $('peerSubj').textContent = m.subject;
     $('peerMsg').innerHTML = esc(m.text);
   }
@@ -2764,23 +2783,25 @@ html.dk-open,html.dk-open body{overflow:hidden}
       if (ok) return toV7(i, resumed);
       S.v7Failed = true;
       track('v7_failed');
-      nextMail('v7');     // past the last email: on to the money ask
+      nextMail(V7_KEYS[V7_KEYS.length - 1]);     // past the last email: on to the money ask
     });
     S.v7i = i;
-    var e = S.v7.emails[i], lord = e.kind === 'peer' || e.kind === 'whip' || e.kind === 'jones', many = e.to.length > 1;
-    var thanks = i > 0 && !resumed && S.justSent === i - 1; S.justSent = null;   // Marcus, 6 Dec 2026: one at a time
-    $('peerOk').hidden = thanks ? false : (i > 0 || !S.okTxt || !!resumed || !!S.peerOkShown);
-    $('peerOkTxt').textContent = thanks ? 'Thank you. Will you send one more?' : (S.okTxt || '');
+    var e = S.v7.emails[i - V7_BASE], lord = e.kind === 'peer' || e.kind === 'whip' || e.kind === 'jones', many = e.to.length > 1;
+    var first = i === V7_BASE, en = v7n(i), left = V7_KEYS.length - en + 1;
+    var thanks = !first && !resumed && S.justSent === i - 1; S.justSent = null;   // Marcus, 6 Dec 2026: one at a time
+    $('peerOk').hidden = thanks ? false : (!first || !S.okTxt || !!resumed || !!S.peerOkShown);
+    $('peerOkTxt').textContent = thanks ? (ROUND3 ? 'Thank you. ' + (left === 1 ? 'Last one.' : left + ' to go.') : 'Thank you. Will you send one more?') : (S.okTxt || '');
     S.peerOkShown = true;
     $('peerPick').hidden = true; $('peerShow').hidden = false;
-    $('peerH').textContent = 'Email ' + (i + 1) + ': ' + (e.kind === 'lemos' ? 'the ministers in charge of the Bill'
+    $('peerH').textContent = 'Email ' + en + (ROUND3 ? ' of ' + V7_KEYS.length : '') + ': ' + (e.kind === 'lemos' ? 'the ministers in charge of the Bill'
       : e.kind === 'jones' ? 'Baroness Jones, who tabled the amendments'
-      : e.kind === 'mins' ? e.to.length + ' Government ministers' : i === 0 ? 'a member of the House of Lords' : 'another member of the House of Lords');
-    $('peerWhyBox').hidden = i !== 0;
-    $('peerWhy').textContent = 'Peers vote on Baroness Jones\'s amendments ' + v7When() + '. Each email goes to different people and is worded differently, so every one counts.';
+      : e.kind === 'mins' ? e.to.length + ' Government ministers' : first ? 'a member of the House of Lords' : 'another member of the House of Lords');
+    $('peerWhyBox').hidden = !first;
+    $('peerWhy').textContent = ROUND3 ? 'Three more emails, to three new peers. Peers vote on Baroness Jones\'s amendments ' + v7When() + ', so every email counts.'
+      : 'Peers vote on Baroness Jones\'s amendments ' + v7When() + '. Each email goes to different people and is worded differently, so every one counts.';
     $('peerCopyHint').hidden = false;
-    $('peerBack').hidden = $('peerBackDot').hidden = i === 0;
-    $('peerStop').hidden = $('peerStopDot').hidden = i >= V7_KEYS.length - 1;
+    $('peerBack').hidden = $('peerBackDot').hidden = first;
+    $('peerStop').hidden = $('peerStopDot').hidden = left <= 1;
     $('peerFrom').textContent = e.kind === 'lemos' ? 'Lord Lemos runs the Bill in the House of Lords. This goes to him and the team working on it:'
       : e.kind === 'mins' ? 'This goes to ' + e.to.length + ' ministers at their departments:'
       : e.kind === 'jones' ? 'Baroness Jones tabled the amendments to include MPs and peers. This email thanks her and asks her to force a vote, whatever happens:'
@@ -2796,7 +2817,7 @@ html.dk-open,html.dk-open body{overflow:hidden}
     $('peerVia').hidden = !many;
     $('peerVia').textContent = many ? 'Paste all ' + e.to.length + ' addresses into the To box.' : '';
     $('peerRules').hidden = false;
-    $('peerDone').textContent = i === V7_KEYS.length - 1 ? 'I have sent the last email' : 'I have sent it';
+    $('peerDone').textContent = left <= 1 ? 'I have sent the last email' : 'I have sent it';
     $('peerMail').textContent = e.to.join(V7_SEP);
     v7Draw();
     document.querySelectorAll('#ppeer .cp-b').forEach(function (b) { b.classList.remove('done'); b.setAttribute('data-l', 'Copy'); b.setAttribute('aria-label', 'Copy'); });
@@ -2859,7 +2880,7 @@ html.dk-open,html.dk-open body{overflow:hidden}
   }
   var LORD_ROLE = { lead: 1 };
   function toPeer2(resumed) { S.lordIdx = 1; toLord(resumed); }
-  $('peerBack').addEventListener('click', function () { if (VOTE7 && S.v7) { track('v7_back', String(S.v7i || 0)); return toV7(Math.max(0, (S.v7i || 0) - 1)); } track('peer2_back', String(pickPeer().id)); toPeer(); });
+  $('peerBack').addEventListener('click', function () { if (VOTE7 && S.v7) { track('v7_back', String(S.v7i || 0)); return toV7(Math.max(V7_BASE, (S.v7i || 0) - 1)); } track('peer2_back', String(pickPeer().id)); toPeer(); });
   $('minBack').addEventListener('click', function () { track('min_back'); toPeer2(); });
   $('ptBack').addEventListener('click', function () { track('pitch_back'); dropCard(); toMin(); });
   function toLord(resumed) {
@@ -3234,7 +3255,10 @@ html.dk-open,html.dk-open body{overflow:hidden}
     give: '<b>Star earned.</b> You are backing the campaign.',
     sign: '<b>Star earned.</b> You have signed our petition.'
   };
-  V7_KEYS.forEach(function (k, i) { RW_TXT[k] = '<b>Star earned.</b> Email ' + (i + 1) + ' sent.'; });
+  V7_KEYS.forEach(function (k, i) {
+    var left = V7_KEYS.length - i - 1;
+    RW_TXT[k] = '<b>Star earned.</b> Email ' + (i + 1) + (ROUND3 ? ' of ' + V7_KEYS.length + ' sent. ' + (left ? left + ' to go.' : 'All done.') : ' sent.');
+  });
   if (VOTE7) (function () {
     var row = document.querySelector('#rw .rw-row'), give = row && row.querySelector('[data-rw="give"]');
     if (!row) return;
@@ -3252,7 +3276,7 @@ html.dk-open,html.dk-open body{overflow:hidden}
       var k = el.getAttribute('data-rw');
       if (!/^v\d$/.test(k) && k !== 'give') return;
       el.classList.add('tap'); el.setAttribute('role', 'button'); el.setAttribute('tabindex', '0');
-      el.setAttribute('aria-label', k === 'give' ? 'Go to backing the campaign' : 'Go to email ' + (+k.charAt(1) + 1));
+      el.setAttribute('aria-label', k === 'give' ? 'Go to backing the campaign' : 'Go to email ' + v7n(+k.charAt(1)));
     });
     function jump(el) {
       var k = el && el.getAttribute('data-rw');
@@ -3926,7 +3950,7 @@ html.dk-open,html.dk-open body{overflow:hidden}
       document.querySelectorAll('.me-first').forEach(function (el) { el.textContent = S.me.first; });
       S.okTxt = 'Confirmed. Thank you, Sam.';
       S.sig = 40000 + Math.floor(Math.random() * 999); S.count = Math.max(S.count || 0, 40814);
-      if (VOTE7 && /[?&]step=v7\b/.test(q)) toV7(0); else if (/[?&]step=mp\b/.test(q)) toMp(); else if (/[?&]step=peer\b/.test(q)) toPeer(); else if (/[?&]step=peer2\b/.test(q)) { S.lordIdx = 1; getLords(function () { toPeer2(); }); }
+      if (VOTE7 && /[?&]step=v7\b/.test(q)) toV7(V7_BASE); else if (/[?&]step=mp\b/.test(q)) toMp(); else if (/[?&]step=peer\b/.test(q)) toPeer(); else if (/[?&]step=peer2\b/.test(q)) { S.lordIdx = 1; getLords(function () { toPeer2(); }); }
       else if (/[?&]step=min\b/.test(q)) toMin(); else toPitch();
     }
     loadStats(true);
