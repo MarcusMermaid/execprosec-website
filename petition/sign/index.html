@@ -855,7 +855,7 @@ html.dk-open,html.dk-open body{overflow:hidden}
     <div class="panel" id="ppitch" hidden>
      <div class="gv">
       <p class="ok-kick" id="gvOk"><i aria-hidden="true">✓</i><span id="gvOkTxt">Signature confirmed</span></p>
-      <p class="pause-note" id="gvPause" hidden><b>Emails to lawmakers are temporarily paused</b> while the campaign’s details on the amendments develop. We will email you about sending them later, once the situation is clearer.</p>
+      <p class="pause-note" id="gvPause" hidden><b>Emails to lawmakers are paused</b> in the aftermath of the Report stage vote, while we adjust our strategy.</p>
       <h2 id="gvH">The vote is on <em>7 December</em>. Help us win it.</h2>
       <p class="gv-lead" id="gvLead"><span class="gv-days" id="gvDays">17 days</span> left to make every MP and peer see the public is watching. <b>Your money pays for:</b></p>
       <div class="gv-wrap">
@@ -897,7 +897,7 @@ html.dk-open,html.dk-open body{overflow:hidden}
 
     <!-- 3b: share the link -->
     <div class="panel" id="pshare" hidden>
-      <p class="pause-note" id="shPause" hidden><b>Emails to lawmakers are temporarily paused</b> while the campaign’s details on the amendments develop. We will email you about sending them later, once the situation is clearer.</p>
+      <p class="pause-note" id="shPause" hidden><b>Emails to lawmakers are paused</b> in the aftermath of the Report stage vote, while we adjust our strategy.</p>
       <h2>Share the petition.</h2>
       <p class="sub">Paste the link wherever you talk to people: WhatsApp, Facebook, Instagram, X, email or a group chat.</p>
       <span class="share-link" id="shareLink">https://execprosec.org/petition/?ref=share</span>
@@ -1014,7 +1014,7 @@ html.dk-open,html.dk-open body{overflow:hidden}
       <div class="donebig" id="doneTick" aria-hidden="true" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
       <h2 id="doneH">Thank you, <span class="me-first"></span>.</h2>
       <p class="sub" id="doneS"></p>
-      <p class="pause-note" id="donePause" hidden><b>Emails to lawmakers are temporarily paused</b> while the campaign’s details on the amendments develop. We will email you about sending them later, once the situation is clearer.</p>
+      <p class="pause-note" id="donePause" hidden><b>Emails to lawmakers are paused</b> in the aftermath of the Report stage vote, while we adjust our strategy.</p>
       <p class="sub" id="doneNext" hidden><b>Next, add your name to our petition.</b> It takes 30 seconds.</p>
       <button class="btn" type="button" id="doneSign" hidden>Sign our petition</button>
       <a class="btn" id="doneSee" href="/petition/" style="text-decoration:none;padding:14px 18px;line-height:1.3;height:auto" hidden>Done. Now show me the data from everyone who has signed</a>
@@ -1392,7 +1392,10 @@ html.dk-open,html.dk-open body{overflow:hidden}
   // Marcus, 5 to 6 Dec 2026 (PREVIEW ONLY): seven emails before the Lords vote on Monday 7 December, switched off by
   // themselves from Tuesday 8 December. Central gives each signer six peers and the Bill's ministers (petition/lords7);
   // vote7.js words each email so that no recipient gets the same one twice.
-  var VOTE7 = Date.now() < Date.parse('2026-12-08T00:00:00Z') && !!window.V7;
+  // Marcus, 7 Dec 2026, after the vote: "Stop all emails. Instead of having emails, just have the signature for a
+  // petition and ask for money, and that's it." VOTE7 is off, so MAIL_PAUSED is on: no email step, the pause note,
+  // then the money ask. (Was: Date.now() < Date.parse('2026-12-08T00:00:00Z') && !!window.V7)
+  var VOTE7 = false;
   // Marcus, 6 Dec 2026: seven emails, not eight (the rotating ministers' email is gone)
   // Marcus, 6 Dec 2026, late: the fresh link in the 100,000 email (?ref=vote3) is three more emails, to three new peers
   // (Central's slots 7 to 9), shown as 1/3, 2/3, 3/3
