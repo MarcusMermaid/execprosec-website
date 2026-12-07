@@ -61,12 +61,12 @@ footer{text-align:center;font-size:13px;color:var(--muted);padding:0 16px 28px}
   <div class="top">
     <img src="/watch-party/harvey-goodwin-suite.jpg" width="96" height="64" alt="The room at Church House">
     <div><h1>Watch the Lords vote with us</h1>
-    <p class="when">Monday 7 December, 2pm to midnight. Church House, Westminster, round the corner from Parliament.</p></div>
+    <p class="when">Monday 7 December, arrive from 3pm. Church House, Westminster, round the corner from Parliament.</p></div>
   </div>
 </div></header>
 <main><div class="wrap">
   <div class="warn" id="warn"><b>Come and watch it with us. It&rsquo;s free.</b>
-    <span id="demand">There are 180 seats and <span id="interested">3,852</span> people said they&rsquo;d come to Westminster on vote day, so please only grab one if you&rsquo;re definitely coming.</span></div>
+    <span id="demand">We only have 180 seats, so please only sign up if you&rsquo;re very confident that you&rsquo;re going to come.</span></div>
 
   <div class="card" id="formCard">
     <form id="form" novalidate>
@@ -87,6 +87,7 @@ footer{text-align:center;font-size:13px;color:var(--muted);padding:0 16px 28px}
 
   <div class="card info">
     <p><b>Where:</b> The Harvey Goodwin Suite, Church House, Dean&rsquo;s Yard, Westminster, London SW1P 3NZ. Westminster or St James&rsquo;s Park station. Free.</p>
+    <p><b>When:</b> arrive from 3pm. The times of the debate and the vote aren&rsquo;t certain yet. But the debate on the Bill and its wording will be interesting, and it&rsquo;s a great chance to meet like-minded people who care about stopping lying in politics.</p>
     <p><b>Bringing someone?</b> They just sign up here too.</p>
     <p><b>Can&rsquo;t come after all?</b> Use the link in your email to free your place for the next person.</p>
     <p><b>On the day:</b> entry is first come, first served, up to the room&rsquo;s limit. If we win, we celebrate. If we lose, Marcus explains the plan.</p>
@@ -115,7 +116,7 @@ footer{text-align:center;font-size:13px;color:var(--muted);padding:0 16px 28px}
   }
   function showPlaces(s) {
     if (!s || !s.ok) return;
-    if (s.interested > 1000) $("interested").textContent = Number(s.interested).toLocaleString("en-GB");
+    if (s.interested > 1000 && $("interested")) $("interested").textContent = Number(s.interested).toLocaleString("en-GB");
     if (s.open === false) { $("formCard").hidden = true; $("closed").hidden = false; return; }
     full = s.left <= 0;
     if (full) {
