@@ -1524,7 +1524,7 @@ html.dk-open,html.dk-open body{overflow:hidden}
       box.classList.add('reached');
       var label = box.querySelector('.gt-head span:last-child');
       if (label) label.textContent = 'Target passed';
-      if (window.mjbFireworks) window.mjbFireworks();
+      // no fireworks on arrival after the Lords vote; the button still plays them (7 Dec 2026)
       if (!document.getElementById('gtAgain')) {
         var b = document.createElement('button');
         b.type = 'button'; b.id = 'gtAgain'; b.className = 'gt-again';
