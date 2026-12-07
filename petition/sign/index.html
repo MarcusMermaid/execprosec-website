@@ -708,10 +708,6 @@ html.dk-open,html.dk-open body{overflow:hidden}
 </style>
 </head>
 <body>
-<!-- Marcus, 7 Dec 2026, after the Lords Report stage: "Just put the petition on pause." Remove this box (and set
-     PETITION_PAUSED to false) to reopen. -->
-<style>#pauseAll{position:fixed;inset:0;z-index:2147483000;background:#041440;color:#fff;display:flex;align-items:center;justify-content:center;padding:28px;text-align:center;overflow:auto}#pauseAll .pa-in{max-width:560px}#pauseAll .pa-m{font-size:clamp(20px,4.6vw,28px);line-height:1.3;margin:0 0 18px}#pauseAll .pa-m b{color:#ddbc66}#pauseAll .pa-ok{font-size:17px;margin:0 0 18px}#pauseAll a{color:#ddbc66;font-size:16px}</style>
-<div id="pauseAll" role="alert"><div class="pa-in"><p class="pa-m"><b>The campaign is on pause</b> because of the Report stage in the House of Lords and the disgusting response from politicians.</p><p class="pa-ok" id="pauseOk" hidden>Your signature is confirmed. Thank you.</p><a href="https://execprosec.org/" target="_top">execprosec.org</a></div></div>
 
 <!-- /fund/: the pitch (Marcus, 25 Nov 2026). The card they tapped in the advert, the story one card at a time, then the ask.
      Swiped like the swipe journey, with the dots under the card so nothing covers it (Marcus, 26 Nov 2026). -->
@@ -810,7 +806,7 @@ html.dk-open,html.dk-open body{overflow:hidden}
       <span class="err" id="consentErr" aria-live="polite"></span>
       <div class="hp" aria-hidden="true"><label>Leave this empty <input id="website" name="website" tabindex="-1" autocomplete="off"></label></div>
       <p class="fine">By signing, you agree to our <a href="https://execprosec.org/terms/#petitions" target="_blank" rel="noopener">Terms</a> and <a href="https://execprosec.org/terms/#privacy" target="_blank" rel="noopener">Privacy Policy</a>.</p>
-      <p class="promise"><b>Parliament votes on this on 7 December.</b> Parliamentarians and journalists will be sent the data from this petition in advance of that showdown vote.</p>
+      <p class="promise"><b>This campaign continues.</b> Parliamentarians and journalists will be sent the data from this petition.</p>
       <p class="explain">End the carve-out for lawmakers (MPs, peers, MSPs, MSs and MLAs) from the duty of candour and the offence of misleading the public in the <a class="bill-link" href="https://bills.parliament.uk/bills/4019" target="_blank" rel="noopener">Public Office (Accountability) Bill</a>,<sup class="ref"><a href="https://bills.parliament.uk/publications/68275/documents/8957#sched_2__para_2__subpara_4__intro" target="_blank" rel="noopener" title="Source 1">1</a></sup> for reckless or intentionally deceitful acts outside the proceedings of their parliaments:<sup class="ref"><a href="https://www.legislation.gov.uk/aep/WillandMarSess2/1/2/introduction" target="_blank" rel="noopener" title="Source 2">2</a></sup> on TV and radio, on social media, at events, etc.</p>
       <button class="btn" type="submit" id="signBtn">Sign the petition</button>
     </form>
@@ -860,15 +856,15 @@ html.dk-open,html.dk-open body{overflow:hidden}
      <div class="gv">
       <p class="ok-kick" id="gvOk"><i aria-hidden="true">✓</i><span id="gvOkTxt">Signature confirmed</span></p>
       <p class="pause-note" id="gvPause" hidden><b>Emails to lawmakers are paused</b> in the aftermath of the Report stage vote, while we adjust our strategy.</p>
-      <h2 id="gvH">The vote is on <em>7 December</em>. Help us win it.</h2>
-      <p class="gv-lead" id="gvLead"><span class="gv-days" id="gvDays">17 days</span> left to make every MP and peer see the public is watching. <b>Your money pays for:</b></p>
+      <h2 id="gvH">This campaign <em>continues</em>. Help us keep going.</h2>
+      <p class="gv-lead" id="gvLead"><span class="gv-days" id="gvDays" hidden></span>Make every MP and peer see the public is watching. <b>Your money pays for:</b></p>
       <div class="gv-wrap">
       <button type="button" class="gv-arr prev" id="gvPrev" aria-label="Previous" hidden>&lsaquo;</button>
       <button type="button" class="gv-arr next" id="gvNext" aria-label="Next">&rsaquo;</button>
       <div class="gv-grid" id="gvGrid">
         <div class="gv-it poster"><img src="/_web/pitch/tube-poster.webp" alt="Our poster: politicians are making lying to the public criminally illegal for nearly every official apart from themselves" decoding="async" draggable="false"><div class="gv-tx"><span class="gv-tag done">Booked</span>Posters and advertisements at Westminster Tube station and an ad screen van.</div></div>
         <div class="gv-it"><div class="gv-soc gv-ico"><svg class="gi" viewBox="0 0 100 72" aria-hidden="true" focusable="false"><path d="M22 24 Q16.5 31 22 38" fill="none" stroke="#ddbc66" stroke-width="3" stroke-linecap="round"/><path d="M13.5 18 Q4.5 31 13.5 44" fill="none" stroke="#ddbc66" stroke-width="3" stroke-linecap="round"/><path d="M16 72 C16 53 28 46 42 46 C56 46 68 53 68 72 Z" fill="#fff"/><circle cx="42" cy="27" r="14" fill="#fff"/><rect x="53" y="10" width="11" height="28" rx="3.4" fill="#ddbc66" stroke="#041440" stroke-width="2" transform="rotate(14 58.5 24)"/><path d="M66 69 L61 43" fill="none" stroke="#041440" stroke-width="11" stroke-linecap="round"/><path d="M66 69 L61 43" fill="none" stroke="#fff" stroke-width="7.5" stroke-linecap="round"/><ellipse cx="59.5" cy="37.5" rx="6.2" ry="7" fill="#fff" stroke="#041440" stroke-width="2"/></svg><b>PR company</b><span>Public relations</span></div><div class="gv-tx"><span class="gv-tag done">Booked</span>Public relations company engaged.</div></div>
-        <div class="gv-it"><div class="gv-soc gv-ico"><svg class="gi" viewBox="0 0 100 72" aria-hidden="true" focusable="false"><rect x="38" y="5" width="46" height="58" rx="3" fill="#9cc3ff" transform="rotate(8 61 34)"/><rect x="16" y="7" width="50" height="62" rx="3" fill="#fff"/><rect x="21" y="12" width="40" height="6.5" rx="1" fill="#041440"/><rect x="21" y="22" width="40" height="4.5" rx="1" fill="#ddbc66"/><rect x="21" y="30" width="17" height="15" rx="1" fill="#9cc3ff"/><rect x="41" y="30.5" width="20" height="2.6" rx="1" fill="#7d86a3"/><rect x="41" y="35.5" width="20" height="2.6" rx="1" fill="#7d86a3"/><rect x="41" y="40.5" width="20" height="2.6" rx="1" fill="#7d86a3"/><rect x="21" y="49" width="40" height="2.6" rx="1" fill="#7d86a3"/><rect x="21" y="54" width="40" height="2.6" rx="1" fill="#7d86a3"/><rect x="21" y="59" width="28" height="2.6" rx="1" fill="#7d86a3"/><circle cx="72" cy="58" r="10" fill="#ddbc66" stroke="#041440" stroke-width="1.8"/><path d="M67 58 L70.6 61.6 L77 55" fill="none" stroke="#041440" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><b>National press</b><span>The weekend before the vote</span></div><div class="gv-tx"><span class="gv-tag done">Confirmed</span>National press coverage confirmed for the weekend before the vote.</div></div>
+        <div class="gv-it"><div class="gv-soc gv-ico"><svg class="gi" viewBox="0 0 100 72" aria-hidden="true" focusable="false"><rect x="38" y="5" width="46" height="58" rx="3" fill="#9cc3ff" transform="rotate(8 61 34)"/><rect x="16" y="7" width="50" height="62" rx="3" fill="#fff"/><rect x="21" y="12" width="40" height="6.5" rx="1" fill="#041440"/><rect x="21" y="22" width="40" height="4.5" rx="1" fill="#ddbc66"/><rect x="21" y="30" width="17" height="15" rx="1" fill="#9cc3ff"/><rect x="41" y="30.5" width="20" height="2.6" rx="1" fill="#7d86a3"/><rect x="41" y="35.5" width="20" height="2.6" rx="1" fill="#7d86a3"/><rect x="41" y="40.5" width="20" height="2.6" rx="1" fill="#7d86a3"/><rect x="21" y="49" width="40" height="2.6" rx="1" fill="#7d86a3"/><rect x="21" y="54" width="40" height="2.6" rx="1" fill="#7d86a3"/><rect x="21" y="59" width="28" height="2.6" rx="1" fill="#7d86a3"/><circle cx="72" cy="58" r="10" fill="#ddbc66" stroke="#041440" stroke-width="1.8"/><path d="M67 58 L70.6 61.6 L77 55" fill="none" stroke="#041440" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><b>National press</b><span>The weekend before the vote</span></div><div class="gv-tx"><span class="gv-tag done">Done</span>National press coverage the weekend before the vote.</div></div>
         <div class="gv-it"><div class="gv-soc gv-ico"><svg class="gi" viewBox="0 0 100 72" aria-hidden="true" focusable="false"><path d="M44 38 Q60 10 82 20" fill="none" stroke="#9cc3ff" stroke-width="1.6" stroke-dasharray="3 3"/><rect x="4" y="34" width="38" height="29" rx="4" fill="#ddbc66"/><rect x="8" y="63" width="6" height="6" fill="#ddbc66"/><rect x="32" y="63" width="6" height="6" fill="#ddbc66"/><rect x="37" y="37" width="9" height="5.5" rx="1" fill="#041440"/><circle cx="18" cy="48.5" r="8.5" fill="#041440"/><text x="18" y="52.6" text-anchor="middle" font-size="12.5" font-weight="700" font-family="Arial,Helvetica,sans-serif" fill="#ddbc66">@</text><rect x="30" y="46" width="8" height="2.6" rx="1" fill="#041440"/><rect x="30" y="51" width="8" height="2.6" rx="1" fill="#041440"/><g transform="translate(45 27) rotate(-24) scale(1)"><rect width="15" height="10.5" rx="1.3" fill="#fff"/><path d="M1 1.2 L7.5 6.2 L14 1.2" fill="none" stroke="#041440" stroke-width="1.4" stroke-linejoin="round"/></g><g transform="translate(61 12) rotate(-8) scale(0.85)"><rect width="15" height="10.5" rx="1.3" fill="#fff"/><path d="M1 1.2 L7.5 6.2 L14 1.2" fill="none" stroke="#041440" stroke-width="1.4" stroke-linejoin="round"/></g><rect x="74" y="44" width="24" height="20" fill="#9cc3ff"/><rect x="84" y="22" width="10" height="42" fill="#fff"/><path d="M83 22 L89 7 L95 22 Z" fill="#fff"/><circle cx="89" cy="29" r="3.2" fill="#ddbc66"/><rect x="71" y="64" width="29" height="2.5" fill="#fff"/></svg><b>74,000+</b><span>emails to lawmakers</span></div><div class="gv-tx"><span class="gv-tag done">Sent so far</span>About 74,000 emails sent to MPs, peers and ministers by our petition signers and backers.</div></div>
         <div class="gv-it"><div class="gv-soc gv-ico"><svg class="gi" viewBox="0 0 100 72" aria-hidden="true" focusable="false"><rect x="33" y="2" width="34" height="60" rx="6" fill="#041440" stroke="#fff" stroke-width="2"/><rect x="36.5" y="7" width="27" height="47" rx="2.5" fill="#1d3a8a"/><rect x="38" y="31" width="25" height="12" fill="#9cc3ff" opacity=".5"/><rect x="54" y="15" width="5.5" height="24" fill="#9cc3ff"/><path d="M53.5 15 L56.75 9 L60 15 Z" fill="#9cc3ff"/><circle cx="56.75" cy="19.5" r="1.7" fill="#ddbc66"/><circle cx="45.5" cy="36.5" r="5.3" fill="#fff"/><path d="M36.5 54 C36.5 47 40.5 43.5 45.5 43.5 C50.5 43.5 54.5 47 54.5 54 Z" fill="#fff"/><path d="M52.6 34 Q54.8 36.5 52.6 39" fill="none" stroke="#ddbc66" stroke-width="1.5" stroke-linecap="round"/><path d="M27 72 Q26 62 31 57 L69 57 Q73 62 72 72 Z" fill="#ddbc66" stroke="#041440" stroke-width="1.6"/><rect x="61" y="34" width="12" height="7" rx="3.5" fill="#ddbc66" stroke="#041440" stroke-width="1.6"/><rect x="61" y="41.5" width="12" height="7" rx="3.5" fill="#ddbc66" stroke="#041440" stroke-width="1.6"/><rect x="61" y="49" width="12" height="7" rx="3.5" fill="#ddbc66" stroke="#041440" stroke-width="1.6"/><rect x="28" y="40" width="8" height="19" rx="4" fill="#ddbc66" stroke="#041440" stroke-width="1.6" transform="rotate(-10 32 49.5)"/><path transform="translate(70 16) scale(1.15)" d="M5 9.2 C-3 3.8 1 -2.2 5 2 C9 -2.2 13 3.8 5 9.2 Z" fill="#d64045"/><path transform="translate(80 5) scale(.9)" d="M5 9.2 C-3 3.8 1 -2.2 5 2 C9 -2.2 13 3.8 5 9.2 Z" fill="#fff"/><path transform="translate(88 -3) scale(.7)" d="M5 9.2 C-3 3.8 1 -2.2 5 2 C9 -2.2 13 3.8 5 9.2 Z" fill="#ddbc66"/></svg><b id="gvFollow">100,000+</b><span>followers on our social media</span><span class="up" id="gvWeek"></span></div><div class="gv-tx"><span class="gv-tag">Growing fast</span><span id="gvViews">Millions of views.</span> Adverts put our videos in front of millions more.</div></div>
       </div>
@@ -891,9 +887,9 @@ html.dk-open,html.dk-open body{overflow:hidden}
 
     <!-- 3: two ways to help: fund, or email your MP, or both -->
     <div class="panel" id="pchoice" hidden>
-      <h2 id="choiceH">Three ways to help win the vote.</h2>
+      <h2 id="choiceH">Three ways to help the campaign.</h2>
       <p class="sub" id="choiceS">Choose any of them, or do all three. Each makes a real difference.</p>
-      <button class="way way-fund" type="button" id="wayFund"><b>Fund the campaign</b><span>We've engaged a public relations company to make the story bigger. Help pay for it, and for billboards and a rally on the day of the vote. Monthly or one-off, from £10.</span></button>
+      <button class="way way-fund" type="button" id="wayFund"><b>Fund the campaign</b><span>We've engaged a public relations company to make the story bigger. Help pay for it, and for the next stage of this campaign. Monthly or one-off, from £10.</span></button>
       <button class="way way-mp" type="button" id="wayMp"><img id="wayMpPhoto" alt="" hidden><span><b id="wayMpTitle">Email your MP</b><span class="way-from" id="wayMpFrom" hidden></span><span>About two minutes, from your own email address. We've written it for you.</span></span></button>
       <button class="way way-share" type="button" id="wayShare"><b>Share the petition</b><span>Copy the link and paste it wherever you talk to people. Every share brings more signatures.</span></button>
       <p class="alt"><button class="link" type="button" id="choiceSkip">No thanks, I'm done. My signature is counted.</button></p>
@@ -984,7 +980,7 @@ html.dk-open,html.dk-open body{overflow:hidden}
       <p class="notice gold" id="fundBacker" hidden>You've backed this campaign before. Thank you: it's why we've got this far.</p>
       <h2 class="pitch-only">Thank you, <span class="me-first"></span>. How would you like to give?</h2>
       <h2 class="no-pitch">Make sure Parliament knows we're watching.</h2>
-      <p class="sub no-pitch">The vote is on 7 December. Your money puts this campaign in front of millions more people before then, so every MP and peer knows the public is watching.</p>
+      <p class="sub no-pitch">Your money puts this campaign in front of millions more people, so every MP and peer knows the public is watching.</p>
       <ul class="proof no-pitch"><li>Debated in both Houses of Parliament</li><li>Covered by the BBC, ITV, Sky, the Telegraph and the Express</li><li>Our videos have been watched millions of times on our social media channels</li></ul>
       <p class="sub no-pitch">We've engaged a public relations company to make the story bigger. Your money helps pay for it, and for billboards and other adverts.</p>
       <fieldset>
@@ -1221,7 +1217,7 @@ html.dk-open,html.dk-open body{overflow:hidden}
 <blockquote>"We cannot credibly legislate for honesty in public life while exempting ourselves."<cite>Lord Knight of Weymouth (Labour), 26 February 2026</cite></blockquote>
 <blockquote>"I do not understand why politicians like us should be held to a lower standard of honesty than other public officials."<cite>Baroness Jones of Moulsecoomb (Green), 12 October 2026</cite></blockquote>
 <blockquote>"if you deliberately mislead then you should face the same consequences as everybody else."<cite>Baroness Bowles of Berkhamsted (Liberal Democrat), 12 October 2026</cite></blockquote>
-<p>Peers vote on including lawmakers separately from the rest of the Bill, and the vote is decided by whoever turns up on the day. Public pressure changes votes, and that is what this petition is for.</p>
+<p>Peers voted on including lawmakers separately from the rest of the Bill, on 7 December. Public pressure changes votes, and that is what this petition is for.</p>
 </div></details>
 
 <details><summary>Including MPs could put the whole Hillsborough Law at risk.</summary><div class="ans">
@@ -1400,7 +1396,6 @@ html.dk-open,html.dk-open body{overflow:hidden}
   // petition and ask for money, and that's it." VOTE7 is off, so MAIL_PAUSED is on: no email step, the pause note,
   // then the money ask. (Was: Date.now() < Date.parse('2026-12-08T00:00:00Z') && !!window.V7)
   var VOTE7 = false;
-  window.PETITION_PAUSED = true;   // Marcus, 7 Dec 2026: "Just put the petition on pause." (the box is at the top of <body>)
   // Marcus, 6 Dec 2026: seven emails, not eight (the rotating ministers' email is gone)
   // Marcus, 6 Dec 2026, late: the fresh link in the 100,000 email (?ref=vote3) is three more emails, to three new peers
   // (Central's slots 7 to 9), shown as 1/3, 2/3, 3/3
@@ -1760,7 +1755,7 @@ html.dk-open,html.dk-open body{overflow:hidden}
     var line = VOTE_ESTIMATED
       ? 'Vote expected ' + when + ' (estimate: date not yet announced).'
       : 'Parliament votes on ' + when + '.';
-    $('deadlineTxt').innerHTML = '<b>' + head + '</b> <small>' + esc(line) + '</small>';
+    $('deadlineTxt').innerHTML = '<b>The House of Lords voted against the amendment.</b> <small>This campaign continues. We\u2019ll announce the plan going forward soon.</small>';   // Marcus, 7 Dec 2026, after the vote
   }
 
   // ---------------------------------------------------------------- MPs
@@ -2266,7 +2261,6 @@ html.dk-open,html.dk-open body{overflow:hidden}
       S.me = { first: d.first, last: d.last, email: d.email, emailOk: !!d.email_ok, town: d.town || d.country || 'the UK', pc: d.pc || '' };
       findMp(S.abroad ? '' : (d.pc || '').replace(/\s+/g, ''));
       confirmed(d);
-      if (window.PETITION_PAUSED) $('pauseOk').hidden = false;
     }, function () {
       go(1, true);
       toast("We couldn't reach our server to confirm. Tap the link in the email again in a moment.");
@@ -2365,7 +2359,7 @@ html.dk-open,html.dk-open body{overflow:hidden}
     if (mp && mp.photo) { $('wayMpPhoto').src = mp.photo; $('wayMpPhoto').hidden = false; } else $('wayMpPhoto').hidden = true;
     $('wayFund').hidden = !!S.fundSeen;
     var ways = (S.fundSeen ? 0 : 1) + (S.abroad || MAIL_PAUSED ? 0 : 1) + 1;
-    $('choiceH').textContent = ways === 3 ? 'Three ways to help win the vote.' : ways === 2 ? 'Two more ways to help win the vote.' : 'One more way to help win the vote.';
+    $('choiceH').textContent = ways === 3 ? 'Three ways to help the campaign.' : ways === 2 ? 'Two more ways to help the campaign.' : 'One more way to help the campaign.';
     $('choiceS').textContent = ways === 3 ? 'Choose any of them, or do all three. Each makes a real difference.' : ways === 2 ? 'Choose either, or do both. Each makes a real difference.' : 'It takes a few seconds and brings more signatures.';
     track('choice_seen');
     go('c');
@@ -3573,8 +3567,8 @@ html.dk-open,html.dk-open body{overflow:hidden}
       $('gvEng').textContent = (Math.floor(t.views / 1e5) / 10) + ' million views, ' + k(t.likes) + ' likes and ' + k(t.shares) + ' shares since ' + since + '.';
     }).catch(function () {});
     $('gvH').textContent = 'Fund our campaign and sign our petition.';
-    $('gvLead').innerHTML = 'Become part of the campaign to criminalise lying in politics. The vote is on <b>7 December</b>, '
-      + '<span class="gv-days" id="gvDays"></span> from now. <b>Your money pays for:</b>';
+    $('gvLead').innerHTML = 'Become part of the campaign to criminalise lying in politics. '
+      + '<span class="gv-days" id="gvDays" hidden></span><b>Your money pays for:</b>';
     $('ptSkip').textContent = 'Not now, just sign the petition';
     $('skipFund').textContent = 'Not now, just sign the petition';
     if (deckOn()) openDeck(); else toPitch();
@@ -3585,7 +3579,7 @@ html.dk-open,html.dk-open body{overflow:hidden}
     + '<div class="gv-it"><div class="gv-soc gv-ico"><svg class="gi" viewBox="0 0 100 72" aria-hidden="true" focusable="false"><path d="M22 24 Q16.5 31 22 38" fill="none" stroke="#ddbc66" stroke-width="3" stroke-linecap="round"/><path d="M13.5 18 Q4.5 31 13.5 44" fill="none" stroke="#ddbc66" stroke-width="3" stroke-linecap="round"/><path d="M16 72 C16 53 28 46 42 46 C56 46 68 53 68 72 Z" fill="#fff"/><circle cx="42" cy="27" r="14" fill="#fff"/><rect x="53" y="10" width="11" height="28" rx="3.4" fill="#ddbc66" stroke="#041440" stroke-width="2" transform="rotate(14 58.5 24)"/><path d="M66 69 L61 43" fill="none" stroke="#041440" stroke-width="11" stroke-linecap="round"/><path d="M66 69 L61 43" fill="none" stroke="#fff" stroke-width="7.5" stroke-linecap="round"/><ellipse cx="59.5" cy="37.5" rx="6.2" ry="7" fill="#fff" stroke="#041440" stroke-width="2"/></svg><b>PR company</b><span>Public relations</span></div>'
     + '<div class="gv-tx"><span class="gv-tag done">Booked</span>Public relations company engaged.</div></div>'
     + '<div class="gv-it"><div class="gv-soc gv-ico"><svg class="gi" viewBox="0 0 100 72" aria-hidden="true" focusable="false"><rect x="38" y="5" width="46" height="58" rx="3" fill="#9cc3ff" transform="rotate(8 61 34)"/><rect x="16" y="7" width="50" height="62" rx="3" fill="#fff"/><rect x="21" y="12" width="40" height="6.5" rx="1" fill="#041440"/><rect x="21" y="22" width="40" height="4.5" rx="1" fill="#ddbc66"/><rect x="21" y="30" width="17" height="15" rx="1" fill="#9cc3ff"/><rect x="41" y="30.5" width="20" height="2.6" rx="1" fill="#7d86a3"/><rect x="41" y="35.5" width="20" height="2.6" rx="1" fill="#7d86a3"/><rect x="41" y="40.5" width="20" height="2.6" rx="1" fill="#7d86a3"/><rect x="21" y="49" width="40" height="2.6" rx="1" fill="#7d86a3"/><rect x="21" y="54" width="40" height="2.6" rx="1" fill="#7d86a3"/><rect x="21" y="59" width="28" height="2.6" rx="1" fill="#7d86a3"/><circle cx="72" cy="58" r="10" fill="#ddbc66" stroke="#041440" stroke-width="1.8"/><path d="M67 58 L70.6 61.6 L77 55" fill="none" stroke="#041440" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><b>National press</b><span>The weekend before the vote</span></div>'
-    + '<div class="gv-tx"><span class="gv-tag done">Confirmed</span>National press coverage confirmed for the weekend before the vote.</div></div>'
+    + '<div class="gv-tx"><span class="gv-tag done">Done</span>National press coverage the weekend before the vote.</div></div>'
     + '<div class="gv-it"><div class="gv-soc gv-ico"><svg class="gi" viewBox="0 0 100 72" aria-hidden="true" focusable="false"><path d="M44 38 Q60 10 82 20" fill="none" stroke="#9cc3ff" stroke-width="1.6" stroke-dasharray="3 3"/><rect x="4" y="34" width="38" height="29" rx="4" fill="#ddbc66"/><rect x="8" y="63" width="6" height="6" fill="#ddbc66"/><rect x="32" y="63" width="6" height="6" fill="#ddbc66"/><rect x="37" y="37" width="9" height="5.5" rx="1" fill="#041440"/><circle cx="18" cy="48.5" r="8.5" fill="#041440"/><text x="18" y="52.6" text-anchor="middle" font-size="12.5" font-weight="700" font-family="Arial,Helvetica,sans-serif" fill="#ddbc66">@</text><rect x="30" y="46" width="8" height="2.6" rx="1" fill="#041440"/><rect x="30" y="51" width="8" height="2.6" rx="1" fill="#041440"/><g transform="translate(45 27) rotate(-24) scale(1)"><rect width="15" height="10.5" rx="1.3" fill="#fff"/><path d="M1 1.2 L7.5 6.2 L14 1.2" fill="none" stroke="#041440" stroke-width="1.4" stroke-linejoin="round"/></g><g transform="translate(61 12) rotate(-8) scale(0.85)"><rect width="15" height="10.5" rx="1.3" fill="#fff"/><path d="M1 1.2 L7.5 6.2 L14 1.2" fill="none" stroke="#041440" stroke-width="1.4" stroke-linejoin="round"/></g><rect x="74" y="44" width="24" height="20" fill="#9cc3ff"/><rect x="84" y="22" width="10" height="42" fill="#fff"/><path d="M83 22 L89 7 L95 22 Z" fill="#fff"/><circle cx="89" cy="29" r="3.2" fill="#ddbc66"/><rect x="71" y="64" width="29" height="2.5" fill="#fff"/></svg><b>74,000+</b><span>emails to lawmakers</span></div>'
     + '<div class="gv-tx"><span class="gv-tag done">Sent so far</span>About 74,000 emails sent to MPs, peers and ministers by our petition signers and backers.</div></div>'
     + '<div class="gv-it"><div class="gv-soc gv-ico"><svg class="gi" viewBox="0 0 100 72" aria-hidden="true" focusable="false"><rect x="33" y="2" width="34" height="60" rx="6" fill="#041440" stroke="#fff" stroke-width="2"/><rect x="36.5" y="7" width="27" height="47" rx="2.5" fill="#1d3a8a"/><rect x="38" y="31" width="25" height="12" fill="#9cc3ff" opacity=".5"/><rect x="54" y="15" width="5.5" height="24" fill="#9cc3ff"/><path d="M53.5 15 L56.75 9 L60 15 Z" fill="#9cc3ff"/><circle cx="56.75" cy="19.5" r="1.7" fill="#ddbc66"/><circle cx="45.5" cy="36.5" r="5.3" fill="#fff"/><path d="M36.5 54 C36.5 47 40.5 43.5 45.5 43.5 C50.5 43.5 54.5 47 54.5 54 Z" fill="#fff"/><path d="M52.6 34 Q54.8 36.5 52.6 39" fill="none" stroke="#ddbc66" stroke-width="1.5" stroke-linecap="round"/><path d="M27 72 Q26 62 31 57 L69 57 Q73 62 72 72 Z" fill="#ddbc66" stroke="#041440" stroke-width="1.6"/><rect x="61" y="34" width="12" height="7" rx="3.5" fill="#ddbc66" stroke="#041440" stroke-width="1.6"/><rect x="61" y="41.5" width="12" height="7" rx="3.5" fill="#ddbc66" stroke="#041440" stroke-width="1.6"/><rect x="61" y="49" width="12" height="7" rx="3.5" fill="#ddbc66" stroke="#041440" stroke-width="1.6"/><rect x="28" y="40" width="8" height="19" rx="4" fill="#ddbc66" stroke="#041440" stroke-width="1.6" transform="rotate(-10 32 49.5)"/><path transform="translate(70 16) scale(1.15)" d="M5 9.2 C-3 3.8 1 -2.2 5 2 C9 -2.2 13 3.8 5 9.2 Z" fill="#d64045"/><path transform="translate(80 5) scale(.9)" d="M5 9.2 C-3 3.8 1 -2.2 5 2 C9 -2.2 13 3.8 5 9.2 Z" fill="#fff"/><path transform="translate(88 -3) scale(.7)" d="M5 9.2 C-3 3.8 1 -2.2 5 2 C9 -2.2 13 3.8 5 9.2 Z" fill="#ddbc66"/></svg><b id="gvFollow">137,000+</b><span>followers on our social media</span><span class="up" id="gvWeek" hidden></span></div>'
@@ -3835,7 +3829,7 @@ html.dk-open,html.dk-open body{overflow:hidden}
     $('doneTick').hidden = false;
     $('doneH').textContent = once ? 'Thank you. Your contribution is with us.' : 'Thank you. You\'re now funding us monthly.';
     $('doneS').textContent = 'You\'re part of this fight now. ' + (once ? (amt ? 'Your ' + amt : 'Your contribution') : (amt ? 'Your ' + amt + ' a month' : 'Your monthly backing')) +
-      ' pays for adverts where MPs and peers will see them before the vote on 7 December. ' +
+      ' pays for adverts where MPs and peers will see them. ' +
       (pending ? (once ? 'Your Direct Debit payment leaves your account in a few working days. '
         : 'Your Direct Debit is set up: the first payment leaves your account in a few working days, then every month. ') : '') +
       (once ? 'Stripe has emailed your receipt.' : 'Stripe has emailed your receipt, with a link to change or stop it any time.');
@@ -3887,8 +3881,8 @@ html.dk-open,html.dk-open body{overflow:hidden}
       go(5);
       return;
     }
-    var s = (countShown(S.myNumber) ? "You're signature number " + fmt(S.myNumber) + '. ' : '') + 'We will take every signature to Parliament before the vote.';
-    if (S.me.emailOk) s += " We'll email you when the vote is coming.";
+    var s = (countShown(S.myNumber) ? "You're signature number " + fmt(S.myNumber) + '. ' : '') + 'We will take every signature to Parliament.';
+    if (S.me.emailOk) s += " We'll email you when we announce the plan going forward.";
     $('doneTick').hidden = true;
     $('doneH').innerHTML = 'Thank you, <span class="me-first">' + esc(S.me.first) + '</span>.';
     $('doneS').textContent = s;
