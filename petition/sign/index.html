@@ -146,6 +146,7 @@ a{color:inherit}
 .m-n{transition:color .4s}
 .deadline{display:flex;align-items:center;gap:8px;margin:12px 0 0;padding-top:10px;border-top:1px dashed var(--rule);font-size:13.5px;color:var(--red-dk);font-weight:600}
 .deadline svg{flex:0 0 16px;width:16px;height:16px}
+.vr-note{background:#ddbc66;color:#041440;border-radius:10px;padding:13px 15px 14px;margin:0 0 14px;font-size:15px;line-height:1.45}.vr-note b{display:block;font-size:19px;line-height:1.2;margin-bottom:5px}
 .kicker{font:700 12px/1.4 var(--f-body);letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin:0 0 10px}
 .inline-link{background:none;border:0;padding:0;font:inherit;color:var(--gold);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 .inline-link:hover{color:var(--paper)}
@@ -757,6 +758,7 @@ html.dk-open,html.dk-open body{overflow:hidden}
     <div class="card-head">
       <p class="ok-kick" id="moneyOk" hidden><i aria-hidden="true">✓</i><span>Thank you for funding the campaign</span></p>
       <p class="sigtop" id="sigTop" hidden><i class="sdot" aria-hidden="true"></i><span><b id="sigTopN">&nbsp;</b> people have signed</span></p>
+      <div class="vr-note" id="vrNote" role="status"><b>The House of Lords voted against the amendment.</b>Baroness Jones put it to a vote on 7 December. We’re reeling from the disgusting response of the House of Lords, and we are regathering. This campaign is going to continue, and this petition is going to grow. We’ll announce the plan going forward soon.</div>
       <p class="kicker">Petition to Press &amp; Parliament</p>
       <h1>Include all lawmakers under the <em>Hillsborough&nbsp;Law</em></h1>
       <p class="explain-fast">Parliament is about to make lying to the public a crime for ministers, police, nurses and civil servants, but not for MPs and peers themselves. Sign to put them under their own law.</p>
@@ -1867,6 +1869,7 @@ html.dk-open,html.dk-open body{overflow:hidden}
     var pe = n === 'peer';                              // the House of Lords email
     var mi = n === 'min';                               // the minister
     $('ppitch').hidden = !pt;
+    $('vrNote').hidden = n !== 1;   // the vote notice on the form only (Marcus, 7 Dec 2026)
     $('ppeer').hidden = !pe;
     $('pmin').hidden = !mi;
     $('pw').hidden = !w;
