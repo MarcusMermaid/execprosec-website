@@ -490,6 +490,77 @@ legend{padding:0;margin:0 0 8px;font-size:14px;font-weight:600;line-height:1.4;c
 .gv-me{display:flex;align-items:center;gap:10px;margin:16px 0 0;padding-top:14px;border-top:1px solid var(--line-navy);font-size:12.5px;line-height:1.35;color:var(--on-navy-2)}
 .gv-me img{flex:0 0 40px;width:40px;height:40px;border-radius:50%;object-fit:cover}
 .gv-me b{color:#fff}
+/* the money pitch made bigger (Marcus, 8 Dec 2026): photos of what the money paid for, the Lords, and the reach panel */
+.gv-it{flex-basis:66%;animation:gvIn .75s cubic-bezier(.2,.8,.2,1) both}
+@media(min-width:520px){.gv-it{flex-basis:44%}}
+.gv-it:nth-child(2){animation-delay:.09s}.gv-it:nth-child(3){animation-delay:.18s}.gv-it:nth-child(4){animation-delay:.27s}
+.gv-it:nth-child(5){animation-delay:.36s}.gv-it:nth-child(6){animation-delay:.45s}.gv-it:nth-child(7){animation-delay:.54s}
+@keyframes gvIn{from{opacity:0;transform:translateY(18px) scale(.96)}to{opacity:1;transform:none}}
+.gv-it{border-radius:10px;box-shadow:0 6px 18px rgba(0,0,0,.28)}
+.gv-pic{position:relative;aspect-ratio:4/5;overflow:hidden;background:#0b1a4a}
+.gv-pic img{width:100%;height:100%;aspect-ratio:auto;object-fit:cover;animation:gvKb 16s ease-in-out infinite alternate;transform-origin:50% 45%}
+.gv-it:nth-child(2) .gv-pic img{transform-origin:40% 40%;animation-duration:18s}
+.gv-it:nth-child(4) .gv-pic img{transform-origin:75% 25%;animation-duration:20s}
+@keyframes gvKb{from{transform:scale(1.01)}to{transform:scale(1.13)}}
+.gv-pic::after{content:'';position:absolute;inset:auto 0 0 0;height:30%;background:linear-gradient(transparent,rgba(4,20,64,.55));pointer-events:none}
+.gv-soc.gv-ico{position:relative;aspect-ratio:4/5}
+.gv-ico .gi{height:46%;animation:gvBob 4.5s ease-in-out infinite}
+@keyframes gvBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.gv-it .gv-pill{position:absolute;left:8px;top:8px;z-index:2;display:inline-flex;align-items:center;gap:6px;padding:5px 10px 5px 7px;border-radius:999px;background:rgba(4,20,64,.84);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);color:#fff;font:700 10.5px/1 var(--f-body);letter-spacing:.09em;text-transform:uppercase;box-shadow:0 2px 8px rgba(0,0,0,.3)}
+.gv-it .gv-pill i{display:inline-grid;place-items:center;width:15px;height:15px;border-radius:50%;background:var(--gold);color:var(--navy);font:700 9px/1 var(--f-body);font-style:normal}
+.gv-it .gv-pill.done i{background:#2fa36b;color:#fff}
+.gv-it .gv-pill.live i{width:9px;height:9px;margin:0 3px;background:#ff3040;animation:gvPing 1.5s infinite}
+@keyframes gvPing{0%{box-shadow:0 0 0 0 rgba(255,48,64,.75)}100%{box-shadow:0 0 0 9px rgba(255,48,64,0)}}
+.gv-cr{position:absolute;right:7px;bottom:6px;z-index:2;font-size:9.5px;color:rgba(255,255,255,.9);text-shadow:0 1px 3px rgba(0,0,0,.9)}
+.gv-lords{background:radial-gradient(130% 90% at 85% 15%,#24459c 0%,#0b1a4a 55%,#041440 100%)}
+.gv-lords::after{display:none}
+.gv-it .gv-lords img{position:absolute;right:5%;bottom:0;width:auto;height:94%;object-fit:contain;background:none;animation:gvGlow 5s ease-in-out infinite;transform-origin:50% 100%}
+@keyframes gvGlow{0%,100%{filter:drop-shadow(0 0 0 rgba(221,188,102,0))}50%{filter:drop-shadow(0 0 14px rgba(221,188,102,.55))}}
+.gv-lv{position:absolute;left:12px;right:36%;top:44px;display:flex;flex-direction:column;gap:14px}
+.gv-lv p{margin:0;color:#fff;font-size:12px;line-height:1.25}
+.gv-lv b{display:block;font:400 60px/.9 var(--f-display);color:var(--gold);animation:gvNum .9s cubic-bezier(.3,1.55,.5,1) both .5s}
+.gv-lv p+p b{animation-delay:.85s}
+@keyframes gvNum{from{opacity:0;transform:scale(.3) translateY(10px)}to{opacity:1;transform:none}}
+.gv-tx{font-size:13.5px}
+.gv .btn#ptGive{position:relative;overflow:hidden}
+.gv .btn#ptGive::after{content:'';position:absolute;top:0;bottom:0;left:0;width:60%;background:linear-gradient(105deg,transparent,rgba(255,255,255,.32),transparent);transform:translateX(-130%);animation:gvShine 4s ease-in-out 1.5s infinite;pointer-events:none}
+@keyframes gvShine{0%{transform:translateX(-130%)}45%,100%{transform:translateX(230%)}}
+.rc{position:relative;margin:2px 0 18px;padding:16px 14px 14px;border-radius:14px;background:linear-gradient(160deg,#16338a 0%,#0b1d55 55%,#071645 100%);border:1px solid rgba(221,188,102,.3);box-shadow:0 12px 30px rgba(0,0,0,.3);overflow:hidden}
+.rc-top{position:relative;min-height:104px;margin:0 0 14px}
+.rc-cw{position:absolute;right:-14px;bottom:-6px;width:62%;height:92px;pointer-events:none}
+.rc-cw svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.rc-dot{position:absolute;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:var(--gold);opacity:0;transition:opacity .4s;animation:rcPing 1.8s infinite}
+@keyframes rcPing{0%{box-shadow:0 0 0 0 rgba(221,188,102,.8)}100%{box-shadow:0 0 0 12px rgba(221,188,102,0)}}
+.rc-kick{position:relative;margin:0 0 6px;font:700 11px/1 var(--f-body);letter-spacing:.15em;text-transform:uppercase;color:var(--gold)}
+.rc-big{position:relative;margin:0;color:var(--on-navy);font-size:14px;line-height:1.2}
+.rc-big b{display:block;color:#fff;font:700 40px/1.02 var(--f-body);font-variant-numeric:tabular-nums;letter-spacing:-.01em;text-shadow:0 2px 14px rgba(4,20,64,.8)}
+.rc-up{position:relative;display:inline-flex;align-items:center;gap:6px;margin:8px 0 0;padding:5px 10px;border-radius:999px;background:rgba(20,60,40,.75);color:#8ff0b8;font-size:12.5px;font-weight:600;line-height:1.2}
+.rc-up b{color:#fff;font-variant-numeric:tabular-nums}
+.rc-vids{display:flex;justify-content:center;gap:14px;margin:0 0 14px}
+.rc-v{position:relative;margin:0;flex:0 1 148px;min-width:0;text-align:center}
+.rc-ph{position:relative;aspect-ratio:9/16;border-radius:18px;overflow:hidden;background:#000;border:3px solid #0a0f24;box-shadow:0 0 0 1px rgba(255,255,255,.22),0 10px 24px rgba(0,0,0,.5)}
+.rc-ph video,.rc-ph img{display:block;width:100%;height:100%;object-fit:cover}
+.rc-ph::after{content:'';position:absolute;inset:auto 0 0 0;height:28%;background:linear-gradient(transparent,rgba(0,0,0,.6));pointer-events:none}
+.rc-vc{position:absolute;left:8px;bottom:8px;z-index:1;display:flex;align-items:center;gap:4px;font:700 12.5px/1 var(--f-body);color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.8)}
+.rc-vc svg{width:11px;height:11px}
+.rc-hearts{position:absolute;right:-6px;bottom:40px;width:56px;height:85%;pointer-events:none;z-index:3;overflow:visible}
+.rc-hearts i{position:absolute;bottom:0;left:50%;width:26px;height:26px;margin-left:-13px;opacity:0;animation:rcUp 3s ease-out forwards}
+.rc-hearts i svg{width:100%;height:100%;display:block;filter:drop-shadow(0 2px 5px rgba(0,0,0,.45))}
+@keyframes rcUp{0%{transform:translate(0,0) scale(.3);opacity:0}10%{opacity:1;transform:translate(var(--dx1),-20px) scale(1.15)}18%{transform:translate(var(--dx1),-34px) scale(1)}70%{opacity:1}100%{transform:translate(var(--dx2),-240px) scale(var(--sc));opacity:0}}
+.rc-v figcaption{margin-top:8px;color:var(--on-navy-2);font-size:12px;line-height:1.25}
+.rc-v figcaption b{display:block;color:#fff;font-size:17px;line-height:1.15}
+.rc-logos{list-style:none;display:flex;justify-content:center;flex-wrap:wrap;gap:8px;margin:0 0 14px;padding:0}
+.rc-logos li{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;box-shadow:0 3px 10px rgba(0,0,0,.4);opacity:0}
+.rc.in .rc-logos li{animation:rcPop .6s cubic-bezier(.3,1.6,.5,1) both;animation-delay:calc(var(--i) * 95ms + .25s)}
+@keyframes rcPop{from{opacity:0;transform:scale(.2) rotate(-30deg)}to{opacity:1;transform:none}}
+.rc-logos svg{width:19px;height:19px;display:block;overflow:visible}
+.rc-logos .ig{background:radial-gradient(circle at 30% 107%,#fdf497 0%,#fdf497 5%,#fd5949 45%,#d6249f 60%,#285aeb 90%)}
+.rc-logos .fb{background:#1877f2}.rc-logos .yt{background:#ff0000}.rc-logos .li{background:#0a66c2}.rc-logos .bs{background:#1185fe}
+.rc-logos .x,.rc-logos .tt,.rc-logos .th{background:#000;box-shadow:0 0 0 1px rgba(255,255,255,.3),0 3px 10px rgba(0,0,0,.4)}
+.rc-tot{margin:0 0 6px;text-align:center;font-size:14px;line-height:1.4;color:var(--on-navy)}
+.rc-tot b{color:#fff;font-variant-numeric:tabular-nums}
+.rc-say{margin:0;text-align:center;font-size:12.5px;line-height:1.4;color:var(--on-navy-2)}
+@media(prefers-reduced-motion:reduce){.rc-logos li{opacity:1}.rc-dot{opacity:1}}
 
 .cp-b{grid-area:b;min-height:32px;padding:0 14px;border:0;border-radius:3px;background:var(--navy);color:#fff;font:700 13px/1 var(--f-body);cursor:pointer}
 .cp-b.done{background:var(--ok)}
@@ -864,14 +935,28 @@ html.dk-open,html.dk-open body{overflow:hidden}
       <button type="button" class="gv-arr prev" id="gvPrev" aria-label="Previous" hidden>&lsaquo;</button>
       <button type="button" class="gv-arr next" id="gvNext" aria-label="Next">&rsaquo;</button>
       <div class="gv-grid" id="gvGrid">
-        <div class="gv-it poster"><img src="/_web/pitch/tube-poster.webp" alt="Our poster: politicians are making lying to the public criminally illegal for nearly every official apart from themselves" decoding="async" draggable="false"><div class="gv-tx"><span class="gv-tag done">Booked</span>Posters and advertisements at Westminster Tube station and an ad screen van.</div></div>
-        <div class="gv-it"><div class="gv-soc gv-ico"><svg class="gi" viewBox="0 0 100 72" aria-hidden="true" focusable="false"><path d="M22 24 Q16.5 31 22 38" fill="none" stroke="#ddbc66" stroke-width="3" stroke-linecap="round"/><path d="M13.5 18 Q4.5 31 13.5 44" fill="none" stroke="#ddbc66" stroke-width="3" stroke-linecap="round"/><path d="M16 72 C16 53 28 46 42 46 C56 46 68 53 68 72 Z" fill="#fff"/><circle cx="42" cy="27" r="14" fill="#fff"/><rect x="53" y="10" width="11" height="28" rx="3.4" fill="#ddbc66" stroke="#041440" stroke-width="2" transform="rotate(14 58.5 24)"/><path d="M66 69 L61 43" fill="none" stroke="#041440" stroke-width="11" stroke-linecap="round"/><path d="M66 69 L61 43" fill="none" stroke="#fff" stroke-width="7.5" stroke-linecap="round"/><ellipse cx="59.5" cy="37.5" rx="6.2" ry="7" fill="#fff" stroke="#041440" stroke-width="2"/></svg><b>PR company</b><span>Public relations</span></div><div class="gv-tx"><span class="gv-tag done">Booked</span>Public relations company engaged.</div></div>
-        <div class="gv-it"><div class="gv-soc gv-ico"><svg class="gi" viewBox="0 0 100 72" aria-hidden="true" focusable="false"><rect x="38" y="5" width="46" height="58" rx="3" fill="#9cc3ff" transform="rotate(8 61 34)"/><rect x="16" y="7" width="50" height="62" rx="3" fill="#fff"/><rect x="21" y="12" width="40" height="6.5" rx="1" fill="#041440"/><rect x="21" y="22" width="40" height="4.5" rx="1" fill="#ddbc66"/><rect x="21" y="30" width="17" height="15" rx="1" fill="#9cc3ff"/><rect x="41" y="30.5" width="20" height="2.6" rx="1" fill="#7d86a3"/><rect x="41" y="35.5" width="20" height="2.6" rx="1" fill="#7d86a3"/><rect x="41" y="40.5" width="20" height="2.6" rx="1" fill="#7d86a3"/><rect x="21" y="49" width="40" height="2.6" rx="1" fill="#7d86a3"/><rect x="21" y="54" width="40" height="2.6" rx="1" fill="#7d86a3"/><rect x="21" y="59" width="28" height="2.6" rx="1" fill="#7d86a3"/><circle cx="72" cy="58" r="10" fill="#ddbc66" stroke="#041440" stroke-width="1.8"/><path d="M67 58 L70.6 61.6 L77 55" fill="none" stroke="#041440" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><b>National press</b><span>The weekend before the vote</span></div><div class="gv-tx"><span class="gv-tag done">Done</span>National press coverage the weekend before the vote.</div></div>
-        <div class="gv-it"><div class="gv-soc gv-ico"><svg class="gi" viewBox="0 0 100 72" aria-hidden="true" focusable="false"><path d="M44 38 Q60 10 82 20" fill="none" stroke="#9cc3ff" stroke-width="1.6" stroke-dasharray="3 3"/><rect x="4" y="34" width="38" height="29" rx="4" fill="#ddbc66"/><rect x="8" y="63" width="6" height="6" fill="#ddbc66"/><rect x="32" y="63" width="6" height="6" fill="#ddbc66"/><rect x="37" y="37" width="9" height="5.5" rx="1" fill="#041440"/><circle cx="18" cy="48.5" r="8.5" fill="#041440"/><text x="18" y="52.6" text-anchor="middle" font-size="12.5" font-weight="700" font-family="Arial,Helvetica,sans-serif" fill="#ddbc66">@</text><rect x="30" y="46" width="8" height="2.6" rx="1" fill="#041440"/><rect x="30" y="51" width="8" height="2.6" rx="1" fill="#041440"/><g transform="translate(45 27) rotate(-24) scale(1)"><rect width="15" height="10.5" rx="1.3" fill="#fff"/><path d="M1 1.2 L7.5 6.2 L14 1.2" fill="none" stroke="#041440" stroke-width="1.4" stroke-linejoin="round"/></g><g transform="translate(61 12) rotate(-8) scale(0.85)"><rect width="15" height="10.5" rx="1.3" fill="#fff"/><path d="M1 1.2 L7.5 6.2 L14 1.2" fill="none" stroke="#041440" stroke-width="1.4" stroke-linejoin="round"/></g><rect x="74" y="44" width="24" height="20" fill="#9cc3ff"/><rect x="84" y="22" width="10" height="42" fill="#fff"/><path d="M83 22 L89 7 L95 22 Z" fill="#fff"/><circle cx="89" cy="29" r="3.2" fill="#ddbc66"/><rect x="71" y="64" width="29" height="2.5" fill="#fff"/></svg><b>74,000+</b><span>emails to lawmakers</span></div><div class="gv-tx"><span class="gv-tag done">Sent so far</span>About 74,000 emails sent to MPs, peers and ministers by our petition signers and backers.</div></div>
-        <div class="gv-it"><div class="gv-soc gv-ico"><svg class="gi" viewBox="0 0 100 72" aria-hidden="true" focusable="false"><rect x="33" y="2" width="34" height="60" rx="6" fill="#041440" stroke="#fff" stroke-width="2"/><rect x="36.5" y="7" width="27" height="47" rx="2.5" fill="#1d3a8a"/><rect x="38" y="31" width="25" height="12" fill="#9cc3ff" opacity=".5"/><rect x="54" y="15" width="5.5" height="24" fill="#9cc3ff"/><path d="M53.5 15 L56.75 9 L60 15 Z" fill="#9cc3ff"/><circle cx="56.75" cy="19.5" r="1.7" fill="#ddbc66"/><circle cx="45.5" cy="36.5" r="5.3" fill="#fff"/><path d="M36.5 54 C36.5 47 40.5 43.5 45.5 43.5 C50.5 43.5 54.5 47 54.5 54 Z" fill="#fff"/><path d="M52.6 34 Q54.8 36.5 52.6 39" fill="none" stroke="#ddbc66" stroke-width="1.5" stroke-linecap="round"/><path d="M27 72 Q26 62 31 57 L69 57 Q73 62 72 72 Z" fill="#ddbc66" stroke="#041440" stroke-width="1.6"/><rect x="61" y="34" width="12" height="7" rx="3.5" fill="#ddbc66" stroke="#041440" stroke-width="1.6"/><rect x="61" y="41.5" width="12" height="7" rx="3.5" fill="#ddbc66" stroke="#041440" stroke-width="1.6"/><rect x="61" y="49" width="12" height="7" rx="3.5" fill="#ddbc66" stroke="#041440" stroke-width="1.6"/><rect x="28" y="40" width="8" height="19" rx="4" fill="#ddbc66" stroke="#041440" stroke-width="1.6" transform="rotate(-10 32 49.5)"/><path transform="translate(70 16) scale(1.15)" d="M5 9.2 C-3 3.8 1 -2.2 5 2 C9 -2.2 13 3.8 5 9.2 Z" fill="#d64045"/><path transform="translate(80 5) scale(.9)" d="M5 9.2 C-3 3.8 1 -2.2 5 2 C9 -2.2 13 3.8 5 9.2 Z" fill="#fff"/><path transform="translate(88 -3) scale(.7)" d="M5 9.2 C-3 3.8 1 -2.2 5 2 C9 -2.2 13 3.8 5 9.2 Z" fill="#ddbc66"/></svg><b id="gvFollow">100,000+</b><span>followers on our social media</span><span class="up" id="gvWeek"></span></div><div class="gv-tx"><span class="gv-tag">Growing fast</span><span id="gvViews">Millions of views.</span> Adverts put our videos in front of millions more.</div></div>
+        <div class="gv-it"><div class="gv-pic"><img src="/_web/pitch/van-parliament.webp" alt="Our ad van parked by Big Ben, showing our advert: legislators are making lying to the public criminally illegal for nearly every official apart from themselves" decoding="async" draggable="false"><span class="gv-pill done"><i>&#10003;</i>Done</span></div><div class="gv-tx">Our ad van outside Parliament.</div></div>
+        <div class="gv-it"><div class="gv-pic"><img src="/_web/pitch/tube-westminster.webp" alt="Our advert on the screen at Westminster Tube station" decoding="async" draggable="false"><span class="gv-pill live" data-live-until="2026-12-14"><i></i>Live now</span></div><div class="gv-tx">Our advert at Westminster Tube station, next to Parliament.</div></div>
+        <div class="gv-it"><div class="gv-pic gv-lords"><img src="/_web/petition/bigben.webp" alt="" decoding="async" draggable="false"><div class="gv-lv" aria-hidden="true"><p><b>3</b>debates in the House of Lords</p><p><b>1</b>call for a vote</p></div><span class="gv-pill"><i>&#9733;</i>House of Lords</span></div><div class="gv-tx">Three debates in the House of Lords, and one call for a vote, shouted down by the House.</div></div>
+        <div class="gv-it"><div class="gv-pic"><img src="/_web/pitch/conduit-debate.webp" alt="A full room at The Big Debate, our event at the Conduit in London" decoding="async" draggable="false"><span class="gv-pill done"><i>&#10003;</i>Our event</span><span class="gv-cr">Photo: Alexander Hansez</span></div><div class="gv-tx">The Big Debate, our event at the Conduit in London.</div></div>
+        <div class="gv-it"><div class="gv-soc gv-ico"><svg class="gi" viewBox="0 0 100 72" aria-hidden="true" focusable="false"><path d="M22 24 Q16.5 31 22 38" fill="none" stroke="#ddbc66" stroke-width="3" stroke-linecap="round"/><path d="M13.5 18 Q4.5 31 13.5 44" fill="none" stroke="#ddbc66" stroke-width="3" stroke-linecap="round"/><path d="M16 72 C16 53 28 46 42 46 C56 46 68 53 68 72 Z" fill="#fff"/><circle cx="42" cy="27" r="14" fill="#fff"/><rect x="53" y="10" width="11" height="28" rx="3.4" fill="#ddbc66" stroke="#041440" stroke-width="2" transform="rotate(14 58.5 24)"/><path d="M66 69 L61 43" fill="none" stroke="#041440" stroke-width="11" stroke-linecap="round"/><path d="M66 69 L61 43" fill="none" stroke="#fff" stroke-width="7.5" stroke-linecap="round"/><ellipse cx="59.5" cy="37.5" rx="6.2" ry="7" fill="#fff" stroke="#041440" stroke-width="2"/></svg><b>PR company</b><span>Public relations</span><span class="gv-pill done"><i>&#10003;</i>Booked</span></div><div class="gv-tx">Public relations company engaged.</div></div>
+        <div class="gv-it"><div class="gv-soc gv-ico"><svg class="gi" viewBox="0 0 100 72" aria-hidden="true" focusable="false"><rect x="38" y="5" width="46" height="58" rx="3" fill="#9cc3ff" transform="rotate(8 61 34)"/><rect x="16" y="7" width="50" height="62" rx="3" fill="#fff"/><rect x="21" y="12" width="40" height="6.5" rx="1" fill="#041440"/><rect x="21" y="22" width="40" height="4.5" rx="1" fill="#ddbc66"/><rect x="21" y="30" width="17" height="15" rx="1" fill="#9cc3ff"/><rect x="41" y="30.5" width="20" height="2.6" rx="1" fill="#7d86a3"/><rect x="41" y="35.5" width="20" height="2.6" rx="1" fill="#7d86a3"/><rect x="41" y="40.5" width="20" height="2.6" rx="1" fill="#7d86a3"/><rect x="21" y="49" width="40" height="2.6" rx="1" fill="#7d86a3"/><rect x="21" y="54" width="40" height="2.6" rx="1" fill="#7d86a3"/><rect x="21" y="59" width="28" height="2.6" rx="1" fill="#7d86a3"/><circle cx="72" cy="58" r="10" fill="#ddbc66" stroke="#041440" stroke-width="1.8"/><path d="M67 58 L70.6 61.6 L77 55" fill="none" stroke="#041440" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><b>National press</b><span>The weekend before the vote</span><span class="gv-pill done"><i>&#10003;</i>Done</span></div><div class="gv-tx">National press coverage the weekend before the vote.</div></div>
+        <div class="gv-it"><div class="gv-soc gv-ico"><svg class="gi" viewBox="0 0 100 72" aria-hidden="true" focusable="false"><path d="M44 38 Q60 10 82 20" fill="none" stroke="#9cc3ff" stroke-width="1.6" stroke-dasharray="3 3"/><rect x="4" y="34" width="38" height="29" rx="4" fill="#ddbc66"/><rect x="8" y="63" width="6" height="6" fill="#ddbc66"/><rect x="32" y="63" width="6" height="6" fill="#ddbc66"/><rect x="37" y="37" width="9" height="5.5" rx="1" fill="#041440"/><circle cx="18" cy="48.5" r="8.5" fill="#041440"/><text x="18" y="52.6" text-anchor="middle" font-size="12.5" font-weight="700" font-family="Arial,Helvetica,sans-serif" fill="#ddbc66">@</text><rect x="30" y="46" width="8" height="2.6" rx="1" fill="#041440"/><rect x="30" y="51" width="8" height="2.6" rx="1" fill="#041440"/><g transform="translate(45 27) rotate(-24) scale(1)"><rect width="15" height="10.5" rx="1.3" fill="#fff"/><path d="M1 1.2 L7.5 6.2 L14 1.2" fill="none" stroke="#041440" stroke-width="1.4" stroke-linejoin="round"/></g><g transform="translate(61 12) rotate(-8) scale(0.85)"><rect width="15" height="10.5" rx="1.3" fill="#fff"/><path d="M1 1.2 L7.5 6.2 L14 1.2" fill="none" stroke="#041440" stroke-width="1.4" stroke-linejoin="round"/></g><rect x="74" y="44" width="24" height="20" fill="#9cc3ff"/><rect x="84" y="22" width="10" height="42" fill="#fff"/><path d="M83 22 L89 7 L95 22 Z" fill="#fff"/><circle cx="89" cy="29" r="3.2" fill="#ddbc66"/><rect x="71" y="64" width="29" height="2.5" fill="#fff"/></svg><b>74,000+</b><span>emails to lawmakers</span><span class="gv-pill done"><i>&#10003;</i>Sent so far</span></div><div class="gv-tx">About 74,000 emails sent to MPs, peers and ministers by our petition signers and backers.</div></div>
       </div>
       </div>
       <p class="gv-swipe" id="gvSwipe" aria-hidden="true">Swipe for more &rarr;</p>
+      <section class="rc" id="gvReach" aria-label="Our reach on social media">
+        <div class="rc-top">
+          <div class="rc-cw" aria-hidden="true"><svg viewBox="0 0 300 92" preserveAspectRatio="none"><defs><linearGradient id="rcFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ddbc66" stop-opacity=".42"/><stop offset="1" stop-color="#ddbc66" stop-opacity="0"/></linearGradient><clipPath id="rcClip"><rect id="rcClipR" x="0" y="-20" width="300" height="132"/></clipPath></defs><g clip-path="url(#rcClip)"><path id="rcArea" fill="url(#rcFill)"/><path id="rcLine" fill="none" stroke="#ddbc66" stroke-width="2.4" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></g></svg><i class="rc-dot" id="rcDot"></i></div>
+          <p class="rc-kick">Our reach</p>
+          <p class="rc-big"><b id="rcFol">181,827</b>followers on our social media</p>
+          <p class="rc-up"><span aria-hidden="true">&#9650;</span><span><b id="rcGain">125,279</b> new since <span id="rcSince">18 October</span></span></p>
+        </div>
+        <div class="rc-vids"><figure class="rc-v"><div class="rc-ph"><video muted loop playsinline preload="none" poster="/_web/pitch/vid-introducing.jpg" data-src="/_web/pitch/vid-introducing.mp4" aria-label="One of our two most-watched videos"></video><span class="rc-vc"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 1.5v9l8-4.5z" fill="#fff"/></svg>2 million+</span></div><div class="rc-hearts" aria-hidden="true"></div><figcaption><b>2 million+ views</b>Our most-watched video</figcaption></figure><figure class="rc-v"><div class="rc-ph"><video muted loop playsinline preload="none" poster="/_web/pitch/vid-petition.jpg" data-src="/_web/pitch/vid-petition.mp4" aria-label="One of our two most-watched videos"></video><span class="rc-vc"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 1.5v9l8-4.5z" fill="#fff"/></svg>650,000+</span></div><div class="rc-hearts" aria-hidden="true"></div><figcaption><b>650,000+ views</b>Our second most-watched</figcaption></figure></div>
+        <ul class="rc-logos" aria-label="We post on Instagram, Facebook, X, TikTok, YouTube, Threads, LinkedIn and Bluesky"><li class="ig" style="--i:0" title="Instagram"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1"><rect x="3" y="3" width="18" height="18" rx="5.5"/><circle cx="12" cy="12" r="4.3"/><circle cx="17.4" cy="6.6" r="1.25" fill="#fff" stroke="none"/></svg></li><li class="fb" style="--i:1" title="Facebook"><svg aria-hidden="true" viewBox="0 0 24 24"><path fill="#fff" d="M13.5 21v-7H16l.4-3h-2.9V9c0-.85.25-1.4 1.5-1.4H16.5V5c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.45-4 4.1V11H8v3h2.1v7z"/></svg></li><li class="x" style="--i:2" title="X"><svg aria-hidden="true" viewBox="0 0 24 24"><path fill="#fff" d="M17.8 3h3.1l-6.8 7.8L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.3-8.3L2 3h6.4l4.4 5.8zm-1.1 16.2h1.7L7.4 4.7H5.6z"/></svg></li><li class="tt" style="--i:3" title="TikTok"><svg aria-hidden="true" viewBox="0 0 24 24"><path fill="#25f4ee" transform="translate(-.9 -.7)" d="M14 3c.35 2.1 1.7 3.75 3.9 4.05v2.5c-1.3 0-2.6-.42-3.9-1.15V15a5.05 5.05 0 1 1-5.05-5.05c.32 0 .64.03.95.08v2.6a2.45 2.45 0 1 0 1.7 2.34V3z"/><path fill="#fe2c55" transform="translate(.9 .7)" d="M14 3c.35 2.1 1.7 3.75 3.9 4.05v2.5c-1.3 0-2.6-.42-3.9-1.15V15a5.05 5.05 0 1 1-5.05-5.05c.32 0 .64.03.95.08v2.6a2.45 2.45 0 1 0 1.7 2.34V3z"/><path fill="#fff" d="M14 3c.35 2.1 1.7 3.75 3.9 4.05v2.5c-1.3 0-2.6-.42-3.9-1.15V15a5.05 5.05 0 1 1-5.05-5.05c.32 0 .64.03.95.08v2.6a2.45 2.45 0 1 0 1.7 2.34V3z"/></svg></li><li class="yt" style="--i:4" title="YouTube"><svg aria-hidden="true" viewBox="0 0 24 24"><path fill="#fff" d="M9.3 7.4v9.2l7.6-4.6z"/></svg></li><li class="th" style="--i:5" title="Threads"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round"><path d="M17.3 8.4C16.4 5.9 14.5 4.6 12 4.6 8 4.6 5.4 7.5 5.4 12s2.6 7.4 6.6 7.4c2.7 0 4.7-1.3 5.5-3.3.8-2.1-.1-4.3-2.7-5-2.4-.6-5.1.1-5.1 2.3 0 1.4 1.3 2.3 2.8 2.2 2.3-.1 3.3-1.9 3.3-4.8"/></svg></li><li class="li" style="--i:6" title="LinkedIn"><svg aria-hidden="true" viewBox="0 0 24 24"><path fill="#fff" d="M4.5 3.5a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM3 9h3v12H3zM9 9h2.85v1.7h.04c.4-.75 1.4-1.55 2.9-1.55 3.05 0 3.6 2 3.6 4.6V21h-3v-5.4c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9V21H9z"/></svg></li><li class="bs" style="--i:7" title="Bluesky"><svg aria-hidden="true" viewBox="0 0 24 24"><path fill="#fff" d="M6.3 4.4C8.6 6.1 11.1 9.6 12 11.5c.9-1.9 3.4-5.4 5.7-7.1 1.7-1.2 4.3-2.2 4.3.8 0 .6-.3 5-.5 5.7-.7 2.5-3.2 3.1-5.5 2.7 4 .7 5 3 2.8 5.2-4.2 4.3-6-1.1-6.5-2.4l-.3-.7-.3.7c-.5 1.3-2.3 6.7-6.5 2.4-2.2-2.2-1.2-4.5 2.8-5.2-2.3.4-4.8-.2-5.5-2.7-.2-.7-.5-5.1-.5-5.7 0-3 2.6-2 4.3-.8z"/></svg></li></ul>
+        <p class="rc-tot"><b id="rcViews">8.4 million</b> views, <b id="rcLikes">611,000</b> likes and <b id="rcShares">105,000</b> shares.</p>
+        <p class="rc-say">Your money funds more of these videos, to make this campaign as big as possible.</p>
+      </section>
       <p class="gv-ask">Give now</p>
       <div class="gv-freq" role="group" aria-label="How often"><button type="button" data-freq="once" aria-pressed="true">One-off</button><button type="button" data-freq="monthly" aria-pressed="false">Monthly</button></div>
       <div class="gv-amts" role="group" aria-label="Amount">
@@ -2387,14 +2472,7 @@ html.dk-open,html.dk-open body{overflow:hidden}
     $('gvDays').textContent = days === 1 ? '1 day' : days + ' days';
     var sent = ['mp', 'peer', 'peer2', 'min'].concat(V7_KEYS).filter(function (k) { return S.done && S.done[k]; }).length;
     $('gvOkTxt').textContent = sent ? "You've signed and sent " + (sent === 1 ? 'an email' : sent + ' emails') + '.' + (sent >= mailSeq().length ? ' Earn your last star here.' : '') : 'Signature confirmed';
-    getJson('social/summary').then(function (d) {
-      var f = d && d.followers; if (!f || !f.now) return;
-      $('gvFollow').textContent = fmt(f.now);
-      var ds = f.days || [], wk = ds.length > 7 ? f.now - ds[ds.length - 8].total : 0;
-      $('gvWeek').textContent = wk > 0 ? '+' + fmt(wk) + ' this week' : '';
-      var v = d.posts && d.posts.views;
-      if (v > 1e6) $('gvViews').textContent = (Math.floor(v / 1e5) / 10) + ' million views of our videos.';
-    }).catch(function () {});
+    if (window.reachGo) reachGo();
     track('pitch_seen', FTAG);
     go('pitch');
     if (FT === 'now') { $('ptGive').hidden = true; gvSet(ptAmt); openCard('pitch'); }
@@ -2461,6 +2539,100 @@ html.dk-open,html.dk-open body{overflow:hidden}
     window.addEventListener('pointermove', function (e) { if (!down) return; var dx = e.clientX - x0; if (Math.abs(dx) > 4) { moved = true; g.classList.add('drag'); } if (moved) g.scrollLeft = s0 - dx; });
     window.addEventListener('pointerup', function () { if (!down) return; down = false; if (moved) { g.classList.remove('drag'); var w = step(); g.scrollTo({ left: Math.round(g.scrollLeft / w) * w, behavior: reduced ? 'auto' : 'smooth' }); } });
     window.gvEnds = ends;
+  })();
+  // the reach panel (Marcus, 8 Dec 2026): our two most-watched videos with hearts flying out of them, the platforms
+  // Central posts to, followers counting up from the first day on record with the growth drawn behind them, and the totals
+  (function () {
+    var R = $('gvReach');
+    if (!R) return;
+    var live = R.parentNode.querySelector('[data-live-until]');   // the Tube advert runs to 13 December
+    if (live && Date.now() >= Date.parse(live.getAttribute('data-live-until') + 'T00:00:00Z')) { live.className = 'gv-pill done'; live.innerHTML = '<i>&#10003;</i>Done'; }
+    var COL = ['#ff3040', '#ff3040', '#ff3040', '#ff3040', '#ff5a6e', '#e6223a'];
+    var HEART = 'M12 20.6c-.4 0-.8-.15-1.1-.4C6.6 16.7 2.4 13.2 2.4 8.9 2.4 6 4.6 3.7 7.4 3.7c1.9 0 3.5 1 4.6 2.6 1.1-1.6 2.7-2.6 4.6-2.6 2.8 0 5 2.3 5 5.2 0 4.3-4.2 7.8-8.5 11.3-.3.25-.7.4-1.1.4z';
+    var DAYS = [52118, 54439, 66111, 71311, 73773, 122987, 156417, 174801, 181827];   // weekly, 18 Oct to 8 Dec, until the live figures arrive
+    var D = { start: 52118, now: 181827, gain: 125279, since: '18 October', days: DAYS, views: 8432932, likes: 611408, shares: 105636 };
+    var on = false, ran = false, vids = [].slice.call(R.querySelectorAll('video'));
+    function k(n) { return fmt(Math.floor(n / 1000) * 1000); }
+    function mil(n) { return (Math.floor(n / 1e5) / 10).toFixed(1) + ' million'; }
+    var gen = 0;   // a newer count-up stops an older one, so late figures are never overwritten by the stand-ins
+    function count(el, a, b, ms, f) {
+      var g = gen;
+      if (reduced || !window.requestAnimationFrame || a === b) { el.textContent = f(b); return; }
+      var t0 = 0;
+      (function tick(t) { if (g !== gen) return; if (!t0) t0 = t; var p = Math.min(1, (t - t0) / ms), e = 1 - Math.pow(1 - p, 3); el.textContent = f(a + (b - a) * e); if (p < 1) requestAnimationFrame(tick); })(performance.now());
+    }
+    var pts = [];
+    function chart(vals) {
+      if (!vals || vals.length < 2) return;
+      var lo = Math.min.apply(null, vals), hi = Math.max.apply(null, vals);
+      pts = vals.map(function (v, i) { return [i / (vals.length - 1) * 300, 86 - (v - lo) / (hi - lo || 1) * 74]; });
+      var d = 'M' + pts.map(function (p) { return p[0].toFixed(1) + ' ' + p[1].toFixed(1); }).join(' L');
+      $('rcLine').setAttribute('d', d);
+      $('rcArea').setAttribute('d', d + ' L300 92 L0 92 Z');
+      var last = pts[pts.length - 1];
+      $('rcDot').style.left = (last[0] / 3) + '%'; $('rcDot').style.top = (last[1] / 92 * 100) + '%';
+    }
+    function draw(ms) {
+      var r = $('rcClipR'), dot = $('rcDot');
+      if (reduced || !window.requestAnimationFrame) { r.setAttribute('width', 300); dot.style.opacity = 1; return; }
+      dot.style.opacity = 0;
+      var t0 = 0;
+      (function tick(t) { if (!t0) t0 = t; var p = Math.min(1, (t - t0) / ms), e = 1 - Math.pow(1 - p, 3); r.setAttribute('width', (300 * e).toFixed(1)); if (p < 1) requestAnimationFrame(tick); else dot.style.opacity = 1; })(performance.now());
+    }
+    function show(first) {
+      var ms = first ? 2200 : 700;
+      gen++;
+      chart(D.days);
+      $('rcSince').textContent = D.since;
+      count($('rcFol'), first ? D.start : D.now, D.now, ms, function (n) { return fmt(Math.round(n)); });
+      count($('rcGain'), first ? 0 : D.gain, D.gain, ms, function (n) { return fmt(Math.round(n)); });
+      count($('rcViews'), first ? 0 : D.views, D.views, ms, mil);
+      count($('rcLikes'), first ? 0 : D.likes, D.likes, ms, k);
+      count($('rcShares'), first ? 0 : D.shares, D.shares, ms, k);
+      if (first) draw(ms);
+    }
+    chart(D.days);
+    window.reachGo = function () {
+      getJson('social/summary').then(function (d) {
+        var f = d && d.followers, p = d && d.posts, ds = f && f.days;
+        if (!f || !f.now || !ds || ds.length < 2) return;
+        D.days = ds.map(function (x) { return x.total; });
+        D.start = ds[0].total; D.now = f.now; D.gain = f.gained || (f.now - ds[0].total);
+        D.since = new Date(ds[0].d + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long' });
+        if (p && p.views) { D.views = p.views; D.likes = p.likes; D.shares = p.shares; }
+        if (ran) show(false); else chart(D.days);
+      }).catch(function () {});
+    };
+    function heart(v) {
+      var box = v.closest('figure').querySelector('.rc-hearts');
+      var i = document.createElement('i'), c = COL[Math.floor(Math.random() * COL.length)];
+      i.style.setProperty('--dx1', (Math.random() * 20 - 10) + 'px'); i.style.setProperty('--dx2', (Math.random() * 44 - 22) + 'px');
+      i.style.animationDuration = (2.6 + Math.random() * 1.4) + 's'; i.style.setProperty('--sc', (0.75 + Math.random() * 0.35).toFixed(2));
+      i.innerHTML = '<svg viewBox="0 0 24 24"><path fill="' + c + '" stroke="#fff" stroke-width="1.4" stroke-linejoin="round" d="' + HEART + '"/></svg>';
+      box.appendChild(i); setTimeout(function () { i.remove(); }, 4200);
+    }
+    function beat(v) {
+      if (!on || document.hidden || v.paused) { v._beat = 0; return; }
+      heart(v); if (Math.random() < 0.3) setTimeout(function () { heart(v); }, 90);
+      v._beat = setTimeout(function () { beat(v); }, 220 + Math.random() * 420);
+    }
+    function play(yes) {
+      on = yes;
+      vids.forEach(function (v) {
+        if (!yes) { v.pause(); return; }
+        if (reduced) return;
+        if (!v.src) { v.src = v.getAttribute('data-src'); v.addEventListener('playing', function () { if (on && !v._beat) beat(v); }); }
+        var pr = v.play(); if (pr && pr.catch) pr.catch(function () {});
+      });
+    }
+    function seen() {
+      if (!ran) { ran = true; R.classList.add('in'); show(true); track('reach_seen', MONEY ? 'fund' : 'sign'); }
+    }
+    if (!window.IntersectionObserver) { R.classList.add('in'); setTimeout(function () { seen(); play(true); }, 400); return; }
+    new IntersectionObserver(function (es) {
+      es.forEach(function (e) { if (e.isIntersecting) { seen(); play(true); } else play(false); });
+    }, { threshold: 0.25 }).observe(R);
+    document.addEventListener('visibilitychange', function () { if (!document.hidden && on) play(true); });
   })();
   $('ptGive').addEventListener('click', function () {
     track('pitch_fund', ptFreq + ' ' + ptAmt);
@@ -3560,15 +3732,7 @@ html.dk-open,html.dk-open body{overflow:hidden}
       sg.innerHTML = '<span class="rw-b" aria-hidden="true">&#9733;</span>Petition';
       give.parentNode.insertBefore(sg, give.nextSibling);
     }
-    // Marcus, 25 Nov 2026: the poster and a PR firm are booked, the leaflet is next, the videos are in progress
-    $('gvGrid').innerHTML = MONEY_SLIDES;
-    getJson('social/summary').then(function (d) {
-      var t = d && d.today && d.today.start, f = d && d.followers;
-      if (!t || !t.views || !f || !f.since) return;
-      var k = function (n) { return fmt(Math.floor(n / 1000) * 1000); };
-      var since = new Date(f.since + 'T12:00:00Z').toLocaleDateString('en-GB', { day: 'numeric', month: 'long' });
-      $('gvEng').textContent = (Math.floor(t.views / 1e5) / 10) + ' million views, ' + k(t.likes) + ' likes and ' + k(t.shares) + ' shares since ' + since + '.';
-    }).catch(function () {});
+    // 8 Dec 2026: /fund/ shows the same cards and reach panel as the sign page (the old MONEY_SLIDES copy has gone)
     $('gvH').textContent = 'Fund our campaign and sign our petition.';
     $('gvLead').innerHTML = 'Become part of the campaign to criminalise lying in politics. '
       + '<span class="gv-days" id="gvDays" hidden></span><b>Your money pays for:</b>';
@@ -3576,17 +3740,6 @@ html.dk-open,html.dk-open body{overflow:hidden}
     $('skipFund').textContent = 'Not now, just sign the petition';
     if (deckOn()) openDeck(); else toPitch();
   }
-  var MONEY_SLIDES =
-    '<div class="gv-it poster"><img src="/_web/pitch/tube-poster.webp" alt="Our poster: politicians are making lying to the public criminally illegal for nearly every official apart from themselves" decoding="async" draggable="false">'
-    + '<div class="gv-tx"><span class="gv-tag done">Booked</span>Posters and advertisements at Westminster Tube station and an ad screen van.</div></div>'
-    + '<div class="gv-it"><div class="gv-soc gv-ico"><svg class="gi" viewBox="0 0 100 72" aria-hidden="true" focusable="false"><path d="M22 24 Q16.5 31 22 38" fill="none" stroke="#ddbc66" stroke-width="3" stroke-linecap="round"/><path d="M13.5 18 Q4.5 31 13.5 44" fill="none" stroke="#ddbc66" stroke-width="3" stroke-linecap="round"/><path d="M16 72 C16 53 28 46 42 46 C56 46 68 53 68 72 Z" fill="#fff"/><circle cx="42" cy="27" r="14" fill="#fff"/><rect x="53" y="10" width="11" height="28" rx="3.4" fill="#ddbc66" stroke="#041440" stroke-width="2" transform="rotate(14 58.5 24)"/><path d="M66 69 L61 43" fill="none" stroke="#041440" stroke-width="11" stroke-linecap="round"/><path d="M66 69 L61 43" fill="none" stroke="#fff" stroke-width="7.5" stroke-linecap="round"/><ellipse cx="59.5" cy="37.5" rx="6.2" ry="7" fill="#fff" stroke="#041440" stroke-width="2"/></svg><b>PR company</b><span>Public relations</span></div>'
-    + '<div class="gv-tx"><span class="gv-tag done">Booked</span>Public relations company engaged.</div></div>'
-    + '<div class="gv-it"><div class="gv-soc gv-ico"><svg class="gi" viewBox="0 0 100 72" aria-hidden="true" focusable="false"><rect x="38" y="5" width="46" height="58" rx="3" fill="#9cc3ff" transform="rotate(8 61 34)"/><rect x="16" y="7" width="50" height="62" rx="3" fill="#fff"/><rect x="21" y="12" width="40" height="6.5" rx="1" fill="#041440"/><rect x="21" y="22" width="40" height="4.5" rx="1" fill="#ddbc66"/><rect x="21" y="30" width="17" height="15" rx="1" fill="#9cc3ff"/><rect x="41" y="30.5" width="20" height="2.6" rx="1" fill="#7d86a3"/><rect x="41" y="35.5" width="20" height="2.6" rx="1" fill="#7d86a3"/><rect x="41" y="40.5" width="20" height="2.6" rx="1" fill="#7d86a3"/><rect x="21" y="49" width="40" height="2.6" rx="1" fill="#7d86a3"/><rect x="21" y="54" width="40" height="2.6" rx="1" fill="#7d86a3"/><rect x="21" y="59" width="28" height="2.6" rx="1" fill="#7d86a3"/><circle cx="72" cy="58" r="10" fill="#ddbc66" stroke="#041440" stroke-width="1.8"/><path d="M67 58 L70.6 61.6 L77 55" fill="none" stroke="#041440" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><b>National press</b><span>The weekend before the vote</span></div>'
-    + '<div class="gv-tx"><span class="gv-tag done">Done</span>National press coverage the weekend before the vote.</div></div>'
-    + '<div class="gv-it"><div class="gv-soc gv-ico"><svg class="gi" viewBox="0 0 100 72" aria-hidden="true" focusable="false"><path d="M44 38 Q60 10 82 20" fill="none" stroke="#9cc3ff" stroke-width="1.6" stroke-dasharray="3 3"/><rect x="4" y="34" width="38" height="29" rx="4" fill="#ddbc66"/><rect x="8" y="63" width="6" height="6" fill="#ddbc66"/><rect x="32" y="63" width="6" height="6" fill="#ddbc66"/><rect x="37" y="37" width="9" height="5.5" rx="1" fill="#041440"/><circle cx="18" cy="48.5" r="8.5" fill="#041440"/><text x="18" y="52.6" text-anchor="middle" font-size="12.5" font-weight="700" font-family="Arial,Helvetica,sans-serif" fill="#ddbc66">@</text><rect x="30" y="46" width="8" height="2.6" rx="1" fill="#041440"/><rect x="30" y="51" width="8" height="2.6" rx="1" fill="#041440"/><g transform="translate(45 27) rotate(-24) scale(1)"><rect width="15" height="10.5" rx="1.3" fill="#fff"/><path d="M1 1.2 L7.5 6.2 L14 1.2" fill="none" stroke="#041440" stroke-width="1.4" stroke-linejoin="round"/></g><g transform="translate(61 12) rotate(-8) scale(0.85)"><rect width="15" height="10.5" rx="1.3" fill="#fff"/><path d="M1 1.2 L7.5 6.2 L14 1.2" fill="none" stroke="#041440" stroke-width="1.4" stroke-linejoin="round"/></g><rect x="74" y="44" width="24" height="20" fill="#9cc3ff"/><rect x="84" y="22" width="10" height="42" fill="#fff"/><path d="M83 22 L89 7 L95 22 Z" fill="#fff"/><circle cx="89" cy="29" r="3.2" fill="#ddbc66"/><rect x="71" y="64" width="29" height="2.5" fill="#fff"/></svg><b>74,000+</b><span>emails to lawmakers</span></div>'
-    + '<div class="gv-tx"><span class="gv-tag done">Sent so far</span>About 74,000 emails sent to MPs, peers and ministers by our petition signers and backers.</div></div>'
-    + '<div class="gv-it"><div class="gv-soc gv-ico"><svg class="gi" viewBox="0 0 100 72" aria-hidden="true" focusable="false"><rect x="33" y="2" width="34" height="60" rx="6" fill="#041440" stroke="#fff" stroke-width="2"/><rect x="36.5" y="7" width="27" height="47" rx="2.5" fill="#1d3a8a"/><rect x="38" y="31" width="25" height="12" fill="#9cc3ff" opacity=".5"/><rect x="54" y="15" width="5.5" height="24" fill="#9cc3ff"/><path d="M53.5 15 L56.75 9 L60 15 Z" fill="#9cc3ff"/><circle cx="56.75" cy="19.5" r="1.7" fill="#ddbc66"/><circle cx="45.5" cy="36.5" r="5.3" fill="#fff"/><path d="M36.5 54 C36.5 47 40.5 43.5 45.5 43.5 C50.5 43.5 54.5 47 54.5 54 Z" fill="#fff"/><path d="M52.6 34 Q54.8 36.5 52.6 39" fill="none" stroke="#ddbc66" stroke-width="1.5" stroke-linecap="round"/><path d="M27 72 Q26 62 31 57 L69 57 Q73 62 72 72 Z" fill="#ddbc66" stroke="#041440" stroke-width="1.6"/><rect x="61" y="34" width="12" height="7" rx="3.5" fill="#ddbc66" stroke="#041440" stroke-width="1.6"/><rect x="61" y="41.5" width="12" height="7" rx="3.5" fill="#ddbc66" stroke="#041440" stroke-width="1.6"/><rect x="61" y="49" width="12" height="7" rx="3.5" fill="#ddbc66" stroke="#041440" stroke-width="1.6"/><rect x="28" y="40" width="8" height="19" rx="4" fill="#ddbc66" stroke="#041440" stroke-width="1.6" transform="rotate(-10 32 49.5)"/><path transform="translate(70 16) scale(1.15)" d="M5 9.2 C-3 3.8 1 -2.2 5 2 C9 -2.2 13 3.8 5 9.2 Z" fill="#d64045"/><path transform="translate(80 5) scale(.9)" d="M5 9.2 C-3 3.8 1 -2.2 5 2 C9 -2.2 13 3.8 5 9.2 Z" fill="#fff"/><path transform="translate(88 -3) scale(.7)" d="M5 9.2 C-3 3.8 1 -2.2 5 2 C9 -2.2 13 3.8 5 9.2 Z" fill="#ddbc66"/></svg><b id="gvFollow">137,000+</b><span>followers on our social media</span><span class="up" id="gvWeek" hidden></span></div>'
-    + '<div class="gv-tx"><span class="gv-tag prog">In progress</span><span class="eng" id="gvEng">Millions of views of our videos.</span><span id="gvViews" hidden></span>Making our social media videos. Your money funds more of them, to make this campaign as big as possible.</div></div>';
   // ---------------------------------------------------------------- /fund/: the pitch (Marcus, 25 Nov 2026)
   // "more of a pitch, slowly explaining to them, step by step, what we're doing, why we need help, what we need
   // the money for, and what the result will be". Someone who tapped an advert first sees the card they tapped,
