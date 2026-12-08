@@ -679,6 +679,94 @@ legend{padding:0;margin:0 0 8px;font-size:14px;font-weight:600;line-height:1.4;c
 .pm-fig b{font-weight:400;font-size:38px;color:var(--gold);letter-spacing:-.01em}
 .pm-tx{margin:0;font-size:14px;line-height:1.42;color:var(--on-navy)}
 .pm-tx b{display:block;margin-top:6px;color:#fff;font-weight:600}
+/* 8 Dec 2026, Marcus: the Johnson case, the world's press, the judges, and "the only organisation in the world" */
+.pk-only,.pk-case,.pk-world,.pk-judge,.pk-auth{padding:20px 16px 16px;display:flex;flex-direction:column}
+.pk-only{background:radial-gradient(120% 70% at 15% 0%,#24459c 0%,#0b1a4a 55%,#041440 100%)}
+.pk-only h3{font:400 25px/1.08 var(--f-display);margin:0 0 12px}
+.pk-only h3 em{font-style:normal;color:var(--gold)}
+.po-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.po-list button,.po-list .po-i{width:100%;box-sizing:border-box;display:grid;grid-template-columns:22px 1fr 12px;gap:9px;align-items:center;text-align:left;padding:8px 9px;border:1px solid rgba(221,188,102,.32);border-radius:10px;background:rgba(255,255,255,.045);color:#fff;font:600 13.5px/1.28 var(--f-body);cursor:pointer}
+.po-list .po-i{grid-template-columns:22px 1fr;cursor:default}
+.po-list button:hover{background:rgba(221,188,102,.12)}
+.po-list button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.po-list i{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--gold);color:var(--navy);font:700 12px/1 var(--f-body);font-style:normal}
+.po-list s{text-decoration:none;color:var(--gold);font-size:18px;line-height:1}
+.po-foot{margin:auto 0 0;padding-top:10px;font-size:12.5px;color:var(--on-navy-2)}
+
+.pk-case{background:linear-gradient(170deg,#152f7d 0%,#0b1a4a 50%,#061440 100%)}
+.pk-case h3{font-size:20.5px;line-height:1.2;margin:0 0 12px}
+.pc-clips{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.pc-clips button{width:100%;display:grid;grid-template-columns:40% 1fr;gap:10px;align-items:center;padding:0;border:0;background:none;color:#fff;text-align:left;cursor:pointer}
+.pc-v{display:block;position:relative;aspect-ratio:16/9;border-radius:8px;overflow:hidden;background:#000;box-shadow:0 6px 16px rgba(0,0,0,.45)}
+.pc-v video{display:block;width:100%;height:100%;object-fit:cover}
+.pc-snd{display:grid;position:absolute;right:5px;bottom:5px;width:22px;height:22px;border-radius:50%;background:rgba(0,0,0,.6);display:grid;place-items:center}
+.pc-snd svg{width:12px;height:12px}
+.pc-clips button.loud .pc-snd{background:var(--gold)}
+.pc-q{display:block;font:400 22px/1.05 var(--f-display);color:var(--gold)}
+.pc-q small{display:block;margin-top:4px;font:500 11px/1.25 var(--f-body);color:var(--on-navy-2);letter-spacing:.01em}
+.pc-foot{margin:auto 0 0;padding-top:10px;font-size:13.5px;line-height:1.4;color:#fff;font-weight:600}
+.pc-foot span{display:block;font-weight:400;font-size:12px;color:var(--on-navy-2);margin-top:3px}
+
+.pk-world{padding:20px 0 16px;background:radial-gradient(130% 80% at 50% 0%,#22428a 0%,#0b1a4a 55%,#041440 100%)}
+.pk-world>.pk-kick,.pk-world>h3,.pk-world>.pw-n,.pk-world>.pw-foot{margin-left:16px;margin-right:16px}
+.pk-world h3{font-size:21px;margin-bottom:4px}
+.pw-n{margin-top:0;margin-bottom:12px;font:400 17px/1 var(--f-display);color:#fff}
+.pw-n b{font-weight:400;font-size:44px;color:var(--gold);letter-spacing:-.01em;margin-right:4px}
+.pw-rows{display:flex;flex-direction:column;gap:7px;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}
+.pw-row{display:flex;gap:7px;width:max-content}
+.pw-row span{flex:none;height:36px;box-sizing:border-box;padding:0 12px;border-radius:7px;background:#fff;display:inline-flex;align-items:center;white-space:nowrap;box-shadow:0 3px 9px rgba(0,0,0,.3);font-size:15px;line-height:1}
+.pw-foot{margin-top:auto;padding-top:10px;font-size:12.5px;line-height:1.4;color:var(--on-navy-2)}
+
+.pk-judge{background:linear-gradient(170deg,#3a1222 0%,#1a0f35 45%,#061440 100%)}
+.pk-judge h3,.pk-auth h3{font-size:20px;line-height:1.2;margin:0 0 12px}
+.pj-q{margin:0 0 8px;padding:8px 12px;border-left:3px solid var(--gold);background:rgba(255,255,255,.06);border-radius:0 8px 8px 0}
+.pj-q p{margin:0;font:400 18px/1.2 var(--f-display);color:#fff}
+.pj-q cite{display:block;margin-top:4px;font-style:normal;font-size:11px;line-height:1.3;color:var(--on-navy-2)}
+.pj-doc{position:relative;flex:1 1 auto;min-height:0;display:flex;align-items:center;justify-content:center}
+.pj-im{position:relative;transform-origin:38% 77%}
+.pj-doc figure{margin:0;position:relative;width:94%;background:#fff;border-radius:6px;box-shadow:0 12px 30px rgba(0,0,0,.55);transform:rotate(-1.6deg);overflow:hidden}
+.pj-doc img{display:block;width:100%;height:auto}
+.pj-doc figcaption{position:relative;padding:6px 9px 7px;font-size:11px;line-height:1.3;color:#333;background:#f3f1ea;border-top:1px solid #ddd}
+.pj-mark{position:absolute;left:1.1%;top:72%;width:79.8%;height:10.6%;box-sizing:border-box;border:2.5px solid #e23a3a;border-radius:5px;box-shadow:0 0 0 3px rgba(226,58,58,.18)}
+.pj-foot{margin:8px 0 0;font-size:12.5px;line-height:1.38;color:var(--on-navy)}
+
+.pk-auth{background:linear-gradient(170deg,#152f7d 0%,#0b1a4a 50%,#061440 100%)}
+.pa-said,.pa-did{margin:0 0 9px;padding:10px 12px;border-radius:10px;font-size:13.5px;line-height:1.4}
+.pa-said{background:#fff;color:#222;border-left:4px solid #e23a3a}
+.pa-said b,.pa-did b{display:block;margin-bottom:3px;font:700 10.5px/1.2 var(--f-body);letter-spacing:.12em;text-transform:uppercase}
+.pa-said b{color:#b52020}
+.pa-said q{quotes:'\201C' '\201D';font-family:Georgia,'Times New Roman',serif;font-size:14px}
+.pa-did{background:rgba(221,188,102,.14);border:1px solid rgba(221,188,102,.45);color:#fff}
+.pa-did b{color:var(--gold)}
+.pa-did ol{margin:4px 0 0;padding-left:18px}
+.pa-did li{margin:2px 0;font-size:13px}
+.pa-end{margin:auto 0 0;font:700 15px/1.35 var(--f-body);color:#fff}
+
+@media(max-width:380px){.pk-only h3{font-size:26px}.po-list button{font-size:13px;padding:8px}.pc-q{font-size:19px}.pk-case h3,.pk-world h3,.pk-judge h3,.pk-auth h3{font-size:18.5px}.pw-n b{font-size:38px}.pw-row span{height:32px;font-size:13.5px}}
+@media(prefers-reduced-motion:no-preference){
+  .pk-only>*,.pk-case>*,.pk-world>*,.pk-judge>*,.pk-auth>*{opacity:0}
+  .pk-s.on.pk-only>*,.pk-s.on.pk-case>*,.pk-s.on.pk-world>*,.pk-s.on.pk-judge>*,.pk-s.on.pk-auth>*{animation:pkUp .7s cubic-bezier(.2,.8,.2,1) .12s both}
+  .pk-s.on.pk-only>h3,.pk-s.on.pk-case>h3,.pk-s.on.pk-world>h3,.pk-s.on.pk-judge>h3,.pk-s.on.pk-auth>h3{animation-delay:.2s}
+  .po-list li,.pc-clips li{opacity:0}
+  .pk-s.on .po-list li,.pk-s.on .pc-clips li{animation:pkUp .6s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--i) * 160ms + .45s)}
+  .pk-s.on .po-list i{animation:pkPop .5s cubic-bezier(.3,1.6,.5,1) both;animation-delay:calc(var(--i) * 160ms + .7s)}
+  .pk-s.on.pk-judge>.pj-q{animation-delay:.45s}
+  .pk-s.on.pk-only>.po-foot,.pk-s.on.pk-case>.pc-foot,.pk-s.on.pk-world>.pw-foot,.pk-s.on.pk-judge>.pj-foot,.pk-s.on.pk-auth>.pa-end{animation-delay:1.3s}
+  .pk-s.on.pk-world>.pw-n{animation:pkPop .7s cubic-bezier(.3,1.5,.5,1) .35s both}
+  .pk-s.on .pw-row{animation:pwL 38s linear infinite}
+  .pk-s.on .pw-row:nth-child(even){animation-name:pwR;animation-duration:44s}
+  .pk-s.on .pw-row:nth-child(3){animation-duration:33s}
+  .pk-s.on.pk-judge>.pj-doc{animation:ppIn .9s cubic-bezier(.2,.8,.2,1) .3s both}
+  .pj-mark{opacity:0}
+  .pk-s.on .pj-mark{animation:pjMark .5s ease-out 1.3s both}
+  .pk-s.on .pj-im{animation:pjZoom 6s ease-in-out 2.2s infinite alternate}
+  .pk-s.on.pk-auth>.pa-said{animation-delay:.4s}
+  .pk-s.on.pk-auth>.pa-did{animation-delay:.9s}
+}
+@keyframes pwL{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes pwR{from{transform:translateX(-50%)}to{transform:translateX(0)}}
+@keyframes pjZoom{0%,15%{transform:none}85%,100%{transform:scale(1.85)}}
+@keyframes pjMark{from{opacity:0;transform:scale(1.25)}to{opacity:1;transform:none}}
 /* our reach, as a slide */
 .pk-s.rc{margin:0;border:0;box-shadow:none;border-radius:14px;padding:16px 14px 12px;display:flex;flex-direction:column;justify-content:space-between}
 .pk-s.rc .rc-top{margin:0 0 6px;min-height:96px}
@@ -1123,6 +1211,49 @@ html.dk-open,html.dk-open body{overflow:hidden}
           <div class="pi-grid" aria-hidden="true"><span><img data-src="/_web/pitch/van-parliament.webp" alt="" decoding="async" draggable="false"></span><span><img data-src="/_web/pitch/tube-westminster.webp" alt="" decoding="async" draggable="false"></span><span><img data-src="/_web/pitch/conduit-debate.webp" alt="" decoding="async" draggable="false"></span><span><img data-src="/_web/pitch/cross-track-poster.webp" alt="" decoding="async" draggable="false"></span></div>
           <div class="pk-cap"><p class="pk-kick">This campaign continues</p><h3>Our impact <em>so far</em></h3><p class="pi-t">This whole campaign is funded by the public. Here&rsquo;s what it has done so far.</p><button type="button" class="pi-go" id="piGo"><span id="piGoT">Swipe to see it</span> <b aria-hidden="true">&rsaquo;</b></button></div>
         </section>
+        <section class="pk-s pk-only" id="pkOnly">
+          <p class="pk-kick">Why us</p>
+          <h3>As far as we know, we&rsquo;re the <em>only organisation in the world</em> that:</h3>
+          <ul class="po-list">
+            <li style="--i:0"><button type="button" data-to="pkCase"><i aria-hidden="true">&#10003;</i><span>Criminally prosecutes politicians.</span><s aria-hidden="true">&rsaquo;</s></button></li>
+            <li style="--i:1"><button type="button" data-to="pkCase"><i aria-hidden="true">&#10003;</i><span>Has criminally prosecuted a politician for lying.</span><s aria-hidden="true">&rsaquo;</s></button></li>
+            <li style="--i:2"><button type="button" data-to="pkJudge"><i aria-hidden="true">&#10003;</i><span>Investigated the judges who we allege illegally shut that case down.</span><s aria-hidden="true">&rsaquo;</s></button></li>
+            <li style="--i:3"><button type="button" data-to="pkLords"><i aria-hidden="true">&#10003;</i><span>Got a vote called in the House of Lords on making lying by MPs and peers a crime.</span><s aria-hidden="true">&rsaquo;</s></button></li>
+            <li style="--i:4"><div class="po-i"><i aria-hidden="true">&#10003;</i><span>Does its own investigations, and is making a documentary film.</span></div></li>
+          </ul>
+        </section>
+        <section class="pk-s pk-case" id="pkCase">
+          <p class="pk-kick">Our criminal case, 2019</p>
+          <h3>We criminally prosecuted Boris Johnson for lying to the public about our money.</h3>
+          <ul class="pc-clips">
+            <li style="--i:0"><button type="button" aria-label="Play with sound: Boris Johnson says 350 million pounds a week"><span class="pc-v"><video muted playsinline preload="none" poster="/_web/pitch/johnson/week350.jpg" data-src="/_web/pitch/johnson/week350.mp4"></video><span class="pc-snd" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M1.5 4.2h2.2L6.8 1.6v8.8L3.7 7.8H1.5z" fill="#fff"/><path d="M8.4 3.6a3.4 3.4 0 0 1 0 4.8M9.9 2.2a5.4 5.4 0 0 1 0 7.6" fill="none" stroke="#fff" stroke-width="1.1" stroke-linecap="round"/></svg></span></span><span class="pc-q">&ldquo;&pound;350 million a week&rdquo;<small>His Vote Leave video, 2016</small></span></button></li>
+            <li style="--i:1"><button type="button" aria-label="Play with sound: Boris Johnson says 10 billion pounds a week"><span class="pc-v"><video muted playsinline preload="none" poster="/_web/pitch/johnson/week10bn.jpg" data-src="/_web/pitch/johnson/week10bn.mp4"></video><span class="pc-snd" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M1.5 4.2h2.2L6.8 1.6v8.8L3.7 7.8H1.5z" fill="#fff"/><path d="M8.4 3.6a3.4 3.4 0 0 1 0 4.8M9.9 2.2a5.4 5.4 0 0 1 0 7.6" fill="none" stroke="#fff" stroke-width="1.1" stroke-linecap="round"/></svg></span></span><span class="pc-q">&ldquo;&pound;10 billion a week&rdquo;<small>Vote Leave rally, 13 June 2016</small></span></button></li>
+            <li style="--i:2"><button type="button" aria-label="Play with sound: Boris Johnson says about 10.5 billion pounds a year net"><span class="pc-v"><video muted playsinline preload="none" poster="/_web/pitch/johnson/year105.jpg" data-src="/_web/pitch/johnson/year105.mp4"></video><span class="pc-snd" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M1.5 4.2h2.2L6.8 1.6v8.8L3.7 7.8H1.5z" fill="#fff"/><path d="M8.4 3.6a3.4 3.4 0 0 1 0 4.8M9.9 2.2a5.4 5.4 0 0 1 0 7.6" fill="none" stroke="#fff" stroke-width="1.1" stroke-linecap="round"/></svg></span></span><span class="pc-q">&ldquo;&pound;10.5 billion a year net&rdquo;<small>ITV, This Morning, June 2016</small></span></button></li>
+          </ul>
+
+          <p class="pc-foot">We were the only people to take him to court for it.<span>A judge issued a summons for him to appear in court. Tap a clip to hear him.</span></p>
+        </section>
+        <section class="pk-s pk-world" id="pkWorld">
+          <p class="pk-kick">The world&rsquo;s press</p>
+          <h3>The world&rsquo;s press covered our case.</h3>
+          <p class="pw-n"><b>80+</b>news organisations</p>
+          <div class="pw-rows" id="pwRows" role="img"></div>
+          <p class="pw-foot">Here are 50 of them.</p>
+        </section>
+        <section class="pk-s pk-judge" id="pkJudge">
+          <p class="pk-kick">Shut down</p>
+          <h3>Two judges shut our case down. One of them had been a lawyer for Johnson&rsquo;s City Hall.</h3>
+          <blockquote class="pj-q"><p>&ldquo;This is advice from Michael Supperstone QC.&rdquo;</p><cite>Boris Johnson as Mayor of London, Mayor&rsquo;s Question Time, 18 June 2008</cite></blockquote>
+          <div class="pj-doc"><figure><div class="pj-im"><img data-src="/_web/pitch/gla-supperstone.webp" alt="City Hall's suppliers report for July to September 2008, with the row: Mr Michael Supperstone Q.C., 35,500.00, consultancy, advising, drafting letters, advice on contracts, instructing solicitors" decoding="async" draggable="false"><i class="pj-mark" aria-hidden="true"></i></div><figcaption>City Hall paid Mr Michael Supperstone QC <b>&pound;35,500</b>, July to September 2008 (London Assembly papers).</figcaption></figure></div>
+          <p class="pj-foot">As Mr Justice Supperstone, he was one of the two judges on our case. There&rsquo;s no record he told the court. The Times, Metro and The New European reported our complaint.</p>
+        </section>
+        <section class="pk-s pk-auth" id="pkAuth">
+          <p class="pk-kick">The ruling</p>
+          <h3>The judges said no authority was shown to them. We had shown them three.</h3>
+          <div class="pa-said"><b>Their ruling, paragraph 34</b><q>No authority was shown to us suggesting that the offence can be or has been equated to bringing an office into disrepute&hellip;</q></div>
+          <div class="pa-did"><b>What we had put before them</b><ol><li>The Law Commission&rsquo;s paper on misconduct in public office</li><li>Sin Kam Wah, Hong Kong Court of Final Appeal, 2005</li><li>R v Quach, Court of Appeal of Victoria, 2010</li></ol></div>
+          <p class="pa-end">Their own ruling quotes from two of them.</p>
+        </section>
         <section class="pk-s pk-ph">
           <img class="pk-img" data-src="/_web/pitch/van-parliament.webp" alt="Our ad van parked by Big Ben, showing our advert: legislators are making lying to the public criminally illegal for nearly every official apart from themselves" decoding="async" draggable="false">
           <span class="pk-pill done"><i>&#10003;</i>Done</span>
@@ -1138,7 +1269,7 @@ html.dk-open,html.dk-open body{overflow:hidden}
           <div class="pp-frame"><img data-src="/_web/pitch/cross-track-poster.webp" alt="Our poster: politicians are making lying to the public criminally illegal for nearly every official apart from themselves" decoding="async" draggable="false"></div>
           <div class="pk-cap"><p class="pk-kick">Adverts</p><h3>Our approved poster for the cross-track at Westminster Tube station.</h3></div>
         </section>
-        <section class="pk-s pk-lords">
+        <section class="pk-s pk-lords" id="pkLords">
           <img class="pl-bb" data-src="/_web/petition/bigben.webp" alt="" decoding="async" draggable="false">
           <span class="pk-pill"><i>&#9733;</i>House of Lords</span>
           <div class="pl-n" aria-hidden="true"><p><b>3</b>debates in the House of Lords</p><p><b>1</b>call for a vote</p></div>
@@ -1163,9 +1294,9 @@ html.dk-open,html.dk-open body{overflow:hidden}
             <li class="s2" style="--i:0"><img data-src="/_web/pitch/press/bbc-news.svg" alt="BBC News" class="tall" draggable="false"></li>
             <li class="s2" style="--i:1"><img data-src="/_web/pitch/press/sky-news.svg" alt="Sky News" draggable="false"></li>
             <li class="s2" style="--i:2"><img data-src="/_web/pitch/press/lbc.svg" alt="LBC" class="tall" draggable="false"></li>
-            <li style="--i:3"><svg viewBox="0 0 200 40" role="img" aria-label="The Guardian"><text x="100" y="29" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-weight="700" font-size="27" fill="#052962">The Guardian</text></svg></li>
-            <li style="--i:4"><svg viewBox="0 0 200 40" role="img" aria-label="The Times"><text x="100" y="30" text-anchor="middle" font-family="'Times New Roman',Times,serif" font-weight="700" font-size="28" fill="#000" letter-spacing="2">THE TIMES</text></svg></li>
-            <li style="--i:5"><svg viewBox="0 0 220 40" role="img" aria-label="The Independent"><text x="110" y="29" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-weight="700" font-size="25" fill="#000">The Independent</text></svg></li>
+            <li style="--i:3"><img data-src="/_web/pitch/world/guardian.webp" alt="The Guardian" draggable="false"></li>
+            <li style="--i:4"><img data-src="/_web/pitch/world/times.webp" alt="The Times" draggable="false"></li>
+            <li style="--i:5"><img data-src="/_web/pitch/world/independent.webp" alt="The Independent" draggable="false"></li>
             <li style="--i:6"><svg viewBox="0 0 170 40" role="img" aria-label="GB News"><text x="85" y="30" text-anchor="middle" font-family="'Arial Black',Arial,sans-serif" font-weight="900" font-size="26" fill="#0b1f4d" letter-spacing="1">GB NEWS</text></svg></li>
             <li style="--i:7"><img data-src="/_web/pitch/press/sunday-telegraph.svg" alt="The Sunday Telegraph" draggable="false"></li>
             <li style="--i:8"><img data-src="/_web/pitch/press/daily-express.svg" alt="Daily Express" draggable="false"></li>
@@ -2888,7 +3019,8 @@ html.dk-open,html.dk-open body{overflow:hidden}
       draw(i); load(i); load(i + 1); load(i + 2);
       fit();
       if (i > most) { most = i; track('pitch_slide', (i + 1) + ' of ' + n); }
-      if (typeof window.pkMail === 'function') pkMail(sl[i].id === 'pkMail');   // (window.pkMail is the slide itself until the code below runs)
+      if (typeof window.pkMail === 'function') pkMail(sl[i].id === 'pkMail');
+      if (typeof window.pkCase === 'function') pkCase(sl[i].id === 'pkCase');   // (window.pkMail is the slide itself until the code below runs)
     }
     function to(i) {
       i = Math.max(0, Math.min(n - 1, i));
@@ -2944,6 +3076,7 @@ html.dk-open,html.dk-open body{overflow:hidden}
     window.addEventListener('resize', function () { if (at >= 0 && !$('ppitch').hidden) { tr.scrollLeft = at * tr.clientWidth; fit(); } });
     if (window.ResizeObserver) new ResizeObserver(function () { if (at === n - 1) fit(); }).observe($('pkAsk'));
     // the pitch opens on the first slide; coming back to it later keeps the slide they were on
+    window.pkGo = function (id) { for (var k = 0; k < n; k++) if (sl[k].id === id) { to(k); return; } };
     window.pkStart = function () {
       if (started) { fit(); return; }
       started = true;
@@ -3007,6 +3140,119 @@ html.dk-open,html.dk-open body{overflow:hidden}
       if (!reduced && S.animate) t = setTimeout(fly, 350);
     };
     document.addEventListener('visibilitychange', function () { if (!document.hidden && on && !t && !reduced) fly(); });
+  })();
+  // 50 of the news organisations that covered our case against Boris Johnson (Central's press records; logos from
+  // Marcus's own 2019 logo folder, typed where there is no logo file)
+  window.PW_OUTLETS = [
+    {n:"BBC News",i:"/_web/pitch/world/bbc.webp",r:1.78},
+    {n:"CNN",i:"/_web/pitch/world/cnn.webp",r:2.11},
+    {n:"The New York Times",i:"/_web/pitch/world/nyt.webp",r:7.12},
+    {n:"The Guardian",i:"/_web/pitch/world/guardian.webp",r:5.64},
+    {n:"Sky News",i:"/_web/pitch/world/sky.webp",r:4.00},
+    {n:"The Washington Post",i:"/_web/pitch/world/wapo.webp",r:6.53},
+    {n:"The Times",i:"/_web/pitch/world/times.webp",r:2.06},
+    {n:"ITV News",i:"/_web/pitch/world/itv.webp",r:5.44},
+    {n:"The Wall Street Journal",i:"/_web/pitch/world/wsj.webp",r:11.35},
+    {n:"Reuters",i:"/_web/pitch/world/reuters.webp",r:4.31},
+    {n:"Financial Times",i:"/_web/pitch/world/ft.webp",r:13.12},
+    {n:"Bloomberg",i:"/_web/pitch/world/bloomberg.webp",r:5.41},
+    {n:"Channel 4 News",i:"/_web/pitch/world/c4.webp",r:1.78},
+    {n:"Al Jazeera",i:"/_web/pitch/world/aljazeera.webp",r:0.81},
+    {n:"The Telegraph",i:"/_web/pitch/world/telegraph.webp",r:6.22},
+    {n:"Fox News",i:"/_web/pitch/world/fox.webp",r:1.02},
+    {n:"The Independent",i:"/_web/pitch/world/independent.webp",r:14.00},
+    {n:"NBC News",i:"/_web/pitch/world/nbc.webp",r:1.03},
+    {n:"LBC",i:"/_web/pitch/press/lbc.svg",r:1.76},
+    {n:"Le Figaro",i:"/_web/pitch/world/figaro.webp",r:5.56},
+    {n:"El País",i:"/_web/pitch/world/elpais.webp",r:4.53},
+    {n:"Evening Standard",i:"/_web/pitch/world/standard.webp",r:8.08},
+    {n:"Politico",i:"/_web/pitch/world/politico.webp",r:5.17},
+    {n:"Metro",i:"/_web/pitch/world/metro.webp",r:3.38},
+    {n:"HuffPost",i:"/_web/pitch/world/huffpost.webp",r:8.40},
+    {n:"NPR",t:"<b style=\"background:#d62021;color:#fff;padding:3px 5px\">n</b><b style=\"background:#000;color:#fff;padding:3px 5px\">p</b><b style=\"background:#237bbd;color:#fff;padding:3px 5px\">r</b>",s:"font:700 15px Arial,sans-serif"},
+    {n:"CNBC",t:"CNBC",s:"font:800 16px Arial,sans-serif;color:#000;letter-spacing:.04em"},
+    {n:"Yahoo News",i:"/_web/pitch/world/yahoo.webp",r:2.88},
+    {n:"WIRED",i:"/_web/pitch/world/wired.webp",r:4.89},
+    {n:"France 24",t:"FRANCE 24",s:"font:800 15px Arial,Helvetica,sans-serif;color:#0b3d91;letter-spacing:.02em"},
+    {n:"ARD",i:"/_web/pitch/world/ard.webp",r:3.50},
+    {n:"Die Zeit",i:"/_web/pitch/world/zeit.webp",r:1.00},
+    {n:"The Irish Times",i:"/_web/pitch/world/irishtimes.webp",r:12.35},
+    {n:"Euronews",t:"euronews.",s:"font:700 16px Arial,Helvetica,sans-serif;color:#0a3a78;letter-spacing:-.02em"},
+    {n:"The New European",i:"/_web/pitch/world/neweuropean.webp",r:8.08},
+    {n:"South China Morning Post",i:"/_web/pitch/world/scmp.webp",r:9.55},
+    {n:"The Japan Times",i:"/_web/pitch/world/japantimes.webp",r:6.89},
+    {n:"The Straits Times",i:"/_web/pitch/world/straitstimes.webp",r:12.35},
+    {n:"CBC News",t:"<b style=\"color:#e60505\">CBC</b>&nbsp;NEWS",s:"font:800 15px Arial,sans-serif;color:#222"},
+    {n:"RTÉ",t:"RT&Eacute;",s:"font:800 17px Arial,sans-serif;color:#000;letter-spacing:.02em"},
+    {n:"Corriere della Sera",t:"CORRIERE DELLA SERA",s:"font:700 13px Georgia,'Times New Roman',serif;color:#000;letter-spacing:.04em"},
+    {n:"Haaretz",t:"HAARETZ",s:"font:700 15px Georgia,serif;color:#000;letter-spacing:.08em"},
+    {n:"The Spectator",t:"THE SPECTATOR",s:"font:700 14px Georgia,serif;color:#111;letter-spacing:.06em"},
+    {n:"Vanity Fair",t:"VANITY FAIR",s:"font:400 15px Didot,'Bodoni MT',Georgia,serif;color:#000;letter-spacing:.14em"},
+    {n:"Associated Press",t:"AP",s:"font:900 19px 'Arial Black',Arial,sans-serif;color:#e4002b;letter-spacing:-.02em"},
+    {n:"The Globe and Mail",t:"The Globe and Mail",s:"font:700 14px Georgia,serif;color:#000"},
+    {n:"Euractiv",i:"/_web/pitch/world/euractiv.webp",r:2.86},
+    {n:"Eastern Daily Press",i:"/_web/pitch/world/edp.webp",r:2.08},
+    {n:"KentOnline",i:"/_web/pitch/world/kentonline.webp",r:2.86},
+    {n:"Legal Cheek",i:"/_web/pitch/world/legalcheek.webp",r:4.55}
+  ];
+  // the "only organisation in the world" list: each line opens the slide that shows it (Marcus, 8 Dec 2026)
+  (function () {
+    var L = document.querySelector('.po-list');
+    if (!L) return;
+    L.addEventListener('click', function (e) {
+      var b = e.target.closest('button[data-to]');
+      if (!b || typeof window.pkGo !== 'function') return;
+      track('pitch_only_tap', b.getAttribute('data-to'));
+      pkGo(b.getAttribute('data-to'));
+    });
+  })();
+  // the case slide: Johnson's three figures play, muted, one after another; a tap on one plays it with sound
+  (function () {
+    var S = $('pkCase');
+    if (!S) return;
+    var bs = [].slice.call(S.querySelectorAll('.pc-clips button')), vs = bs.map(function (b) { return b.querySelector('video'); });
+    var on = false, k = 0, loud = -1;
+    function src(v) { if (v.getAttribute('data-src')) { v.src = v.getAttribute('data-src'); v.removeAttribute('data-src'); } }
+    function play(i) {
+      k = i;
+      vs.forEach(function (v, j) { if (j !== i) { v.pause(); } });
+      var v = vs[i]; src(v);
+      v.muted = loud !== i;
+      try { v.currentTime = 0; } catch (e) {}
+      var p = v.play(); if (p && p.catch) p.catch(function () {});
+      bs.forEach(function (b, j) { b.classList.toggle('now', j === i); });
+    }
+    vs.forEach(function (v, i) {
+      v.addEventListener('ended', function () { if (!on) return; if (loud === i) { loud = -1; bs[i].classList.remove('loud'); } play((i + 1) % vs.length); });
+    });
+    bs.forEach(function (b, i) {
+      b.addEventListener('click', function () {
+        loud = loud === i ? -1 : i;
+        bs.forEach(function (x, j) { x.classList.toggle('loud', j === loud); });
+        if (loud === i) { track('pitch_clip_sound', String(i + 1)); play(i); } else vs[i].muted = true;
+      });
+    });
+    window.pkCase = function (yes) {
+      if (yes === on) return;
+      on = yes;
+      if (!on) { vs.forEach(function (v) { v.pause(); v.muted = true; }); loud = -1; bs.forEach(function (b) { b.classList.remove('loud', 'now'); }); return; }
+      vs.forEach(src);
+      if (!reduced) setTimeout(function () { if (on) play(0); }, 700);
+    };
+  })();
+  // the world's press: rows of news organisations sliding past (Marcus, 8 Dec 2026: "Show 50 of them")
+  (function () {
+    var W = $('pwRows');
+    if (!W || !window.PW_OUTLETS) return;
+    var rows = [[], [], [], [], []];
+    PW_OUTLETS.forEach(function (o, i) { rows[i % rows.length].push(o); });
+    function chip(o) {
+      if (o.t) return '<span style="' + o.s + '">' + o.t + '</span>';
+      var h = Math.max(11, Math.min(26, Math.sqrt(1500 / o.r)));   // long thin logos smaller, square ones not too big
+      return '<span><img src="' + o.i + '" alt="" style="height:' + h.toFixed(1) + 'px;width:' + (h * o.r).toFixed(1) + 'px" loading="lazy" decoding="async" draggable="false"></span>';
+    }
+    W.innerHTML = rows.map(function (r) { var h = r.map(chip).join(''); return '<div class="pw-row">' + h + h + '</div>'; }).join('');
+    W.setAttribute('aria-label', PW_OUTLETS.map(function (o) { return o.n; }).join(', '));
   })();
   $('ptGive').addEventListener('click', function () {
     track('pitch_fund', ptFreq + ' ' + ptAmt);
