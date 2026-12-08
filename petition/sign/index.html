@@ -3032,7 +3032,9 @@ html.dk-open,html.dk-open body{overflow:hidden}
       i = Math.max(0, Math.min(n - 1, i));
       want = i;
       load(i); load(i + 1);
-      tr.scrollTo({ left: i * tr.clientWidth, behavior: reduced ? 'auto' : 'smooth' });
+      // one slide along glides; a jump of several (Skip to give, the Why us lines) goes straight there, so a long
+      // smooth scroll can never be cut short or overshoot on a slow phone
+      tr.scrollTo({ left: i * tr.clientWidth, behavior: reduced || Math.abs(i - here()) > 1 ? 'auto' : 'smooth' });
       draw(i);
       setTimeout(function () {   // in case a browser drops the smooth scroll
         if (dx !== null || want !== i) return;
