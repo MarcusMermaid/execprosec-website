@@ -712,17 +712,18 @@ legend{padding:0;margin:0 0 8px;font-size:14px;font-weight:600;line-height:1.4;c
 .pk-world h3{font-size:21px;margin-bottom:4px}
 .pw-n{margin-top:0;margin-bottom:12px;font:400 17px/1 var(--f-display);color:#fff}
 .pw-n b{font-weight:400;font-size:44px;color:var(--gold);letter-spacing:-.01em;margin-right:4px}
-.pw-rows{display:flex;flex-direction:column;gap:7px;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}
+.pw-rows{margin:auto 0;display:flex;flex-direction:column;gap:8px;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(90deg,transparent,#000 9%,#000 91%,transparent)}
 .pw-row{display:flex;gap:7px;width:max-content}
-.pw-row span{flex:none;height:36px;box-sizing:border-box;padding:0 12px;border-radius:7px;background:#fff;display:inline-flex;align-items:center;white-space:nowrap;box-shadow:0 3px 9px rgba(0,0,0,.3);font-size:15px;line-height:1}
-.pw-foot{margin-top:auto;padding-top:10px;font-size:12.5px;line-height:1.4;color:var(--on-navy-2)}
+.pw-row span{flex:none;height:40px;box-sizing:border-box;padding:0 12px;border-radius:7px;background:#fff;display:inline-flex;align-items:center;white-space:nowrap;box-shadow:0 3px 9px rgba(0,0,0,.3);font-size:15px;line-height:1}
+.pw-foot{margin-top:0;padding-top:10px;font-size:12.5px;line-height:1.4;color:var(--on-navy-2)}
 
 .pk-judge{background:linear-gradient(170deg,#3a1222 0%,#1a0f35 45%,#061440 100%)}
 .pk-judge h3,.pk-auth h3{font-size:20px;line-height:1.2;margin:0 0 12px}
 .pj-q{margin:0 0 8px;padding:8px 12px;border-left:3px solid var(--gold);background:rgba(255,255,255,.06);border-radius:0 8px 8px 0}
-.pj-q p{margin:0;font:400 18px/1.2 var(--f-display);color:#fff}
+.pj-q p{margin:0;font:400 17px/1.2 var(--f-display);color:#fff}
 .pj-q cite{display:block;margin-top:4px;font-style:normal;font-size:11px;line-height:1.3;color:var(--on-navy-2)}
 .pj-doc{position:relative;flex:1 1 auto;min-height:0;display:flex;align-items:center;justify-content:center}
+.pj-cl{overflow:hidden}
 .pj-im{position:relative;transform-origin:38% 77%}
 .pj-doc figure{margin:0;position:relative;width:94%;background:#fff;border-radius:6px;box-shadow:0 12px 30px rgba(0,0,0,.55);transform:rotate(-1.6deg);overflow:hidden}
 .pj-doc img{display:block;width:100%;height:auto}
@@ -731,7 +732,7 @@ legend{padding:0;margin:0 0 8px;font-size:14px;font-weight:600;line-height:1.4;c
 .pj-foot{margin:8px 0 0;font-size:12.5px;line-height:1.38;color:var(--on-navy)}
 
 .pk-auth{background:linear-gradient(170deg,#152f7d 0%,#0b1a4a 50%,#061440 100%)}
-.pa-said,.pa-did{margin:0 0 9px;padding:10px 12px;border-radius:10px;font-size:13.5px;line-height:1.4}
+.pa-said,.pa-did{margin:0 0 8px;padding:8px 11px;border-radius:10px;font-size:13.5px;line-height:1.38}
 .pa-said{background:#fff;color:#222;border-left:4px solid #e23a3a}
 .pa-said b,.pa-did b{display:block;margin-bottom:3px;font:700 10.5px/1.2 var(--f-body);letter-spacing:.12em;text-transform:uppercase}
 .pa-said b{color:#b52020}
@@ -739,10 +740,11 @@ legend{padding:0;margin:0 0 8px;font-size:14px;font-weight:600;line-height:1.4;c
 .pa-did{background:rgba(221,188,102,.14);border:1px solid rgba(221,188,102,.45);color:#fff}
 .pa-did b{color:var(--gold)}
 .pa-did ol{margin:4px 0 0;padding-left:18px}
-.pa-did li{margin:2px 0;font-size:13px}
+.pa-did li{margin:1px 0;font-size:13px}
 .pa-end{margin:auto 0 0;font:700 15px/1.35 var(--f-body);color:#fff}
 
-@media(max-width:380px){.pk-only h3{font-size:26px}.po-list button{font-size:13px;padding:8px}.pc-q{font-size:19px}.pk-case h3,.pk-world h3,.pk-judge h3,.pk-auth h3{font-size:18.5px}.pw-n b{font-size:38px}.pw-row span{height:32px;font-size:13.5px}}
+@media(max-width:400px){.pk-case h3,.pk-judge h3,.pk-auth h3{font-size:19px}.pk-s.rc .rc-v{flex-basis:96px}.pk-s.rc .rc-top{min-height:84px}.pk-s.rc .rc-vk{margin-bottom:6px}.pk-s.rc .rc-vids{margin-bottom:8px}.pk-s.rc .rc-tot{font-size:12.5px}.pk-s.rc .rc-say{font-size:12px}.pw-row span{height:36px}}
+@media(max-width:380px){.pk-only h3{font-size:23px}.po-list button{font-size:13px;padding:8px}.pc-q{font-size:19px}.pk-case h3,.pk-world h3,.pk-judge h3,.pk-auth h3{font-size:18.5px}.pw-n b{font-size:38px}.pw-row span{height:32px;font-size:13.5px}}
 @media(prefers-reduced-motion:no-preference){
   .pk-only>*,.pk-case>*,.pk-world>*,.pk-judge>*,.pk-auth>*{opacity:0}
   .pk-s.on.pk-only>*,.pk-s.on.pk-case>*,.pk-s.on.pk-world>*,.pk-s.on.pk-judge>*,.pk-s.on.pk-auth>*{animation:pkUp .7s cubic-bezier(.2,.8,.2,1) .12s both}
@@ -1231,7 +1233,7 @@ html.dk-open,html.dk-open body{overflow:hidden}
             <li style="--i:2"><button type="button" aria-label="Play with sound: Boris Johnson says about 10.5 billion pounds a year net"><span class="pc-v"><video muted playsinline preload="none" poster="/_web/pitch/johnson/year105.jpg" data-src="/_web/pitch/johnson/year105.mp4"></video><span class="pc-snd" aria-hidden="true"><svg viewBox="0 0 12 12"><path d="M1.5 4.2h2.2L6.8 1.6v8.8L3.7 7.8H1.5z" fill="#fff"/><path d="M8.4 3.6a3.4 3.4 0 0 1 0 4.8M9.9 2.2a5.4 5.4 0 0 1 0 7.6" fill="none" stroke="#fff" stroke-width="1.1" stroke-linecap="round"/></svg></span></span><span class="pc-q">&ldquo;&pound;10.5 billion a year net&rdquo;<small>ITV, This Morning, June 2016</small></span></button></li>
           </ul>
 
-          <p class="pc-foot">We were the only people to take him to court for it.<span>A judge issued a summons for him to appear in court. Tap a clip to hear him.</span></p>
+          <p class="pc-foot">We were the only people to take him to court for it.<span>A judge issued a summons. Tap a clip to hear him.</span></p>
         </section>
         <section class="pk-s pk-world" id="pkWorld">
           <p class="pk-kick">The world&rsquo;s press</p>
@@ -1242,16 +1244,16 @@ html.dk-open,html.dk-open body{overflow:hidden}
         </section>
         <section class="pk-s pk-judge" id="pkJudge">
           <p class="pk-kick">Shut down</p>
-          <h3>Two judges shut our case down. One of them had been a lawyer for Johnson&rsquo;s City Hall.</h3>
-          <blockquote class="pj-q"><p>&ldquo;This is advice from Michael Supperstone QC.&rdquo;</p><cite>Boris Johnson as Mayor of London, Mayor&rsquo;s Question Time, 18 June 2008</cite></blockquote>
-          <div class="pj-doc"><figure><div class="pj-im"><img data-src="/_web/pitch/gla-supperstone.webp" alt="City Hall's suppliers report for July to September 2008, with the row: Mr Michael Supperstone Q.C., 35,500.00, consultancy, advising, drafting letters, advice on contracts, instructing solicitors" decoding="async" draggable="false"><i class="pj-mark" aria-hidden="true"></i></div><figcaption>City Hall paid Mr Michael Supperstone QC <b>&pound;35,500</b>, July to September 2008 (London Assembly papers).</figcaption></figure></div>
-          <p class="pj-foot">As Mr Justice Supperstone, he was one of the two judges on our case. There&rsquo;s no record he told the court. The Times, Metro and The New European reported our complaint.</p>
+          <h3>Two judges shut our case down. One had been a lawyer for Johnson&rsquo;s City Hall.</h3>
+          <blockquote class="pj-q"><p>&ldquo;This is advice from Michael Supperstone QC.&rdquo;</p><cite>Boris Johnson as Mayor of London, 18 June 2008</cite></blockquote>
+          <div class="pj-doc"><figure><div class="pj-cl"><div class="pj-im"><img data-src="/_web/pitch/gla-supperstone.webp" alt="City Hall's suppliers report for July to September 2008, with the row: Mr Michael Supperstone Q.C., 35,500.00, consultancy, advising, drafting letters, advice on contracts, instructing solicitors" decoding="async" draggable="false"><i class="pj-mark" aria-hidden="true"></i></div></div><figcaption>City Hall paid him <b>&pound;35,500</b> in 2008. In 2019, as Mr Justice Supperstone, he was one of our two judges.</figcaption></figure></div>
+          <p class="pj-foot">There&rsquo;s no record he told the court. The Times, Metro and The New European reported our complaint.</p>
         </section>
         <section class="pk-s pk-auth" id="pkAuth">
           <p class="pk-kick">The ruling</p>
-          <h3>The judges said no authority was shown to them. We had shown them three.</h3>
+          <h3>They said no authority was shown to them. We had shown them three.</h3>
           <div class="pa-said"><b>Their ruling, paragraph 34</b><q>No authority was shown to us suggesting that the offence can be or has been equated to bringing an office into disrepute&hellip;</q></div>
-          <div class="pa-did"><b>What we had put before them</b><ol><li>The Law Commission&rsquo;s paper on misconduct in public office</li><li>Sin Kam Wah, Hong Kong Court of Final Appeal, 2005</li><li>R v Quach, Court of Appeal of Victoria, 2010</li></ol></div>
+          <div class="pa-did"><b>What we had put before them</b><ol><li>The Law Commission&rsquo;s paper on the offence</li><li>Sin Kam Wah (Hong Kong, 2005)</li><li>R v Quach (Victoria, Australia, 2010)</li></ol></div>
           <p class="pa-end">Their own ruling quotes from two of them.</p>
         </section>
         <section class="pk-s pk-ph">
