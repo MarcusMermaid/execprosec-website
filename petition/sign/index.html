@@ -563,6 +563,188 @@ legend{padding:0;margin:0 0 8px;font-size:14px;font-weight:600;line-height:1.4;c
 .rc-say{margin:0;text-align:center;font-size:12.5px;line-height:1.4;color:var(--on-navy-2)}
 @media(max-width:420px){.rc-logos{gap:4px}.rc-logos li{width:min(28px,calc((100% - 28px) / 8));height:auto;aspect-ratio:1}.rc-logos svg{width:15px;height:15px}.rc-cw{width:46%;height:74px;bottom:0}.rc-big b{font-size:36px}}
 @media(prefers-reduced-motion:reduce){.rc-logos li{opacity:1}.rc-dot{opacity:1}}
+/* the money pitch as a deck (Marcus, 8 Dec 2026: "more like our slide deck thing"): our work so far, one part of the
+   campaign at a time, then the ask. Each slide animates as it arrives (class .on); still for reduced motion. */
+#ppitch .gv{padding:14px 10px 12px}
+.pk-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 4px 10px}
+.pk-top .ok-kick{margin:0;min-width:0}
+.pk-skip{flex:none;background:none;border:0;padding:6px 0;color:var(--on-navy-2);font:600 12.5px/1 var(--f-body);cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.pk-skip.gone{visibility:hidden}
+#ppitch .gv .pause-note{margin:0 2px 10px}
+.pk{position:relative;max-width:max(300px,calc((100vh - 150px)*.75));margin:0 auto}
+.pk-track{display:flex;align-items:flex-start;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain;
+  -webkit-overflow-scrolling:touch;border-radius:14px;transition:height .35s cubic-bezier(.2,.8,.2,1);user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+.pk-track::-webkit-scrollbar{display:none}
+.pk-track.drag{scroll-snap-type:none;cursor:grabbing}
+@media(hover:hover) and (pointer:fine){.pk-track{cursor:grab}}
+.pk-s{position:relative;flex:0 0 100%;width:100%;aspect-ratio:3/4;box-sizing:border-box;scroll-snap-align:start;scroll-snap-stop:always;overflow:hidden;border-radius:14px;
+  background:radial-gradient(130% 90% at 80% 10%,#1d3a8a 0%,#0b1a4a 55%,#061440 100%);color:#fff;isolation:isolate}
+.pk-s img{-webkit-user-drag:none;pointer-events:none}
+.pk-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform-origin:50% 45%;background:#0b1a4a}
+.pk-ph::after,.pk-lords::after,.pk-poster::after{content:'';position:absolute;inset:auto 0 0 0;height:50%;z-index:1;pointer-events:none;
+  background:linear-gradient(rgba(4,20,64,0),rgba(4,20,64,.72) 45%,rgba(4,20,64,.96))}
+.pk-cap{position:absolute;left:0;right:0;bottom:0;z-index:2;padding:0 18px 18px}
+.pk-kick{margin:0 0 6px;font:700 11px/1.2 var(--f-body);letter-spacing:.14em;text-transform:uppercase;color:var(--gold)}
+.pk-s h3{margin:0;font:700 21px/1.22 var(--f-body);color:#fff;text-wrap:balance;letter-spacing:-.005em}
+.pk-pill{position:absolute;left:12px;top:12px;z-index:3;display:inline-flex;align-items:center;gap:6px;padding:6px 11px 6px 7px;border-radius:999px;
+  background:rgba(4,20,64,.84);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);color:#fff;font:700 11px/1 var(--f-body);letter-spacing:.09em;
+  text-transform:uppercase;box-shadow:0 2px 10px rgba(0,0,0,.3)}
+.pk-pill i{display:inline-grid;place-items:center;width:16px;height:16px;border-radius:50%;background:var(--gold);color:var(--navy);font:700 9.5px/1 var(--f-body);font-style:normal}
+.pk-pill.done i{background:#2fa36b;color:#fff}
+.pk-pill.live i{width:9px;height:9px;margin:0 3px;background:#ff3040;animation:gvPing 1.5s infinite}
+.pk-cr{position:absolute;right:10px;top:16px;z-index:3;font-size:10px;color:rgba(255,255,255,.92);text-shadow:0 1px 3px rgba(0,0,0,.9)}
+/* arrows on a computer, Next and the dots under the slides on every screen */
+.pk-arr{position:absolute;top:var(--ay,calc(50% - 20px));z-index:4;width:40px;height:40px;border-radius:50%;border:0;padding:0;background:rgba(255,255,255,.95);color:var(--navy);
+  display:grid;place-items:center;cursor:pointer;box-shadow:0 3px 12px rgba(0,0,0,.35);transition:opacity .25s,transform .15s}
+.pk-arr svg{width:18px;height:18px}
+.pk-arr.prev{left:8px}.pk-arr.next{right:8px}
+.pk-arr:hover{transform:scale(1.07)}
+.pk-arr:focus-visible,.pk-next:focus-visible,.pk-skip:focus-visible,.pi-go:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.pk-arr.gone{opacity:0;pointer-events:none}
+@media(hover:none){.pk-arr{display:none}}
+.pk-foot{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:8px;margin:8px auto 0;padding:0 4px;max-width:max(300px,calc((100vh - 150px)*.75));min-height:40px}
+.pk-count{font:600 12px/1 var(--f-body);letter-spacing:.04em;color:var(--on-navy-2);font-variant-numeric:tabular-nums}
+.pk-dots{display:flex;gap:5px}
+.pk-dots i{width:6px;height:6px;border-radius:3px;background:rgba(255,255,255,.3);transition:width .35s cubic-bezier(.2,.8,.2,1),background .35s}
+.pk-dots i.on{width:18px;background:var(--gold)}
+.pk-next{justify-self:end;min-height:40px;padding:0 2px 0 12px;background:none;border:0;color:var(--gold);font:700 14.5px/1 var(--f-body);cursor:pointer;display:inline-flex;align-items:center;gap:5px}
+.pk-next b{font-size:20px;line-height:1}
+.pk-next.gone{visibility:hidden}
+.pk-next.back{color:var(--on-navy-2);font-weight:600}
+/* 1: our impact so far */
+.pk-intro{background:#061440}
+.pi-grid{position:absolute;left:0;right:0;top:0;height:60%;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:3px}
+.pi-grid span{position:relative;overflow:hidden;background:#0b1a4a}
+.pi-grid img{display:block;width:100%;height:100%;object-fit:cover}
+.pi-grid span:nth-child(4) img{object-position:58% 50%}
+.pk-intro::after{content:'';position:absolute;left:0;right:0;top:34%;height:27%;z-index:1;background:linear-gradient(rgba(6,20,64,0),#061440);pointer-events:none}
+.pk-intro h3{font:400 40px/1 var(--f-display);margin:0 0 10px;letter-spacing:-.005em}
+.pk-intro h3 em{font-style:normal;color:var(--gold)}
+.pi-t{margin:0 0 14px;font-size:15px;line-height:1.45;color:var(--on-navy)}
+.pi-go{display:inline-flex;align-items:center;gap:8px;min-height:40px;margin:0;padding:0 16px;border:0;border-radius:999px;background:var(--gold);color:var(--navy);font:700 14px/1 var(--f-body);cursor:pointer;box-shadow:0 4px 14px rgba(0,0,0,.3)}
+.pi-go b{display:inline-block;font-size:20px;line-height:1}
+/* the approved cross-track poster */
+.pk-poster{background:radial-gradient(120% 75% at 50% 30%,#22428a 0%,#0b1a4a 58%,#061440 100%)}
+.pk-poster::before{content:'';position:absolute;inset:0;z-index:-1;opacity:.55;
+  background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);background-size:24px 12px}
+.pp-frame{position:absolute;left:14px;right:14px;top:19%;aspect-ratio:1400/711;overflow:hidden;border-radius:3px;background:#fff;z-index:2;
+  box-shadow:0 0 0 4px #0a0f24,0 0 0 5px rgba(255,255,255,.3),0 22px 44px rgba(0,0,0,.55)}
+.pp-frame img{display:block;width:100%;height:100%;object-fit:cover;transform-origin:57% 42%}
+.pp-frame::after{content:'';position:absolute;top:0;bottom:0;left:0;width:45%;background:linear-gradient(105deg,transparent,rgba(255,255,255,.38),transparent);transform:translateX(-140%)}
+/* the House of Lords */
+.pk-lords{background:radial-gradient(130% 90% at 85% 15%,#24459c 0%,#0b1a4a 55%,#041440 100%)}
+.pl-bb{position:absolute;right:0;bottom:0;height:90%;width:auto;filter:brightness(1.55);transform-origin:50% 100%}
+.pl-n{position:absolute;left:18px;right:42%;top:58px;z-index:2;display:flex;flex-direction:column;gap:16px}
+.pl-n p{margin:0;font-size:13.5px;line-height:1.25;color:#fff}
+.pl-n b{display:block;font:400 86px/.86 var(--f-display);color:var(--gold)}
+/* public relations: sound coming out of the call */
+.pk-pr{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:62px 18px 0;text-align:center}
+.pr-art{width:56%;max-width:200px}
+.pr-art svg{display:block;width:100%;height:auto;overflow:visible}
+.pr-w path{fill:none;stroke:var(--gold);stroke-width:3;stroke-linecap:round;transform-box:fill-box;transform-origin:100% 50%}
+.pr-t{margin:10px 0 0}
+.pr-t b{display:block;font:700 26px/1.1 var(--f-body);color:#fff}
+.pr-t span{display:block;margin-top:3px;font-size:13px;color:var(--on-navy-2);letter-spacing:.04em}
+.pr-logo{margin:14px 0 0;padding:11px 16px;background:#fff;border-radius:10px;box-shadow:0 8px 22px rgba(0,0,0,.35)}
+.pr-logo img{display:block;width:170px;height:auto}
+/* the national press */
+.pk-press{padding:20px 16px 16px;display:flex;flex-direction:column}
+.pk-press h3{font-size:20px;margin:0 0 14px}
+.ps-wall{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,1fr);gap:7px}
+.ps-wall li{grid-column:span 3;height:52px;box-sizing:border-box;border-radius:8px;background:#fff;display:grid;place-items:center;padding:9px 10px;box-shadow:0 4px 12px rgba(0,0,0,.3)}
+.ps-wall li.s2{grid-column:span 2;padding:7px 8px}
+.ps-wall img{display:block;max-width:100%;max-height:26px;width:auto;height:auto}
+.ps-wall img.tall{max-height:38px}
+.ps-wall svg{display:block;width:100%;height:26px}
+.ps-foot{margin:auto 0 0;padding-top:12px;font-size:13px;line-height:1.4;color:var(--on-navy-2)}
+/* the emails: envelopes fly in from outside and hit Parliament, which flashes */
+.pk-mail{padding:20px 16px 16px;display:flex;flex-direction:column}
+.pk-mail h3{font-size:22px;line-height:1.15}
+.pk-mail h3 q{quotes:'\201C' '\201D';color:var(--gold)}
+.pm-sub{margin:4px 0 0;font-size:13.5px;color:var(--on-navy-2)}
+.pm-stage{position:relative;flex:1 1 auto;min-height:0;display:flex;align-items:flex-end;justify-content:center;margin:6px 0 6px}
+.pm-bld{display:block;width:92%;height:100%;overflow:visible}
+.pm-bld .m{fill:#0b1d55;stroke:#fff;stroke-width:1.5;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.pm-bld .d{fill:none;stroke:#fff;stroke-width:.8;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+.pm-bld .g{fill:none;stroke:#fff;stroke-width:1.4;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.pm-bld .w{fill:none;stroke:rgba(255,255,255,.45);stroke-width:1;stroke-dasharray:6 5;stroke-linecap:round;vector-effect:non-scaling-stroke}
+.pm-bld.hit{animation:pmHit .42s ease-out}
+@keyframes pmHit{0%{filter:none}22%{filter:brightness(1.9) drop-shadow(0 0 10px rgba(221,188,102,.95))}100%{filter:none}}
+.pm-env{position:absolute;left:0;top:0;width:30px;height:21px;margin:-10px 0 0 -15px;z-index:3;pointer-events:none;will-change:transform,opacity}
+.pm-env svg,.pm-st svg{display:block;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 2px 4px rgba(0,0,0,.4))}
+.pm-boom{position:absolute;z-index:2;width:34px;height:34px;margin:-17px 0 0 -17px;border-radius:50%;border:2px solid var(--gold);pointer-events:none;animation:pmBoom .55s ease-out forwards}
+@keyframes pmBoom{from{transform:scale(.2);opacity:1}to{transform:scale(1.7);opacity:0}}
+.pm-st{display:none;position:absolute;width:26px;height:18px}
+.pm-fig{margin:2px 0 4px;font:400 20px/1 var(--f-display);color:#fff}
+.pm-fig b{font-weight:400;font-size:38px;color:var(--gold);letter-spacing:-.01em}
+.pm-tx{margin:0;font-size:14px;line-height:1.42;color:var(--on-navy)}
+.pm-tx b{display:block;margin-top:6px;color:#fff;font-weight:600}
+/* our reach, as a slide */
+.pk-s.rc{margin:0;border:0;box-shadow:none;border-radius:14px;padding:16px 14px 12px;display:flex;flex-direction:column;justify-content:space-between}
+.pk-s.rc .rc-top{margin:0 0 6px;min-height:96px}
+.pk-s.rc .rc-vk{margin:0 0 8px}
+.pk-s.rc .rc-vids{margin:0 0 10px}
+.pk-s.rc .rc-v{flex:0 1 116px}
+.pk-s.rc .rc-logos{margin:0 0 8px}
+.pk-s.rc .rc-tot{margin:0 0 4px;font-size:13.5px}
+.pk-s.rc .rc-say{font-size:12.5px}
+/* the ask: monthly backing is the difference */
+.pk-s.pk-ask{overflow:visible;padding:20px 16px 16px;background:linear-gradient(170deg,#132c78 0%,#0b1a4a 45%,#061440 100%)}
+.pk-ask h3{font:400 34px/1.02 var(--f-display);margin:0 0 10px}
+.pa-lead{margin:0 0 8px;font-size:14.5px;line-height:1.4;color:#fff;font-weight:600}
+.pa-why{margin:0 0 14px;border-radius:10px;overflow:hidden;border:1px solid rgba(221,188,102,.4)}
+.pa-why p{margin:0;padding:10px 12px;display:grid;grid-template-columns:22px 1fr;gap:8px;align-items:start;font-size:13.5px;line-height:1.4;color:var(--on-navy)}
+.pa-why i{display:grid;place-items:center;width:22px;height:22px;border-radius:50%;font-style:normal;font-size:10px;line-height:1}
+.pa-why .m{background:rgba(221,188,102,.16)}
+.pa-why .m i{background:var(--gold);color:var(--navy)}
+.pa-why .m b{color:var(--gold)}
+.pa-why .o{background:rgba(255,255,255,.03);border-top:1px solid rgba(255,255,255,.1)}
+.pa-why .o i{background:rgba(255,255,255,.16);color:#fff;font-size:16px}
+.pa-why .o b{color:#fff}
+.pk-ask .gv-me{margin-top:14px}
+@media(max-width:480px){#ppitch>.gv{margin-left:-16px;margin-right:-16px}}
+@media(max-width:380px){.pl-n{top:50px;gap:10px}.pk-s h3{font-size:19.5px}.pk-intro h3{font-size:36px}.pl-n b{font-size:74px}.pm-fig b{font-size:34px}.pk-press h3{font-size:18.5px}.ps-wall li{height:47px}}
+@media(prefers-reduced-motion:reduce){.pm-st{display:block}.pk-track{transition:none}}
+@media(prefers-reduced-motion:no-preference){
+  .pk-s .pk-cap,.pk-s .pk-pill,.pk-press>*,.pk-mail>p,.pk-mail>h3,.pk-ask>*,.pr-art,.pr-t,.pr-logo,.pi-grid span{opacity:0}
+  .pk-s.on .pk-cap,.pk-s.on .pr-t,.pk-s.on.pk-press>*,.pk-s.on.pk-mail>p,.pk-s.on.pk-mail>h3,.pk-s.on.pk-ask>*{animation:pkUp .7s cubic-bezier(.2,.8,.2,1) .12s both}
+  .pk-s.on.pk-press>h3,.pk-s.on.pk-mail>h3,.pk-s.on.pk-ask>h3{animation-delay:.2s}
+  .pk-s.on.pk-press>.ps-wall,.pk-s.on.pk-mail>.pm-sub,.pk-s.on.pk-ask>.pa-lead{animation-delay:.28s}
+  .pk-s.on.pk-press>.ps-foot,.pk-s.on.pk-mail>.pm-fig,.pk-s.on.pk-ask>.pa-why{animation-delay:.5s}
+  .pk-s.on.pk-mail>.pm-tx,.pk-s.on.pk-ask>.pa-why~*{animation-delay:.62s}
+  .pk-s.on .pk-pill{animation:pkPop .55s cubic-bezier(.3,1.5,.5,1) .45s both}
+  .pk-s.on .pk-img{animation:gvKb 15s ease-in-out infinite alternate}
+  .pk-s.on .pi-grid span{animation:piIn .9s cubic-bezier(.2,.8,.2,1) both}
+  .pk-s.on .pi-grid span:nth-child(2){animation-delay:.12s}.pk-s.on .pi-grid span:nth-child(3){animation-delay:.24s}.pk-s.on .pi-grid span:nth-child(4){animation-delay:.36s}
+  .pk-s.on .pi-grid img{animation:gvKb 14s ease-in-out 1s infinite alternate}
+  .pk-s.on .pi-go b{animation:piGo 1.2s ease-in-out 1.2s infinite}
+  .pp-frame{opacity:0}
+  .pk-s.on .pp-frame{animation:ppIn .9s cubic-bezier(.2,.8,.2,1) .1s both}
+  .pk-s.on .pp-frame img{animation:ppZoom 9s ease-in-out 1.2s infinite alternate}
+  .pk-s.on .pp-frame::after{animation:gvShine 5s ease-in-out 1.4s infinite}
+  .pk-s.on .pl-bb{animation:gvGlow 5s ease-in-out infinite}
+  .pl-n b{opacity:0}
+  .pk-s.on .pl-n b{animation:gvNum .9s cubic-bezier(.3,1.55,.5,1) .4s both}
+  .pk-s.on .pl-n p+p b{animation-delay:.85s}
+  .pk-s.on .pr-art{animation:pkPop .7s cubic-bezier(.3,1.5,.5,1) .1s both}
+  .pr-w path{opacity:0}
+  .pk-s.on .pr-w path{animation:prW 1.4s ease-out infinite}
+  .pr-w path:nth-child(2){animation-delay:.22s}.pr-w path:nth-child(3){animation-delay:.44s}
+  .pk-s.on .pr-me{animation:prTalk .32s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 100%}
+  .pk-s.on .pr-logo{animation:pkPop .6s cubic-bezier(.3,1.5,.5,1) .55s both}
+  .ps-wall li{opacity:0}
+  .pk-s.on .ps-wall li{animation:rcPop .55s cubic-bezier(.3,1.6,.5,1) both;animation-delay:calc(var(--i) * 85ms + .35s)}
+  .pk-track.nudge .pk-s{animation:pkNudge 1.1s cubic-bezier(.4,0,.2,1)}
+}
+@keyframes pkUp{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+@keyframes pkPop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
+@keyframes piIn{from{opacity:0;transform:scale(1.18)}to{opacity:1;transform:none}}
+@keyframes piGo{0%,100%{transform:translateX(0)}50%{transform:translateX(5px)}}
+@keyframes ppIn{from{opacity:0;transform:perspective(700px) rotateX(16deg) translateY(22px)}to{opacity:1;transform:none}}
+@keyframes ppZoom{from{transform:scale(1)}to{transform:scale(1.34)}}
+@keyframes prW{0%{opacity:0;transform:translateX(4px) scale(.85)}25%{opacity:1}100%{opacity:0;transform:translateX(-7px) scale(1.08)}}
+@keyframes prTalk{from{transform:rotate(-1.2deg)}to{transform:rotate(1.2deg) translateY(-1px)}}
+@keyframes pkNudge{0%,100%{transform:none}40%{transform:translateX(-34px)}}
 
 .cp-b{grid-area:b;min-height:32px;padding:0 14px;border:0;border-radius:3px;background:var(--navy);color:#fff;font:700 13px/1 var(--f-body);cursor:pointer}
 .cp-b.done{background:var(--ok)}
@@ -929,25 +1111,77 @@ html.dk-open,html.dk-open body{overflow:hidden}
     <!-- 2b: the money pitch, two slides (Marcus, 6 Nov 2026) -->
     <div class="panel" id="ppitch" hidden>
      <div class="gv">
-      <p class="ok-kick" id="gvOk"><i aria-hidden="true">✓</i><span id="gvOkTxt">Signature confirmed</span></p>
+      <div class="pk-top"><p class="ok-kick" id="gvOk"><i aria-hidden="true">&#10003;</i><span id="gvOkTxt">Signature confirmed</span></p><button type="button" class="pk-skip" id="pkSkip">Skip to give &rsaquo;</button></div>
       <p class="pause-note" id="gvPause" hidden><b>Emails to lawmakers are paused</b> in the aftermath of the Report stage vote, while we adjust our strategy.</p>
-      <h2 id="gvH">This campaign <em>continues</em>. Help us keep going.</h2>
-      <p class="gv-lead" id="gvLead"><span class="gv-days" id="gvDays" hidden></span>Make every MP and peer see the public is watching. <b>Your money pays for:</b></p>
-      <div class="gv-wrap">
-      <button type="button" class="gv-arr prev" id="gvPrev" aria-label="Previous" hidden>&lsaquo;</button>
-      <button type="button" class="gv-arr next" id="gvNext" aria-label="Next">&rsaquo;</button>
-      <div class="gv-grid" id="gvGrid">
-        <div class="gv-it"><div class="gv-pic"><img src="/_web/pitch/van-parliament.webp" alt="Our ad van parked by Big Ben, showing our advert: legislators are making lying to the public criminally illegal for nearly every official apart from themselves" decoding="async" draggable="false"><span class="gv-pill done"><i>&#10003;</i>Done</span></div><div class="gv-tx">Our ad van outside Parliament.</div></div>
-        <div class="gv-it"><div class="gv-pic"><img src="/_web/pitch/tube-westminster.webp" alt="Our advert on the screen at Westminster Tube station" decoding="async" draggable="false"><span class="gv-pill live" data-live-until="2026-12-14"><i></i>Live now</span></div><div class="gv-tx">Our advert at Westminster Tube station, next to Parliament.</div></div>
-        <div class="gv-it"><div class="gv-pic gv-lords"><img src="/_web/petition/bigben.webp" alt="" decoding="async" draggable="false"><div class="gv-lv" aria-hidden="true"><p><b>3</b>debates in the House of Lords</p><p><b>1</b>call for a vote</p></div><span class="gv-pill"><i>&#9733;</i>House of Lords</span></div><div class="gv-tx">Three debates in the House of Lords, and one call for a vote, shouted down by the House.</div></div>
-        <div class="gv-it"><div class="gv-pic"><img src="/_web/pitch/conduit-debate.webp" alt="A full room at The Big Debate, our event at the Conduit in London" decoding="async" draggable="false"><span class="gv-pill done"><i>&#10003;</i>Our event</span><span class="gv-cr">Photo: Alexander Hansez</span></div><div class="gv-tx">The Big Debate, our event at the Conduit in London.</div></div>
-        <div class="gv-it"><div class="gv-soc gv-ico"><svg class="gi" viewBox="0 0 100 72" aria-hidden="true" focusable="false"><path d="M22 24 Q16.5 31 22 38" fill="none" stroke="#ddbc66" stroke-width="3" stroke-linecap="round"/><path d="M13.5 18 Q4.5 31 13.5 44" fill="none" stroke="#ddbc66" stroke-width="3" stroke-linecap="round"/><path d="M16 72 C16 53 28 46 42 46 C56 46 68 53 68 72 Z" fill="#fff"/><circle cx="42" cy="27" r="14" fill="#fff"/><rect x="53" y="10" width="11" height="28" rx="3.4" fill="#ddbc66" stroke="#041440" stroke-width="2" transform="rotate(14 58.5 24)"/><path d="M66 69 L61 43" fill="none" stroke="#041440" stroke-width="11" stroke-linecap="round"/><path d="M66 69 L61 43" fill="none" stroke="#fff" stroke-width="7.5" stroke-linecap="round"/><ellipse cx="59.5" cy="37.5" rx="6.2" ry="7" fill="#fff" stroke="#041440" stroke-width="2"/></svg><b>PR company</b><span>Public relations</span><span class="gv-pill done"><i>&#10003;</i>Booked</span></div><div class="gv-tx">Public relations company engaged.</div></div>
-        <div class="gv-it"><div class="gv-soc gv-ico"><svg class="gi" viewBox="0 0 100 72" aria-hidden="true" focusable="false"><rect x="38" y="5" width="46" height="58" rx="3" fill="#9cc3ff" transform="rotate(8 61 34)"/><rect x="16" y="7" width="50" height="62" rx="3" fill="#fff"/><rect x="21" y="12" width="40" height="6.5" rx="1" fill="#041440"/><rect x="21" y="22" width="40" height="4.5" rx="1" fill="#ddbc66"/><rect x="21" y="30" width="17" height="15" rx="1" fill="#9cc3ff"/><rect x="41" y="30.5" width="20" height="2.6" rx="1" fill="#7d86a3"/><rect x="41" y="35.5" width="20" height="2.6" rx="1" fill="#7d86a3"/><rect x="41" y="40.5" width="20" height="2.6" rx="1" fill="#7d86a3"/><rect x="21" y="49" width="40" height="2.6" rx="1" fill="#7d86a3"/><rect x="21" y="54" width="40" height="2.6" rx="1" fill="#7d86a3"/><rect x="21" y="59" width="28" height="2.6" rx="1" fill="#7d86a3"/><circle cx="72" cy="58" r="10" fill="#ddbc66" stroke="#041440" stroke-width="1.8"/><path d="M67 58 L70.6 61.6 L77 55" fill="none" stroke="#041440" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><b>National press</b><span>The weekend before the vote</span><span class="gv-pill done"><i>&#10003;</i>Done</span></div><div class="gv-tx">National press coverage the weekend before the vote.</div></div>
-        <div class="gv-it"><div class="gv-soc gv-ico"><svg class="gi" viewBox="0 0 100 72" aria-hidden="true" focusable="false"><path d="M44 38 Q60 10 82 20" fill="none" stroke="#9cc3ff" stroke-width="1.6" stroke-dasharray="3 3"/><rect x="4" y="34" width="38" height="29" rx="4" fill="#ddbc66"/><rect x="8" y="63" width="6" height="6" fill="#ddbc66"/><rect x="32" y="63" width="6" height="6" fill="#ddbc66"/><rect x="37" y="37" width="9" height="5.5" rx="1" fill="#041440"/><circle cx="18" cy="48.5" r="8.5" fill="#041440"/><text x="18" y="52.6" text-anchor="middle" font-size="12.5" font-weight="700" font-family="Arial,Helvetica,sans-serif" fill="#ddbc66">@</text><rect x="30" y="46" width="8" height="2.6" rx="1" fill="#041440"/><rect x="30" y="51" width="8" height="2.6" rx="1" fill="#041440"/><g transform="translate(45 27) rotate(-24) scale(1)"><rect width="15" height="10.5" rx="1.3" fill="#fff"/><path d="M1 1.2 L7.5 6.2 L14 1.2" fill="none" stroke="#041440" stroke-width="1.4" stroke-linejoin="round"/></g><g transform="translate(61 12) rotate(-8) scale(0.85)"><rect width="15" height="10.5" rx="1.3" fill="#fff"/><path d="M1 1.2 L7.5 6.2 L14 1.2" fill="none" stroke="#041440" stroke-width="1.4" stroke-linejoin="round"/></g><rect x="74" y="44" width="24" height="20" fill="#9cc3ff"/><rect x="84" y="22" width="10" height="42" fill="#fff"/><path d="M83 22 L89 7 L95 22 Z" fill="#fff"/><circle cx="89" cy="29" r="3.2" fill="#ddbc66"/><rect x="71" y="64" width="29" height="2.5" fill="#fff"/></svg><b>74,000+</b><span>emails to lawmakers</span><span class="gv-pill done"><i>&#10003;</i>Sent so far</span></div><div class="gv-tx">About 74,000 emails sent to MPs, peers and ministers by our petition signers and backers.</div></div>
-      </div>
-      </div>
-      <p class="gv-swipe" id="gvSwipe" aria-hidden="true">Swipe for more &rarr;</p>
-      <section class="rc" id="gvReach" aria-label="Our reach on social media">
+      <h2 id="gvH" hidden>This campaign <em>continues</em>. Help us keep going.</h2>
+      <p class="gv-lead" id="gvLead" hidden><span class="gv-days" id="gvDays" hidden></span></p>
+      <!-- 8 Dec 2026, Marcus: "more like our slide deck thing". Our work so far, one part of the campaign at a time,
+           then the ask, with monthly backing explained. Swiped, with dots and arrows; the slides animate as they arrive. -->
+      <div class="pk" id="pk" aria-roledescription="carousel" aria-label="Our impact so far">
+      <div class="pk-track" id="pkTrack">
+        <section class="pk-s pk-intro">
+          <div class="pi-grid" aria-hidden="true"><span><img data-src="/_web/pitch/van-parliament.webp" alt="" decoding="async" draggable="false"></span><span><img data-src="/_web/pitch/tube-westminster.webp" alt="" decoding="async" draggable="false"></span><span><img data-src="/_web/pitch/conduit-debate.webp" alt="" decoding="async" draggable="false"></span><span><img data-src="/_web/pitch/cross-track-poster.webp" alt="" decoding="async" draggable="false"></span></div>
+          <div class="pk-cap"><p class="pk-kick">This campaign continues</p><h3>Our impact <em>so far</em></h3><p class="pi-t">This whole campaign is funded by the public. Here&rsquo;s what it has done so far.</p><button type="button" class="pi-go" id="piGo"><span id="piGoT">Swipe to see it</span> <b aria-hidden="true">&rsaquo;</b></button></div>
+        </section>
+        <section class="pk-s pk-ph">
+          <img class="pk-img" data-src="/_web/pitch/van-parliament.webp" alt="Our ad van parked by Big Ben, showing our advert: legislators are making lying to the public criminally illegal for nearly every official apart from themselves" decoding="async" draggable="false">
+          <span class="pk-pill done"><i>&#10003;</i>Done</span>
+          <div class="pk-cap"><p class="pk-kick">Adverts</p><h3>Our ad van outside Parliament.</h3></div>
+        </section>
+        <section class="pk-s pk-ph">
+          <img class="pk-img" data-src="/_web/pitch/tube-westminster.webp" alt="Our advert on the screen at Westminster Tube station" decoding="async" draggable="false" style="transform-origin:40% 40%">
+          <span class="pk-pill live" data-live-until="2026-12-14"><i></i>Live now</span>
+          <div class="pk-cap"><p class="pk-kick">Adverts</p><h3>Our advert at Westminster Tube station, next to Parliament.</h3></div>
+        </section>
+        <section class="pk-s pk-poster">
+          <span class="pk-pill done"><i>&#10003;</i>Approved</span>
+          <div class="pp-frame"><img data-src="/_web/pitch/cross-track-poster.webp" alt="Our poster: politicians are making lying to the public criminally illegal for nearly every official apart from themselves" decoding="async" draggable="false"></div>
+          <div class="pk-cap"><p class="pk-kick">Adverts</p><h3>Our approved poster for the cross-track at Westminster Tube station.</h3></div>
+        </section>
+        <section class="pk-s pk-lords">
+          <img class="pl-bb" data-src="/_web/petition/bigben.webp" alt="" decoding="async" draggable="false">
+          <span class="pk-pill"><i>&#9733;</i>House of Lords</span>
+          <div class="pl-n" aria-hidden="true"><p><b>3</b>debates in the House of Lords</p><p><b>1</b>call for a vote</p></div>
+          <div class="pk-cap"><p class="pk-kick">Parliament</p><h3>Three debates in the House of Lords, and one call for a vote, shouted down by the House.</h3></div>
+        </section>
+        <section class="pk-s pk-ph">
+          <img class="pk-img" data-src="/_web/pitch/conduit-debate.webp" alt="A full room at The Big Debate, our event at the Conduit in London" decoding="async" draggable="false" style="transform-origin:75% 25%">
+          <span class="pk-pill done"><i>&#10003;</i>Our event</span><span class="pk-cr">Photo: Alexander Hansez</span>
+          <div class="pk-cap"><p class="pk-kick">Events</p><h3>The Big Debate, our event at the Conduit in London.</h3></div>
+        </section>
+        <section class="pk-s pk-pr">
+          <span class="pk-pill done"><i>&#10003;</i>Booked</span>
+          <div class="pr-art" aria-hidden="true"><svg viewBox="-14 0 114 72" focusable="false"><g class="pr-w"><path d="M22 24 Q16.5 31 22 38"/><path d="M13.5 18 Q4.5 31 13.5 44"/><path d="M5 12 Q-8 31 5 50"/></g><g class="pr-me"><path d="M16 72 C16 53 28 46 42 46 C56 46 68 53 68 72 Z" fill="#fff"/><circle cx="42" cy="27" r="14" fill="#fff"/><rect x="53" y="10" width="11" height="28" rx="3.4" fill="#ddbc66" stroke="#041440" stroke-width="2" transform="rotate(14 58.5 24)"/><path d="M66 69 L61 43" fill="none" stroke="#041440" stroke-width="11" stroke-linecap="round"/><path d="M66 69 L61 43" fill="none" stroke="#fff" stroke-width="7.5" stroke-linecap="round"/><ellipse cx="59.5" cy="37.5" rx="6.2" ry="7" fill="#fff" stroke="#041440" stroke-width="2"/></g></svg></div>
+          <p class="pr-t"><b>PR company</b><span>Public relations</span></p>
+          <div class="pr-logo"><img data-src="/_web/pitch/borkowski.png" alt="Borkowski" decoding="async" draggable="false"></div>
+          <div class="pk-cap"><p class="pk-kick">Public relations</p><h3>Public relations company engaged.</h3></div>
+        </section>
+        <section class="pk-s pk-press">
+          <p class="pk-kick">National press</p>
+          <h3>All of these news organisations have covered our story so far.</h3>
+          <ul class="ps-wall">
+            <li class="s2" style="--i:0"><img data-src="/_web/pitch/press/bbc-news.svg" alt="BBC News" class="tall" draggable="false"></li>
+            <li class="s2" style="--i:1"><img data-src="/_web/pitch/press/sky-news.svg" alt="Sky News" draggable="false"></li>
+            <li class="s2" style="--i:2"><img data-src="/_web/pitch/press/lbc.svg" alt="LBC" class="tall" draggable="false"></li>
+            <li style="--i:3"><svg viewBox="0 0 200 40" role="img" aria-label="The Guardian"><text x="100" y="29" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-weight="700" font-size="27" fill="#052962">The Guardian</text></svg></li>
+            <li style="--i:4"><svg viewBox="0 0 200 40" role="img" aria-label="The Times"><text x="100" y="30" text-anchor="middle" font-family="'Times New Roman',Times,serif" font-weight="700" font-size="28" fill="#000" letter-spacing="2">THE TIMES</text></svg></li>
+            <li style="--i:5"><svg viewBox="0 0 220 40" role="img" aria-label="The Independent"><text x="110" y="29" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-weight="700" font-size="25" fill="#000">The Independent</text></svg></li>
+            <li style="--i:6"><svg viewBox="0 0 170 40" role="img" aria-label="GB News"><text x="85" y="30" text-anchor="middle" font-family="'Arial Black',Arial,sans-serif" font-weight="900" font-size="26" fill="#0b1f4d" letter-spacing="1">GB NEWS</text></svg></li>
+            <li style="--i:7"><img data-src="/_web/pitch/press/sunday-telegraph.svg" alt="The Sunday Telegraph" draggable="false"></li>
+            <li style="--i:8"><img data-src="/_web/pitch/press/daily-express.svg" alt="Daily Express" draggable="false"></li>
+          </ul>
+          <p class="ps-foot">Including national press coverage the weekend before the vote.</p>
+        </section>
+        <section class="pk-s pk-mail" id="pkMail">
+          <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="pmEnv"><rect x=".6" y=".6" width="28.8" height="19.8" rx="2.6" fill="#fff"/><path d="M1.8 2 L15 11.4 L28.2 2" fill="none" stroke="#041440" stroke-width="1.6" stroke-linejoin="round"/><circle cx="15" cy="14.2" r="5.2" fill="#ddbc66"/><text x="15" y="17.3" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="8.6" fill="#041440">@</text></g></defs></svg>
+          <p class="pk-kick">Emails to lawmakers</p>
+          <h3>We&rsquo;ve sent a <q>tsunami of emails</q></h3>
+          <p class="pm-sub">As it was called in the House of Lords.</p>
+          <div class="pm-stage" aria-hidden="true"><svg class="pm-bld" viewBox="20 30 960 510" preserveAspectRatio="xMidYMax meet"><path class="m" d="M98 140H162V470H98Z"/><path class="m" d="M84 104H98V470H84Z"/><path class="m" d="M162 104H176V470H162Z"/><path class="m" d="M84 104L91 80L98 104Z"/><path class="m" d="M162 104L169 80L176 104Z"/><path class="m" d="M110 140L114 126L118 140Z"/><path class="m" d="M142 140L146 126L150 140Z"/><path class="d" d="M130 140L130 44"/><path class="m" d="M130 44L160 52L130 60Z"/><path class="d" d="M108 222V177.8Q108 170.1 115 168Q122 170.1 122 177.8V222Z"/><path class="d" d="M138 222V177.8Q138 170.1 145 168Q152 170.1 152 177.8V222Z"/><path class="d" d="M108 302V257.8Q108 250.1 115 248Q122 250.1 122 257.8V302Z"/><path class="d" d="M138 302V257.8Q138 250.1 145 248Q152 250.1 152 257.8V302Z"/><path class="d" d="M110 470V420Q110 398 130 392Q150 398 150 420V470Z"/><path class="d" d="M98 330L162 330"/><path class="m" d="M176 470L176 330L190 330L190 296L246 296L246 330L472 330L472 296L528 296L528 330L760 330L760 296L816 296L816 330L830 330L830 360L856 360L856 470Z"/><path class="m" d="M190 296L194 276L198 296Z"/><path class="m" d="M238 296L242 276L246 296Z"/><path class="d" d="M202 374V321.7Q202 315.65 207.5 314Q213 315.65 213 321.7V374Z"/><path class="d" d="M223 374V321.7Q223 315.65 228.5 314Q234 315.65 234 321.7V374Z"/><path class="d" d="M202 458V415.7Q202 409.65 207.5 408Q213 409.65 213 415.7V458Z"/><path class="d" d="M223 458V415.7Q223 409.65 228.5 408Q234 409.65 234 415.7V458Z"/><path class="m" d="M472 296L476 276L480 296Z"/><path class="m" d="M520 296L524 276L528 296Z"/><path class="d" d="M484 374V321.7Q484 315.65 489.5 314Q495 315.65 495 321.7V374Z"/><path class="d" d="M505 374V321.7Q505 315.65 510.5 314Q516 315.65 516 321.7V374Z"/><path class="d" d="M484 458V415.7Q484 409.65 489.5 408Q495 409.65 495 415.7V458Z"/><path class="d" d="M505 458V415.7Q505 409.65 510.5 408Q516 409.65 516 415.7V458Z"/><path class="m" d="M760 296L764 276L768 296Z"/><path class="m" d="M808 296L812 276L816 296Z"/><path class="d" d="M772 374V321.7Q772 315.65 777.5 314Q783 315.65 783 321.7V374Z"/><path class="d" d="M793 374V321.7Q793 315.65 798.5 314Q804 315.65 804 321.7V374Z"/><path class="d" d="M772 458V415.7Q772 409.65 777.5 408Q783 409.65 783 415.7V458Z"/><path class="d" d="M793 458V415.7Q793 409.65 798.5 408Q804 409.65 804 415.7V458Z"/><path class="d" d="M274.25 330L274.25 470"/><path class="m" d="M271.25 330L274.25 316L277.25 330Z"/><path class="d" d="M302.5 330L302.5 470"/><path class="m" d="M299.5 330L302.5 316L305.5 330Z"/><path class="d" d="M330.75 330L330.75 470"/><path class="m" d="M327.75 330L330.75 316L333.75 330Z"/><path class="d" d="M359 330L359 470"/><path class="m" d="M356 330L359 316L362 330Z"/><path class="d" d="M387.25 330L387.25 470"/><path class="m" d="M384.25 330L387.25 316L390.25 330Z"/><path class="d" d="M415.5 330L415.5 470"/><path class="m" d="M412.5 330L415.5 316L418.5 330Z"/><path class="d" d="M443.75 330L443.75 470"/><path class="m" d="M440.75 330L443.75 316L446.75 330Z"/><path class="d" d="M557 330L557 470"/><path class="m" d="M554 330L557 316L560 330Z"/><path class="d" d="M586 330L586 470"/><path class="m" d="M583 330L586 316L589 330Z"/><path class="d" d="M615 330L615 470"/><path class="m" d="M612 330L615 316L618 330Z"/><path class="d" d="M644 330L644 470"/><path class="m" d="M641 330L644 316L647 330Z"/><path class="d" d="M673 330L673 470"/><path class="m" d="M670 330L673 316L676 330Z"/><path class="d" d="M702 330L702 470"/><path class="m" d="M699 330L702 316L705 330Z"/><path class="d" d="M731 330L731 470"/><path class="m" d="M728 330L731 316L734 330Z"/><path class="d" d="M256.12 384V351.6Q256.12 347.2 260.12 346Q264.12 347.2 264.12 351.6V384Z"/><path class="d" d="M256.12 456V419.6Q256.12 415.2 260.12 414Q264.12 415.2 264.12 419.6V456Z"/><path class="d" d="M284.38 384V351.6Q284.38 347.2 288.38 346Q292.38 347.2 292.38 351.6V384Z"/><path class="d" d="M284.38 456V419.6Q284.38 415.2 288.38 414Q292.38 415.2 292.38 419.6V456Z"/><path class="d" d="M312.62 384V351.6Q312.62 347.2 316.62 346Q320.62 347.2 320.62 351.6V384Z"/><path class="d" d="M312.62 456V419.6Q312.62 415.2 316.62 414Q320.62 415.2 320.62 419.6V456Z"/><path class="d" d="M340.88 384V351.6Q340.88 347.2 344.88 346Q348.88 347.2 348.88 351.6V384Z"/><path class="d" d="M340.88 456V419.6Q340.88 415.2 344.88 414Q348.88 415.2 348.88 419.6V456Z"/><path class="d" d="M369.12 384V351.6Q369.12 347.2 373.12 346Q377.12 347.2 377.12 351.6V384Z"/><path class="d" d="M369.12 456V419.6Q369.12 415.2 373.12 414Q377.12 415.2 377.12 419.6V456Z"/><path class="d" d="M397.38 384V351.6Q397.38 347.2 401.38 346Q405.38 347.2 405.38 351.6V384Z"/><path class="d" d="M397.38 456V419.6Q397.38 415.2 401.38 414Q405.38 415.2 405.38 419.6V456Z"/><path class="d" d="M425.62 384V351.6Q425.62 347.2 429.62 346Q433.62 347.2 433.62 351.6V384Z"/><path class="d" d="M425.62 456V419.6Q425.62 415.2 429.62 414Q433.62 415.2 433.62 419.6V456Z"/><path class="d" d="M453.88 384V351.6Q453.88 347.2 457.88 346Q461.88 347.2 461.88 351.6V384Z"/><path class="d" d="M453.88 456V419.6Q453.88 415.2 457.88 414Q461.88 415.2 461.88 419.6V456Z"/><path class="d" d="M538.5 384V351.6Q538.5 347.2 542.5 346Q546.5 347.2 546.5 351.6V384Z"/><path class="d" d="M538.5 456V419.6Q538.5 415.2 542.5 414Q546.5 415.2 546.5 419.6V456Z"/><path class="d" d="M567.5 384V351.6Q567.5 347.2 571.5 346Q575.5 347.2 575.5 351.6V384Z"/><path class="d" d="M567.5 456V419.6Q567.5 415.2 571.5 414Q575.5 415.2 575.5 419.6V456Z"/><path class="d" d="M596.5 384V351.6Q596.5 347.2 600.5 346Q604.5 347.2 604.5 351.6V384Z"/><path class="d" d="M596.5 456V419.6Q596.5 415.2 600.5 414Q604.5 415.2 604.5 419.6V456Z"/><path class="d" d="M625.5 384V351.6Q625.5 347.2 629.5 346Q633.5 347.2 633.5 351.6V384Z"/><path class="d" d="M625.5 456V419.6Q625.5 415.2 629.5 414Q633.5 415.2 633.5 419.6V456Z"/><path class="d" d="M654.5 384V351.6Q654.5 347.2 658.5 346Q662.5 347.2 662.5 351.6V384Z"/><path class="d" d="M654.5 456V419.6Q654.5 415.2 658.5 414Q662.5 415.2 662.5 419.6V456Z"/><path class="d" d="M683.5 384V351.6Q683.5 347.2 687.5 346Q691.5 347.2 691.5 351.6V384Z"/><path class="d" d="M683.5 456V419.6Q683.5 415.2 687.5 414Q691.5 415.2 691.5 419.6V456Z"/><path class="d" d="M712.5 384V351.6Q712.5 347.2 716.5 346Q720.5 347.2 720.5 351.6V384Z"/><path class="d" d="M712.5 456V419.6Q712.5 415.2 716.5 414Q720.5 415.2 720.5 419.6V456Z"/><path class="d" d="M741.5 384V351.6Q741.5 347.2 745.5 346Q749.5 347.2 749.5 351.6V384Z"/><path class="d" d="M741.5 456V419.6Q741.5 415.2 745.5 414Q749.5 415.2 749.5 419.6V456Z"/><path class="d" d="M246 398L472 398"/><path class="d" d="M528 398L760 398"/><path class="m" d="M482 214H518V296H482Z"/><path class="m" d="M478 214L500 124L522 214Z"/><path class="m" d="M478 214L481 198L484 214Z"/><path class="m" d="M516 214L519 198L522 214Z"/><path class="d" d="M500 124L500 108"/><path class="d" d="M489 278V236.9Q489 233.05 492.5 232Q496 233.05 496 236.9V278Z"/><path class="d" d="M504 278V236.9Q504 233.05 507.5 232Q511 233.05 511 236.9V278Z"/><path class="m" d="M856 238H904V470H856Z"/><path class="m" d="M850 180H910V238H850Z"/><path class="m" d="M856 146H904V180H856Z"/><path class="m" d="M852 146L880 60L908 146Z"/><path class="m" d="M852 146L855 122L858 146Z"/><path class="m" d="M902 146L905 122L908 146Z"/><path class="d" d="M880 60L880 34"/><path class="d" d="M874 43L886 43"/><path class="d" d="M860 209a20 20 0 1 0 40 0a20 20 0 1 0 -40 0"/><path class="d" d="M880 209L880 196"/><path class="d" d="M880 209L890 214"/><path class="d" d="M864 176V157.6Q864 153.2 868 152Q872 153.2 872 157.6V176Z"/><path class="d" d="M888 176V157.6Q888 153.2 892 152Q896 153.2 896 157.6V176Z"/><path class="d" d="M868 250L868 460"/><path class="d" d="M892 250L892 460"/><path class="g" d="M30 470L970 470"/><path class="w" d="M60 492L300 492"/><path class="w" d="M350 492L640 492"/><path class="w" d="M690 492L940 492"/><path class="w" d="M120 512L430 512"/><path class="w" d="M500 512L860 512"/><path class="w" d="M230 532L720 532"/></svg><i class="pm-st" style="left:8%;top:30%"><svg viewBox="0 0 30 21"><use href="#pmEnv"/></svg></i><i class="pm-st" style="left:4%;top:52%"><svg viewBox="0 0 30 21"><use href="#pmEnv"/></svg></i><i class="pm-st" style="left:88%;top:28%"><svg viewBox="0 0 30 21"><use href="#pmEnv"/></svg></i><i class="pm-st" style="left:92%;top:50%"><svg viewBox="0 0 30 21"><use href="#pmEnv"/></svg></i><i class="pm-st" style="left:30%;top:6%"><svg viewBox="0 0 30 21"><use href="#pmEnv"/></svg></i><i class="pm-st" style="left:64%;top:4%"><svg viewBox="0 0 30 21"><use href="#pmEnv"/></svg></i></div>
+          <p class="pm-fig"><b>70,000</b> to <b>100,000</b></p>
+          <p class="pm-tx">emails sent into Parliament and the Cabinet Office on this issue so far, by our estimate. <b>Members of the House of Lords complained about how many they received.</b></p>
+        </section>
+        <section class="pk-s rc" id="gvReach" aria-label="Our reach on social media">
         <div class="rc-top">
           <div class="rc-cw" aria-hidden="true"><svg viewBox="0 0 300 92" preserveAspectRatio="none"><defs><linearGradient id="rcFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ddbc66" stop-opacity=".42"/><stop offset="1" stop-color="#ddbc66" stop-opacity="0"/></linearGradient><clipPath id="rcClip"><rect id="rcClipR" x="0" y="-20" width="300" height="132"/></clipPath></defs><g clip-path="url(#rcClip)"><path id="rcArea" fill="url(#rcFill)"/><path id="rcLine" fill="none" stroke="#ddbc66" stroke-width="2.4" stroke-linejoin="round" vector-effect="non-scaling-stroke"/></g></svg><i class="rc-dot" id="rcDot"></i></div>
           <p class="rc-kick">Our reach</p>
@@ -955,12 +1189,16 @@ html.dk-open,html.dk-open body{overflow:hidden}
           <p class="rc-up"><span aria-hidden="true">&#9650;</span><span><b id="rcGain">125,279</b> new since <span id="rcSince">18 October</span></span></p>
         </div>
         <p class="rc-vk">Two of our most-watched videos</p>
-        <div class="rc-vids"><figure class="rc-v"><div class="rc-ph"><video muted loop playsinline preload="none" poster="/_web/pitch/vid-introducing.jpg" data-src="/_web/pitch/vid-introducing.mp4" aria-label="One of our two most-watched videos"></video><span class="rc-vc"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 1.5v9l8-4.5z" fill="#fff"/></svg>2 million+</span></div><div class="rc-hearts" aria-hidden="true"></div><figcaption><b>2 million+ views</b></figcaption></figure><figure class="rc-v"><div class="rc-ph"><video muted loop playsinline preload="none" poster="/_web/pitch/vid-petition.jpg" data-src="/_web/pitch/vid-petition.mp4" aria-label="One of our two most-watched videos"></video><span class="rc-vc"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 1.5v9l8-4.5z" fill="#fff"/></svg>650,000+</span></div><div class="rc-hearts" aria-hidden="true"></div><figcaption><b>650,000+ views</b></figcaption></figure></div>
+        <div class="rc-vids"><figure class="rc-v"><div class="rc-ph"><video muted loop playsinline preload="none" poster="/_web/pitch/vid-introducing.jpg" data-src="/_web/pitch/vid-introducing.mp4" aria-label="One of our two most-watched videos"></video><span class="rc-vc"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 1.5v9l8-4.5z" fill="#fff"/></svg>2 million+</span></div><div class="rc-hearts" aria-hidden="true"></div></figure><figure class="rc-v"><div class="rc-ph"><video muted loop playsinline preload="none" poster="/_web/pitch/vid-petition.jpg" data-src="/_web/pitch/vid-petition.mp4" aria-label="One of our two most-watched videos"></video><span class="rc-vc"><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 1.5v9l8-4.5z" fill="#fff"/></svg>650,000+</span></div><div class="rc-hearts" aria-hidden="true"></div></figure></div>
         <ul class="rc-logos" aria-label="We post on Instagram, Facebook, X, TikTok, YouTube, Threads, LinkedIn and Bluesky"><li class="ig" style="--i:0" title="Instagram"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1"><rect x="3" y="3" width="18" height="18" rx="5.5"/><circle cx="12" cy="12" r="4.3"/><circle cx="17.4" cy="6.6" r="1.25" fill="#fff" stroke="none"/></svg></li><li class="fb" style="--i:1" title="Facebook"><svg aria-hidden="true" viewBox="0 0 24 24"><path fill="#fff" d="M13.5 21v-7H16l.4-3h-2.9V9c0-.85.25-1.4 1.5-1.4H16.5V5c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.45-4 4.1V11H8v3h2.1v7z"/></svg></li><li class="x" style="--i:2" title="X"><svg aria-hidden="true" viewBox="0 0 24 24"><path fill="#fff" d="M17.8 3h3.1l-6.8 7.8L22 21h-6.2l-4.9-6.4L5.3 21H2.2l7.3-8.3L2 3h6.4l4.4 5.8zm-1.1 16.2h1.7L7.4 4.7H5.6z"/></svg></li><li class="tt" style="--i:3" title="TikTok"><svg aria-hidden="true" viewBox="0 0 24 24"><path fill="#25f4ee" transform="translate(-.9 -.7)" d="M14 3c.35 2.1 1.7 3.75 3.9 4.05v2.5c-1.3 0-2.6-.42-3.9-1.15V15a5.05 5.05 0 1 1-5.05-5.05c.32 0 .64.03.95.08v2.6a2.45 2.45 0 1 0 1.7 2.34V3z"/><path fill="#fe2c55" transform="translate(.9 .7)" d="M14 3c.35 2.1 1.7 3.75 3.9 4.05v2.5c-1.3 0-2.6-.42-3.9-1.15V15a5.05 5.05 0 1 1-5.05-5.05c.32 0 .64.03.95.08v2.6a2.45 2.45 0 1 0 1.7 2.34V3z"/><path fill="#fff" d="M14 3c.35 2.1 1.7 3.75 3.9 4.05v2.5c-1.3 0-2.6-.42-3.9-1.15V15a5.05 5.05 0 1 1-5.05-5.05c.32 0 .64.03.95.08v2.6a2.45 2.45 0 1 0 1.7 2.34V3z"/></svg></li><li class="yt" style="--i:4" title="YouTube"><svg aria-hidden="true" viewBox="0 0 24 24"><path fill="#fff" d="M9.3 7.4v9.2l7.6-4.6z"/></svg></li><li class="th" style="--i:5" title="Threads"><svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round"><path d="M17.3 8.4C16.4 5.9 14.5 4.6 12 4.6 8 4.6 5.4 7.5 5.4 12s2.6 7.4 6.6 7.4c2.7 0 4.7-1.3 5.5-3.3.8-2.1-.1-4.3-2.7-5-2.4-.6-5.1.1-5.1 2.3 0 1.4 1.3 2.3 2.8 2.2 2.3-.1 3.3-1.9 3.3-4.8"/></svg></li><li class="li" style="--i:6" title="LinkedIn"><svg aria-hidden="true" viewBox="0 0 24 24"><path fill="#fff" d="M4.5 3.5a2 2 0 1 0 0 4 2 2 0 0 0 0-4zM3 9h3v12H3zM9 9h2.85v1.7h.04c.4-.75 1.4-1.55 2.9-1.55 3.05 0 3.6 2 3.6 4.6V21h-3v-5.4c0-1.3 0-3-1.8-3s-2.1 1.4-2.1 2.9V21H9z"/></svg></li><li class="bs" style="--i:7" title="Bluesky"><svg aria-hidden="true" viewBox="0 0 24 24"><path fill="#fff" d="M6.3 4.4C8.6 6.1 11.1 9.6 12 11.5c.9-1.9 3.4-5.4 5.7-7.1 1.7-1.2 4.3-2.2 4.3.8 0 .6-.3 5-.5 5.7-.7 2.5-3.2 3.1-5.5 2.7 4 .7 5 3 2.8 5.2-4.2 4.3-6-1.1-6.5-2.4l-.3-.7-.3.7c-.5 1.3-2.3 6.7-6.5 2.4-2.2-2.2-1.2-4.5 2.8-5.2-2.3.4-4.8-.2-5.5-2.7-.2-.7-.5-5.1-.5-5.7 0-3 2.6-2 4.3-.8z"/></svg></li></ul>
         <p class="rc-tot"><b id="rcViews">8.4 million</b> views, <b id="rcLikes">611,000</b> likes and <b id="rcShares">105,000</b> shares.</p>
         <p class="rc-say">Your money funds more of these videos, to make this campaign as big as possible.</p>
       </section>
-      <p class="gv-ask">Give now</p>
+        <section class="pk-s pk-ask" id="pkAsk">
+          <p class="pk-kick">Take it to the next level</p>
+          <h3>Fund this work.</h3>
+          <p class="pa-lead">Monthly backing is the difference between:</p>
+          <div class="pa-why"><p class="m"><i aria-hidden="true">&#9650;</i><span><b>Monthly:</b> becoming a big organisation, with a team that can fight this properly.</span></p><p class="o"><i aria-hidden="true">&bull;</i><span><b>One-off:</b> just enough to get us through the next month. That&rsquo;s not a sustainable way to run an organisation.</span></p></div>
       <div class="gv-freq" role="group" aria-label="How often"><button type="button" data-freq="once" aria-pressed="true">One-off</button><button type="button" data-freq="monthly" aria-pressed="false">Monthly</button></div>
       <div class="gv-amts" role="group" aria-label="Amount">
         <button type="button" data-amt="10" aria-pressed="false">£10</button><button type="button" data-amt="20" aria-pressed="true">£20</button><button type="button" data-amt="50" aria-pressed="false">£50</button><button type="button" data-amt="100" aria-pressed="false">£100</button>
@@ -969,7 +1207,13 @@ html.dk-open,html.dk-open body{overflow:hidden}
       <div class="gv-pay" id="gvPay" hidden></div>
       <button class="gv-other" type="button" id="ptOther">Another amount</button>
       <p class="gv-fine">Secure payment by Stripe. ExecProsec Ltd, company 10520032.</p>
-      <div class="gv-me"><img src="/_web/photos/mjb-face.webp" alt=""><span><b>Marcus J Ball</b><br>Campaigning since 2016 to make lying in politics a crime.</span></div>
+      <div class="gv-me"><div class="gv-me"><img src="/_web/photos/mjb-face.webp" alt=""><span><b>Marcus J Ball</b><br>Campaigning since 2016 to make lying in politics a crime.</span></div>
+        </section>
+      </div>
+      <button type="button" class="pk-arr prev gone" id="pkPrev" aria-label="Previous"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button type="button" class="pk-arr next" id="pkNext" aria-label="Next"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M6 3l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+      <div class="pk-foot"><span class="pk-count" id="pkCount">1/11</span><div class="pk-dots" id="pkDots" aria-hidden="true"></div><button type="button" class="pk-next" id="pkMore">Next <b aria-hidden="true">&rsaquo;</b></button></div>
      </div>
       <button class="link skip" type="button" id="ptSkip">Not now</button>
       <p class="alt"><button class="link" type="button" id="ptBack" hidden>Back</button></p>
@@ -2470,7 +2714,6 @@ html.dk-open,html.dk-open body{overflow:hidden}
     S.pitchSeen = true;
     $('ptBack').hidden = !(LORDS2 && !MONEY) || MAIL_PAUSED;
     $('gvPause').hidden = !MAIL_PAUSED || (MONEY && !S.signed);
-    setTimeout(function () { if (window.gvEnds) gvEnds(); }, 60);
     var days = Math.max(1, Math.ceil((VOTE - Date.now()) / 864e5));
     $('gvDays').textContent = days === 1 ? '1 day' : days + ' days';
     var sent = ['mp', 'peer', 'peer2', 'min'].concat(V7_KEYS).filter(function (k) { return S.done && S.done[k]; }).length;
@@ -2478,6 +2721,7 @@ html.dk-open,html.dk-open body{overflow:hidden}
     if (window.reachGo) reachGo();
     track('pitch_seen', FTAG);
     go('pitch');
+    if (window.pkStart) pkStart();
     if (FT === 'now') { $('ptGive').hidden = true; gvSet(ptAmt); openCard('pitch'); }
   }
   function gvLabel() { $('ptGive').textContent = 'Give £' + ptAmt + (ptFreq === 'monthly' ? ' a month' : ' now'); }
@@ -2507,49 +2751,13 @@ html.dk-open,html.dk-open body{overflow:hidden}
     fundLabel();
   }
   // one tap from the pitch to the card form: no second screen asking the same thing again
-  // the row of what the money pays for: arrows and click-and-drag, so it moves on a laptop as well as a phone
-  (function () {
-    var g = $('gvGrid'), pv = $('gvPrev'), nx = $('gvNext');
-    if (!g) return;
-    if (window.matchMedia && matchMedia('(hover:hover) and (pointer:fine)').matches) $('gvSwipe').innerHTML = 'More with the arrows &rarr;';
-    function step() { var c = g.querySelector('.gv-it'); return c ? c.offsetWidth + 8 : g.clientWidth * 0.8; }
-    function ends() { if (busy) return; pv.hidden = g.scrollLeft < 8; nx.hidden = g.scrollLeft + g.clientWidth > g.scrollWidth - 8; }
-    var at = 0, busy = 0;
-    function stops() {
-      var c = g.querySelectorAll('.gv-it'), max = g.scrollWidth - g.clientWidth, out = [];
-      for (var k = 0; k < c.length; k++) { var x = Math.min(max, Math.max(0, c[k].offsetLeft - c[0].offsetLeft)); if (!out.length || x - out[out.length - 1] > 8) out.push(x); }
-      return out;
-    }
-    function nearest() { var st = stops(), b = 0; st.forEach(function (x, k) { if (Math.abs(x - g.scrollLeft) < Math.abs(st[b] - g.scrollLeft)) b = k; }); return b; }
-    function go(d) {
-      var st = stops();
-      if (!busy) at = nearest();
-      at = Math.max(0, Math.min(st.length - 1, at + d));
-      busy = Date.now();
-      g.classList.add('glide');
-      g.scrollTo({ left: st[at], behavior: reduced ? 'auto' : 'smooth' });
-      pv.hidden = st[at] < 8; nx.hidden = st[at] >= g.scrollWidth - g.clientWidth - 8;
-    }
-    pv.addEventListener('click', function () { go(-1); });
-    nx.addEventListener('click', function () { go(1); });
-    var most = 1;   // on /fund/: the furthest card of what the money pays for that they moved to
-    function seen() { var n = nearest() + 1; if (n > most) { most = n; if (MONEY) track('pitch_slide', n + ' of ' + stops().length); } }
-    g.addEventListener('scroll', function () { clearTimeout(g._t); g._t = setTimeout(function () { busy = 0; g.classList.remove('glide'); ends(); seen(); }, 150); }, { passive: true });
-    window.addEventListener('resize', ends);
-    if (window.ResizeObserver) new ResizeObserver(ends).observe(g);
-    var down = false, x0 = 0, s0 = 0, moved = false;
-    g.addEventListener('pointerdown', function (e) { if (e.pointerType !== 'mouse') return; down = true; moved = false; x0 = e.clientX; s0 = g.scrollLeft; });
-    window.addEventListener('pointermove', function (e) { if (!down) return; var dx = e.clientX - x0; if (Math.abs(dx) > 4) { moved = true; g.classList.add('drag'); } if (moved) g.scrollLeft = s0 - dx; });
-    window.addEventListener('pointerup', function () { if (!down) return; down = false; if (moved) { g.classList.remove('drag'); var w = step(); g.scrollTo({ left: Math.round(g.scrollLeft / w) * w, behavior: reduced ? 'auto' : 'smooth' }); } });
-    window.gvEnds = ends;
-  })();
   // the reach panel (Marcus, 8 Dec 2026): our two most-watched videos with hearts flying out of them, the platforms
   // Central posts to, followers counting up from the first day on record with the growth drawn behind them, and the totals
   (function () {
     var R = $('gvReach');
     if (!R) return;
     var live = R.parentNode.querySelector('[data-live-until]');   // the Tube advert runs to 13 December
-    if (live && Date.now() >= Date.parse(live.getAttribute('data-live-until') + 'T00:00:00Z')) { live.className = 'gv-pill done'; live.innerHTML = '<i>&#10003;</i>Done'; }
+    if (live && Date.now() >= Date.parse(live.getAttribute('data-live-until') + 'T00:00:00Z')) { live.className = 'pk-pill done'; live.innerHTML = '<i>&#10003;</i>Done'; }
     var COL = ['#ff3040', '#ff3040', '#ff3040', '#ff3040', '#ff5a6e', '#e6223a'];
     var HEART = 'M12 20.6c-.4 0-.8-.15-1.1-.4C6.6 16.7 2.4 13.2 2.4 8.9 2.4 6 4.6 3.7 7.4 3.7c1.9 0 3.5 1 4.6 2.6 1.1-1.6 2.7-2.6 4.6-2.6 2.8 0 5 2.3 5 5.2 0 4.3-4.2 7.8-8.5 11.3-.3.25-.7.4-1.1.4z';
     var DAYS = [52118, 54439, 66111, 71311, 73773, 122987, 156417, 174801, 181827];   // weekly, 18 Oct to 8 Dec, until the live figures arrive
@@ -2636,6 +2844,169 @@ html.dk-open,html.dk-open body{overflow:hidden}
       es.forEach(function (e) { if (e.isIntersecting) { seen(); play(true); } else play(false); });
     }, { threshold: 0.25 }).observe(R);
     document.addEventListener('visibilitychange', function () { if (!document.hidden && on) play(true); });
+  })();
+  // the money pitch as a deck (Marcus, 8 Dec 2026: "more like our slide deck thing"). One part of the campaign at a
+  // time, then the ask. Swiped on a phone; arrows, drag, a tap or the arrow keys on a computer. The slide showing gets
+  // class "on", which starts its animations; its pictures load as it comes near.
+  (function () {
+    var tr = $('pkTrack');
+    if (!tr) return;
+    var sl = [].slice.call(tr.children), n = sl.length, at = -1, want = 0, most = -1, st = 0, started = false;
+    var dx = null, x0 = 0, s0 = 0, moved = false;   // a mouse drag in progress
+    var touch = !!(window.matchMedia && matchMedia('(hover: none)').matches);
+    $('pkDots').innerHTML = new Array(n + 1).join('<i></i>');
+    sl.forEach(function (s, k) { s.setAttribute('role', 'group'); s.setAttribute('aria-roledescription', 'slide'); s.setAttribute('aria-label', (k + 1) + ' of ' + n); });
+    if (!touch) $('piGoT').textContent = 'See it';
+    function load(k) {
+      var s = sl[k];
+      if (s) [].forEach.call(s.querySelectorAll('img[data-src]'), function (im) { im.src = im.getAttribute('data-src'); im.removeAttribute('data-src'); });
+    }
+    function here() { return tr.clientWidth ? Math.max(0, Math.min(n - 1, Math.round(tr.scrollLeft / tr.clientWidth))) : Math.max(at, 0); }
+    function draw(i) {
+      [].forEach.call($('pkDots').children, function (d, k) { d.classList.toggle('on', k === i); });
+      $('pkCount').textContent = (i + 1) + '/' + n;
+      $('pkPrev').classList.toggle('gone', i === 0 || i === n - 1);   // on the tall last slide the arrow would sit on the amounts: Back is in the footer instead
+      $('pkNext').classList.toggle('gone', i === n - 1);
+      var back = i === n - 1;
+      if ($('pkMore').classList.contains('back') !== back) {
+        $('pkMore').classList.toggle('back', back);
+        $('pkMore').innerHTML = back ? '<b aria-hidden="true">&lsaquo;</b> Back' : 'Next <b aria-hidden="true">&rsaquo;</b>';
+      }
+      $('pkSkip').classList.toggle('gone', i === n - 1);
+    }
+    function fit() {
+      var s = sl[at];
+      if (s && s.offsetHeight) tr.style.height = s.offsetHeight + 'px';
+      $('pk').style.setProperty('--ay', Math.round(tr.clientWidth * 2 / 3 - 20) + 'px');   // arrows stay level with the middle of a picture slide, even on the tall last one
+    }
+    function arrive(i) {   // a slide has arrived
+      want = i;
+      if (i === at) return;
+      if (at >= 0) sl[at].classList.remove('on');
+      at = i;
+      sl[i].classList.add('on');
+      draw(i); load(i); load(i + 1); load(i + 2);
+      fit();
+      if (i > most) { most = i; track('pitch_slide', (i + 1) + ' of ' + n); }
+      if (typeof window.pkMail === 'function') pkMail(sl[i].id === 'pkMail');   // (window.pkMail is the slide itself until the code below runs)
+    }
+    function to(i) {
+      i = Math.max(0, Math.min(n - 1, i));
+      want = i;
+      load(i); load(i + 1);
+      tr.scrollTo({ left: i * tr.clientWidth, behavior: reduced ? 'auto' : 'smooth' });
+      draw(i);
+      setTimeout(function () {   // in case a browser drops the smooth scroll
+        if (dx !== null || want !== i) return;
+        if (here() !== i) tr.scrollLeft = i * tr.clientWidth;
+        arrive(i);
+      }, 900);
+    }
+    tr.addEventListener('scroll', function () {
+      var h = here();
+      draw(h); load(h); load(h + 1);
+      clearTimeout(st);
+      st = setTimeout(function () { if (dx === null) arrive(here()); }, 90);
+    }, { passive: true });
+    $('pkNext').addEventListener('click', function () { to(want + 1); });
+    $('pkPrev').addEventListener('click', function () { to(want - 1); });
+    $('pkMore').addEventListener('click', function () { to(want + ($('pkMore').classList.contains('back') ? -1 : 1)); });
+    $('piGo').addEventListener('click', function () { to(1); });
+    $('pkSkip').addEventListener('click', function () { track('pitch_skip_to_ask', (want + 1) + ' of ' + n); to(n - 1); });
+    // a mouse drags the slides like a finger; a click on a slide (not on a button) moves on, as on Instagram
+    tr.addEventListener('pointerdown', function (e) {
+      if (e.pointerType !== 'mouse' || e.button !== 0 || e.target.closest('input,button,a,label,iframe,.gv-pay')) return;
+      dx = 0; x0 = e.clientX; s0 = tr.scrollLeft; moved = false;
+    });
+    window.addEventListener('pointermove', function (e) {
+      if (dx === null) return;
+      dx = e.clientX - x0;
+      if (Math.abs(dx) > 4) { moved = true; tr.classList.add('drag'); }
+      if (moved) tr.scrollLeft = s0 - dx;
+    });
+    window.addEventListener('pointerup', function () {
+      if (dx === null) return;
+      var d = dx; dx = null;
+      if (!moved) return;
+      tr.classList.remove('drag');
+      to(want + (d < -50 ? 1 : d > 50 ? -1 : 0));
+    });
+    tr.addEventListener('click', function (e) {
+      if (moved) { moved = false; return; }
+      if (at === n - 1 || e.target.closest('input,button,a,label,iframe,.gv-pay')) return;
+      to(want + 1);
+    });
+    document.addEventListener('keydown', function (e) {
+      if (!started || $('ppitch').hidden || /INPUT|TEXTAREA|SELECT/.test(e.target.tagName)) return;
+      if (e.key === 'ArrowRight') to(want + 1);
+      else if (e.key === 'ArrowLeft') to(want - 1);
+    });
+    window.addEventListener('resize', function () { if (at >= 0 && !$('ppitch').hidden) { tr.scrollLeft = at * tr.clientWidth; fit(); } });
+    if (window.ResizeObserver) new ResizeObserver(function () { if (at === n - 1) fit(); }).observe($('pkAsk'));
+    // the pitch opens on the first slide; coming back to it later keeps the slide they were on
+    window.pkStart = function () {
+      if (started) { fit(); return; }
+      started = true;
+      load(0); load(1);
+      tr.scrollLeft = 0;
+      arrive(0);
+      if (touch && !reduced) setTimeout(function () {   // a little nudge, so the next slide peeks in once
+        if (at !== 0 || $('ppitch').hidden) return;
+        tr.classList.add('nudge');
+        setTimeout(function () { tr.classList.remove('nudge'); }, 1200);
+      }, 2200);
+    };
+  })();
+  // the emails slide: envelopes fly in from outside the picture and hit Parliament, which flashes each time
+  // (Marcus, 8 Dec 2026: "suggesting that we're kind of flooding or hammering Parliament with emails")
+  (function () {
+    var S = $('pkMail');
+    if (!S) return;
+    var bld = S.querySelector('.pm-bld'), on = false, t = 0, last = 0;
+    var ENV = '<svg viewBox="0 0 30 21"><use href="#pmEnv"/></svg>';
+    function hit(x, y) {
+      if (!on) return;
+      var b = document.createElement('i');
+      b.className = 'pm-boom'; b.style.left = x + 'px'; b.style.top = y + 'px';
+      S.appendChild(b);
+      setTimeout(function () { b.remove(); }, 600);
+      var now = Date.now();
+      if (now - last > 120) { last = now; bld.classList.remove('hit'); void bld.getBoundingClientRect(); bld.classList.add('hit'); }
+    }
+    function fly() {
+      if (!on || document.hidden) { t = 0; return; }
+      var W = S.clientWidth, H = S.clientHeight, sr = S.getBoundingClientRect(), r = bld.getBoundingClientRect();
+      if (!W || !r.width) { t = setTimeout(fly, 300); return; }
+      // the building is drawn in a 960 x 510 box; aim at its walls and towers, not the sky or the river
+      var k = Math.min(r.width / 960, r.height / 510), bw = 960 * k, bh = 510 * k;
+      var bx = r.left - sr.left + (r.width - bw) / 2, by = r.top - sr.top + (r.height - bh);
+      var u = 0.1 + Math.random() * 0.8, tx = bx + bw * u;
+      var ty = by + bh * (u < 0.2 || u > 0.86 ? 0.35 + Math.random() * 0.45 : 0.55 + Math.random() * 0.3);
+      var side = Math.random(), sx, sy;
+      if (side < 0.36) { sx = -30; sy = H * (0.1 + Math.random() * 0.6); }
+      else if (side < 0.72) { sx = W + 30; sy = H * (0.1 + Math.random() * 0.6); }
+      else { sx = W * Math.random(); sy = -30; }
+      var e = document.createElement('i');
+      e.className = 'pm-env'; e.innerHTML = ENV;
+      S.appendChild(e);
+      var r0 = Math.random() * 50 - 25, r1 = r0 + Math.random() * 40 - 20, dur = 700 + Math.random() * 650;
+      var a = e.animate([
+        { transform: 'translate(' + sx + 'px,' + sy + 'px) rotate(' + r0 + 'deg) scale(1.15)', opacity: 0 },
+        { opacity: 1, offset: 0.1 },
+        { transform: 'translate(' + tx + 'px,' + ty + 'px) rotate(' + r1 + 'deg) scale(.42)', opacity: 1 }
+      ], { duration: dur, easing: 'cubic-bezier(.55,0,.85,.4)' });
+      a.onfinish = function () { e.remove(); hit(tx, ty); };
+      a.oncancel = function () { e.remove(); };
+      t = setTimeout(fly, 70 + Math.random() * 210);
+    }
+    window.pkMail = function (yes) {
+      if (yes === on) return;
+      on = yes;
+      clearTimeout(t); t = 0;
+      if (!on) { [].forEach.call(S.querySelectorAll('.pm-env,.pm-boom'), function (x) { x.remove(); }); return; }
+      if (!reduced && S.animate) t = setTimeout(fly, 350);
+    };
+    document.addEventListener('visibilitychange', function () { if (!document.hidden && on && !t && !reduced) fly(); });
   })();
   $('ptGive').addEventListener('click', function () {
     track('pitch_fund', ptFreq + ' ' + ptAmt);
@@ -3748,7 +4119,7 @@ html.dk-open,html.dk-open body{overflow:hidden}
   // the money for, and what the result will be". Someone who tapped an advert first sees the card they tapped,
   // then the story one card at a time in the same design, then the ask (monthly first), then the signature and
   // the emails as before. ?deck=0 shows the one-screen ask instead; ?ad=a1|a2|b1|b2 picks the first card.
-  var DECK_SHARE = 1;   // the share of /fund/ visitors who get the pitch; the rest get the one-screen ask
+  var DECK_SHARE = 0;   // 8 Dec 2026: /fund/ shows the new impact deck too; ?deck=1 still opens the old picture cards   // the share of /fund/ visitors who get the pitch; the rest get the one-screen ask
   var DK_TAGS = {
     a1: ['fbad222914', 'fbad1babfd', 'fbad153dd8', 'fbad159cc9', 'fbaddd81ae', 'fbad1903cc', 'fbad133921', 'fbade43623'],
     a2: ['fbadc0d90c', 'fbadf69355'],
