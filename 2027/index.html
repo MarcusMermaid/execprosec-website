@@ -223,7 +223,9 @@ var MIN_PAY=10;      /* the smallest monthly payment the checkout takes */
 /* ------------------------------------------------------------------ plumbing */
 var API='https://central-2-mcp-production.up.railway.app';
 var PK='pk_live_v0zlxftV13Pea2aRCmrAQxc7';
-var REF=(function(){ var m=/[?&]ref=([A-Za-z0-9_.-]{1,40})/.exec(location.search||''); return 'y2027'+(m?'-'+m[1]:''); })();
+/* a preview address, or ?test=1, is a test: its answers are kept but never counted in the public totals */
+var TEST=/\.pages\.dev$|^localhost$|^127\./.test(location.hostname) || /[?&]test=1/.test(location.search||'');
+var REF=(function(){ var m=/[?&]ref=([A-Za-z0-9_.-]{1,40})/.exec(location.search||''); return (TEST?'test-':'')+'y2027'+(m?'-'+m[1]:''); })();
 var STEPS=['start'].concat(QUESTIONS.map(function(q){ return 'q:'+q[0]; }), ['afford','results','ask','thanks']);
 var S={step:0, answers:{}, amount:null, email:'', pass:'', summary:null};
 var $=function(id){ return document.getElementById(id); };
@@ -257,8 +259,8 @@ function save(extra){
     .catch(function(){ return null; });
 }
 function loadSummary(){
-  return fetch(API+'/public/pledge-survey/summary').then(function(r){ return r.json(); })
-    .then(function(d){ if(d&&d.ok) S.summary=d; return d; }).catch(function(){ return null; });
+  return fetch(API+'/public/pledge-survey/summary',{cache:'no-store'}).then(function(r){ return r.json(); })
+    .then(function(d){ if(d&&d.ok&&!(S.summary&&S.summary.responses>d.responses)) S.summary=d; return d; }).catch(function(){ return null; });
 }
 
 /* ------------------------------------------------------------------ moving between screens */
