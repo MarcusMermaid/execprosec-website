@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>2027: what should Marcus be able to do?</title>
+<meta name="description" content="Five questions, one number, and what it would take to fund the work in 2027.">
+<meta name="robots" content="noindex">
+<link rel="icon" href="/_web/brand/favicon.ico">
+<link rel="icon" type="image/png" sizes="32x32" href="/_web/brand/icon-32.png">
+<link rel="apple-touch-icon" href="/_web/brand/icon-180.png">
+<meta name="theme-color" content="#041440">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+<style>
+:root{
+  --navy:#041440; --navy-3:#142a6b; --ok:#1d7a46; --gold:#ddbc66; --gold-ink:#8a6b1f; --red:#d64045; --red-dk:#b9323a;
+  --paper:#ffffff; --paper-2:#f5f3ec; --ink:#141b33; --muted:#5a6075; --rule:#e2ddcf; --field:#c9c3b1;
+  --on-navy:rgba(255,255,255,.86); --on-navy-2:rgba(255,255,255,.6);
+  --f-display:'DM Serif Display', Georgia, 'Times New Roman', serif;
+  --f-body:'DM Sans', system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+  --gl:max(16px, env(safe-area-inset-left, 0px)); --gr:max(16px, env(safe-area-inset-right, 0px));
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--navy);color:var(--paper);font:400 17px/1.55 var(--f-body);-webkit-font-smoothing:antialiased}
+button,input{font:inherit;color:inherit}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+[hidden]{display:none!important}
+.top{max-width:620px;margin:0 auto;padding:16px var(--gr) 4px var(--gl)}
+.top img{height:38px;width:auto;display:block}
+.page{max-width:620px;margin:0 auto;padding:14px var(--gr) 56px var(--gl)}
+.draft{background:var(--red);color:#fff;font-weight:700;font-size:14px;padding:8px 12px;border-radius:8px;margin:0 0 14px}
+.bar{height:6px;background:rgba(255,255,255,.14);border-radius:99px;overflow:hidden;margin:6px 0 18px}
+.bar i{display:block;height:100%;width:0;background:var(--gold);border-radius:99px;transition:width .3s ease}
+.card{background:var(--paper);color:var(--ink);border-radius:16px;padding:26px 22px 24px;box-shadow:0 18px 50px rgba(0,0,0,.35)}
+.kicker{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--gold-ink);margin:0 0 8px}
+h1,h2{font-family:var(--f-display);font-weight:400;line-height:1.15;margin:0 0 14px;color:var(--navy)}
+h1{font-size:34px} h2{font-size:28px}
+p{margin:0 0 14px}
+.muted{color:var(--muted);font-size:15px}
+.btn{display:block;width:100%;border:0;border-radius:12px;padding:16px 18px;font-weight:700;font-size:18px;cursor:pointer;background:var(--red);color:#fff;text-align:center}
+.btn:hover{background:var(--red-dk)}
+.btn[disabled]{opacity:.55;cursor:default}
+.btn.navy{background:var(--navy)} .btn.navy:hover{background:var(--navy-3)}
+.yn{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:20px}
+.yn button{border:2px solid var(--navy);background:#fff;color:var(--navy);border-radius:12px;padding:18px 10px;font-weight:700;font-size:20px;cursor:pointer}
+.yn button.yes{background:var(--navy);color:#fff}
+.yn button:hover{filter:brightness(1.12)}
+.back{background:none;border:0;color:var(--on-navy-2);font-size:15px;padding:12px 0;cursor:pointer;text-decoration:underline}
+.money{display:flex;align-items:center;border:2px solid var(--field);border-radius:12px;padding:0 14px;background:#fff;margin:8px 0 10px}
+.money:focus-within{border-color:var(--navy)}
+.money span{font-size:26px;font-weight:700;color:var(--navy)}
+.money input{flex:1;min-width:0;border:0;outline:0;font-size:26px;font-weight:700;padding:14px 8px;background:transparent;color:var(--ink)}
+.money em{font-style:normal;color:var(--muted);font-size:15px;white-space:nowrap}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 18px}
+.chips button{border:1.5px solid var(--field);background:var(--paper-2);border-radius:99px;padding:8px 16px;font-weight:600;cursor:pointer;color:var(--ink)}
+.chips button.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.field{width:100%;border:2px solid var(--field);border-radius:12px;padding:14px;font-size:18px;background:#fff;color:var(--ink);margin:6px 0 12px}
+.field:focus{border-color:var(--navy);outline:0}
+.err{color:var(--red-dk);font-weight:600;font-size:15px;margin:0 0 12px}
+.sc{border:1.5px solid var(--rule);border-radius:14px;padding:16px 16px 14px;margin:0 0 12px;background:#fff}
+.sc.two{border-color:var(--gold);background:#fffaf0}
+.sc h3{margin:0 0 2px;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold-ink)}
+.sc .amt{font-family:var(--f-display);font-size:28px;color:var(--navy);line-height:1.1;margin:0 0 8px}
+.sc .amt small{font-family:var(--f-body);font-size:15px;color:var(--muted)}
+.sc ul{margin:0 0 10px;padding-left:20px}
+.sc li{margin:0 0 3px}
+.sc .you{font-weight:700;color:var(--navy);margin:0;font-size:15.5px}
+.stat{display:flex;gap:10px;margin:0 0 16px}
+.stat div{flex:1;background:var(--paper-2);border-radius:12px;padding:12px 10px;text-align:center}
+.stat b{display:block;font-family:var(--f-display);font-weight:400;font-size:26px;color:var(--navy);line-height:1.1}
+.stat span{font-size:13px;color:var(--muted)}
+.q-row{margin:0 0 12px}
+.q-row p{margin:0 0 4px;font-size:15px}
+.q-bar{height:22px;background:#e9e6dc;border-radius:6px;overflow:hidden;position:relative}
+.q-bar i{display:block;height:100%;background:var(--ok)}
+.q-bar b{position:absolute;left:8px;top:0;line-height:22px;font-size:13px;color:#fff}
+.track{position:relative;height:16px;background:#e9e6dc;border-radius:99px;margin:26px 0 30px}
+.track i{position:absolute;left:0;top:0;bottom:0;background:var(--gold);border-radius:99px;min-width:4px}
+.track u{position:absolute;top:-6px;bottom:-6px;width:2px;background:var(--navy)}
+.track u span{position:absolute;top:26px;left:50%;transform:translateX(-50%);font-size:12px;color:var(--muted);white-space:nowrap;text-decoration:none}
+.tick{display:flex;gap:10px;align-items:flex-start;margin:4px 0 16px;font-size:15.5px}
+.tick input{width:22px;height:22px;margin:2px 0 0;flex:none;accent-color:var(--navy)}
+#pay{margin-top:12px}
+.foot{max-width:620px;margin:0 auto;padding:0 var(--gr) 40px var(--gl);font-size:13px;color:var(--on-navy-2)}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+@media (max-width:420px){ h1{font-size:29px} h2{font-size:24px} .card{padding:22px 16px 20px} }
+</style>
+</head>
+<body>
+<div class="top"><a href="/"><img src="/_web/brand/logo-nav.png" alt="ExecProsec"></a></div>
+<main class="page">
+  <div class="draft" id="draft" hidden>DRAFT: the scenario 2 and scenario 3 figures are placeholders until Marcus sets them.</div>
+  <div class="bar" aria-hidden="true"><i id="prog"></i></div>
+
+  <!-- 0: start -->
+  <section class="card" data-s="start">
+    <p class="kicker">2027</p>
+    <h1>What should Marcus be able to do next year?</h1>
+    <p>For 10.5 years Marcus J Ball has been fighting the most powerful people in the country with the lowest amount of resources imaginable.</p>
+    <p>Five quick questions. Then one number from you. Then you will see what everybody else has said, and what it adds up to.</p>
+    <p class="muted">It takes about a minute.</p>
+    <button class="btn" type="button" onclick="go(1)">Start</button>
+  </section>
+
+  <!-- 1 to 5: the questions (built by script) -->
+  <section class="card" data-s="q" hidden>
+    <p class="kicker" id="q-n"></p>
+    <h2 id="q-text"></h2>
+    <div class="yn">
+      <button type="button" class="yes" onclick="answer('yes')">Yes</button>
+      <button type="button" onclick="answer('no')">No</button>
+    </div>
+  </section>
+
+  <!-- 6: what can you afford -->
+  <section class="card" data-s="afford" hidden>
+    <p class="kicker">One number</p>
+    <h2>How much could you afford to give each month?</h2>
+    <p>Be honest. Nothing is taken at this step.</p>
+    <label class="money"><span>&pound;</span><input id="amt" type="text" inputmode="decimal" autocomplete="off" placeholder="0" aria-label="Pounds a month"><em>a month</em></label>
+    <div class="chips" id="chips"></div>
+    <p class="err" id="amt-err" hidden></p>
+    <button class="btn" type="button" onclick="affordNext()">Show me what that does</button>
+  </section>
+
+  <!-- 7: scenarios and what everybody said -->
+  <section class="card" data-s="results" hidden>
+    <p class="kicker">What it takes</p>
+    <h2>Three versions of 2027</h2>
+    <div id="scenarios"></div>
+
+    <h2 style="margin-top:26px">What everybody has said so far</h2>
+    <div class="stat">
+      <div><b id="r-people">0</b><span>people have answered</span></div>
+      <div><b id="r-total">&pound;0</b><span>a month offered</span></div>
+    </div>
+    <div id="r-questions"></div>
+    <p id="r-where" style="font-weight:700;color:var(--navy);margin-top:16px"></p>
+    <div class="track" id="track" aria-hidden="true"></div>
+    <p class="muted">These are the amounts people have said they could give. An offer only becomes funding when the monthly payment is set up.</p>
+    <button class="btn" type="button" onclick="go(STEPS.indexOf('ask'))">Next</button>
+  </section>
+
+  <!-- 8: the ask -->
+  <section class="card" data-s="ask" hidden>
+    <p class="kicker">Your decision</p>
+    <h2>How much will you contribute each month for the next 12 months, to see what Marcus can do with it?</h2>
+    <label class="money"><span>&pound;</span><input id="amt2" type="text" inputmode="decimal" autocomplete="off" aria-label="Pounds a month"><em>a month</em></label>
+    <p class="err" id="ask-err" hidden></p>
+
+    <div id="who">
+      <p style="margin-bottom:2px"><b>Your email address</b></p>
+      <input class="field" id="email" type="email" autocomplete="email" placeholder="you@example.com">
+      <input class="hp" id="website" type="text" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <button class="btn navy" type="button" id="code-go" onclick="sendCode()">Email me a login code</button>
+    </div>
+    <div id="code-box" hidden>
+      <p style="margin-bottom:2px"><b>The six digit code we just emailed you</b></p>
+      <input class="field" id="code" type="text" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="000000">
+      <button class="btn navy" type="button" id="verify-go" onclick="verifyCode()">Log in</button>
+    </div>
+    <div id="commit" hidden>
+      <p style="color:var(--ok);font-weight:700" id="hello"></p>
+      <label class="tick"><input type="checkbox" id="agree"><span>I will give this amount every month for the next 12 months, and I agree to the <a href="/terms" target="_blank" rel="noopener">Terms</a>.</span></label>
+      <button class="btn" type="button" id="pay-go" onclick="startPay()">Set up my monthly payment</button>
+    </div>
+    <div id="pay"></div>
+  </section>
+
+  <!-- 9: thank you -->
+  <section class="card" data-s="thanks" hidden>
+    <p class="kicker">Done</p>
+    <h2>Thank you. Your monthly payment is set up.</h2>
+    <p id="thanks-line"></p>
+    <p>An email confirming it is on its way to you.</p>
+    <div class="stat">
+      <div><b id="t-people">0</b><span>people have answered</span></div>
+      <div><b id="t-total">&pound;0</b><span>a month offered</span></div>
+    </div>
+  </section>
+
+  <button class="back" type="button" id="back" onclick="back()" hidden>Back</button>
+</main>
+<footer class="foot"><p>&copy; 2026 ExecProsec Ltd. Registered in England and Wales, number 10520032. <a href="/terms">Terms</a></p></footer>
+
+<script>
+/* ------------------------------------------------------------------ what Marcus sets
+   Every figure and every word a reader sees about the three scenarios lives here.
+   SCENARIO 1 is what comes in each month now (Stripe, 9 Dec 2026: 397 monthly payments, about £5,043).
+   SCENARIOS 2 and 3 are PLACEHOLDERS: set DRAFT to false once Marcus has given the real figures. */
+var DRAFT=true;
+var SCENARIOS=[
+  {name:'Scenario 1: carry on as now', monthly:5000, cls:'',
+   lines:['The work continues with barely any funding.',
+          'Marcus cannot afford to rent his own home.',
+          'He cannot get married, have children or hire a team.',
+          'One man against the most powerful people in the country, with the lowest amount of resources imaginable.']},
+  {name:'Scenario 2: a properly funded Marcus', monthly:25000, cls:'two',
+   lines:['A full-time, professional, senior leadership salary for Marcus.',
+          'He can live in London, where he needs to be.',
+          'The kind of life he deserves after 10.5 years of working for next to nothing.',
+          'Barristers, investigators and communications consultants hired full time.']},
+  {name:'Scenario 3: a full team', monthly:100000, cls:'',
+   lines:['A much bigger team, and work carried out on a much higher level.',
+          'Much more impact, and many more prosecutions.',
+          'Much more communication: posters, adverts, everything.',
+          'Much more awareness behind the campaign.']}
+];
+var QUESTIONS=[
+  ['approve_work','Do you approve of the work Marcus has been doing?'],
+  ['prosecute_politicians','Do you think that politicians should be prosecuted?'],
+  ['johnson','Did you approve of Boris Johnson being prosecuted?'],
+  ['judges','Did you approve of the investigation into the judges?'],
+  ['earn_more','Do you think Marcus should be able to earn significantly more than the less than minimum wage per hour he has been on for the last 10.5 years?']
+];
+var CHIPS=[5,10,20,50,100];
+var MIN_PAY=10;      /* the smallest monthly payment the checkout takes */
+
+/* ------------------------------------------------------------------ plumbing */
+var API='https://central-2-mcp-production.up.railway.app';
+var PK='pk_live_v0zlxftV13Pea2aRCmrAQxc7';
+var REF=(function(){ var m=/[?&]ref=([A-Za-z0-9_.-]{1,40})/.exec(location.search||''); return 'y2027'+(m?'-'+m[1]:''); })();
+var STEPS=['start'].concat(QUESTIONS.map(function(q){ return 'q:'+q[0]; }), ['afford','results','ask','thanks']);
+var S={step:0, answers:{}, amount:null, email:'', pass:'', summary:null};
+var $=function(id){ return document.getElementById(id); };
+function sid(){
+  var k='y2027sid', v='';
+  try{ v=sessionStorage.getItem(k)||''; }catch(e){}
+  if(!v){ v=''; var c='abcdefghijklmnopqrstuvwxyz0123456789'; for(var i=0;i<24;i++) v+=c.charAt(Math.floor(Math.random()*c.length));
+    try{ sessionStorage.setItem(k,v); }catch(e){} }
+  return v;
+}
+function keep(){ try{ sessionStorage.setItem('y2027state', JSON.stringify({answers:S.answers, amount:S.amount, email:S.email, pass:S.pass})); }catch(e){} }
+function recall(){ try{ var d=JSON.parse(sessionStorage.getItem('y2027state')||'null'); if(d){ S.answers=d.answers||{}; S.amount=d.amount; S.email=d.email||''; S.pass=d.pass||''; } }catch(e){} }
+function money(n){ n=Number(n)||0; var whole=Math.round(n*100)%100===0;
+  return '£'+n.toLocaleString('en-GB',{minimumFractionDigits:whole?0:2, maximumFractionDigits:whole?0:2}); }
+function num(v){ var n=parseFloat(String(v||'').replace(/[£,\s]/g,'')); return isFinite(n)&&n>=0 ? Math.round(n*100)/100 : NaN; }
+function say(id,msg){ var el=$(id); if(!el) return; el.textContent=msg||''; el.hidden=!msg; }
+function track(event,label){
+  try{
+    var body=JSON.stringify({site:'execprosec', event:event, page:'/2027/', label:String(label==null?'':label), session_id:sid(), referrer:document.referrer||''});
+    if(navigator.sendBeacon) navigator.sendBeacon(API+'/public/analytics', new Blob([body],{type:'text/plain'}));
+    else fetch(API+'/public/analytics',{method:'POST',body:body,keepalive:true}).catch(function(){});
+  }catch(e){}
+}
+/* answers go to Central as plain text, so the browser sends them without asking first */
+function save(extra){
+  var body={session:sid(), answers:S.answers, amount:S.amount, pass:S.pass, ref:REF, page:location.pathname, website:($('website')||{}).value||''};
+  if(extra){ for(var k in extra) body[k]=extra[k]; }
+  return fetch(API+'/public/pledge-survey/save',{method:'POST', body:JSON.stringify(body)})
+    .then(function(r){ return r.json(); })
+    .then(function(d){ if(d&&d.ok&&d.questions){ S.summary=d; } return d; })
+    .catch(function(){ return null; });
+}
+function loadSummary(){
+  return fetch(API+'/public/pledge-survey/summary').then(function(r){ return r.json(); })
+    .then(function(d){ if(d&&d.ok) S.summary=d; return d; }).catch(function(){ return null; });
+}
+
+/* ------------------------------------------------------------------ moving between screens */
+function go(n){
+  S.step=Math.max(0, Math.min(STEPS.length-1, n));
+  var name=STEPS[S.step], kind=name.split(':')[0];
+  var cards=document.querySelectorAll('[data-s]');
+  for(var i=0;i<cards.length;i++) cards[i].hidden=(cards[i].getAttribute('data-s')!==kind);
+  if(kind==='q'){
+    var qi=S.step-1;
+    $('q-n').textContent='Question '+(qi+1)+' of '+QUESTIONS.length;
+    $('q-text').textContent=QUESTIONS[qi][1];
+  }
+  if(kind==='afford'){ if(S.amount!=null) $('amt').value=S.amount; chipsPaint(); }
+  if(kind==='results'){ paintScenarios(); paintResults(); loadSummary().then(paintResults); }
+  if(kind==='ask'){ $('amt2').value=(S.amount!=null && S.amount>0)?S.amount:''; askPaint(); }
+  $('prog').style.width=Math.round(100*S.step/(STEPS.length-1))+'%';
+  $('back').hidden=!(S.step>0 && kind!=='thanks');
+  window.scrollTo(0,0);
+  track('y2027_step', name);
+}
+function back(){ go(S.step-1); }
+function answer(v){
+  var key=QUESTIONS[S.step-1][0];
+  S.answers[key]=v; keep(); save();
+  track('y2027_answer', key+'='+v);
+  go(S.step+1);
+}
+
+/* ------------------------------------------------------------------ the amount */
+function chipsPaint(){
+  var box=$('chips'), cur=num($('amt').value), h='';
+  for(var i=0;i<CHIPS.length;i++) h+='<button type="button" class="'+(cur===CHIPS[i]?'on':'')+'" data-v="'+CHIPS[i]+'">'+money(CHIPS[i])+'</button>';
+  box.innerHTML=h;
+}
+$('chips').addEventListener('click', function(e){ var b=e.target.closest('button'); if(!b) return; $('amt').value=b.getAttribute('data-v'); chipsPaint(); say('amt-err',''); });
+$('amt').addEventListener('input', function(){ chipsPaint(); say('amt-err',''); });
+function affordNext(){
+  var v=num($('amt').value);
+  if(isNaN(v)){ say('amt-err','Please put in a number. If you cannot afford anything, put 0.'); return; }
+  if(v>10000){ say('amt-err','That is more than £10,000 a month. Please check the number.'); return; }
+  S.amount=v; keep();
+  track('y2027_amount', v);
+  var done=false, on=function(){ if(done) return; done=true; go(S.step+1); };
+  save().then(on); setTimeout(on, 1500);      /* never left waiting on the network */
+}
+
+/* ------------------------------------------------------------------ scenarios and results */
+function paintScenarios(){
+  var h='', a=S.amount||0;
+  for(var i=0;i<SCENARIOS.length;i++){
+    var sc=SCENARIOS[i], li='';
+    for(var j=0;j<sc.lines.length;j++) li+='<li>'+sc.lines[j]+'</li>';
+    var you='';
+    if(a>0){ var n=Math.ceil(sc.monthly/a);
+      you='<p class="you">'+n.toLocaleString('en-GB')+' people giving '+money(a)+' a month, like you, pays for this.</p>'; }
+    h+='<div class="sc '+sc.cls+'"><h3>'+sc.name+'</h3><p class="amt">'+money(sc.monthly)+' <small>a month</small></p><ul>'+li+'</ul>'+you+'</div>';
+  }
+  $('scenarios').innerHTML=h;
+}
+function paintResults(){
+  var d=S.summary; if(!d) return;
+  var people=d.responses||0, total=d.offered_monthly_gbp||0;
+  $('r-people').textContent=people.toLocaleString('en-GB'); $('t-people').textContent=people.toLocaleString('en-GB');
+  $('r-total').textContent=money(Math.round(total)); $('t-total').textContent=money(Math.round(total));
+  var h='';
+  for(var i=0;i<QUESTIONS.length;i++){
+    var q=(d.questions||{})[QUESTIONS[i][0]]||{yes:0,no:0}, n=q.yes+q.no; if(!n) continue;
+    var pc=Math.round(100*q.yes/n);
+    h+='<div class="q-row"><p>'+QUESTIONS[i][1]+'</p><div class="q-bar"><i style="width:'+pc+'%"></i><b>'+pc+'% yes</b></div></div>';
+  }
+  $('r-questions').innerHTML=h;
+  /* where the offers so far would put us */
+  var reached=-1; for(var k=0;k<SCENARIOS.length;k++) if(total>=SCENARIOS[k].monthly) reached=k;
+  var next=SCENARIOS[Math.min(reached+1, SCENARIOS.length-1)], line;
+  if(reached===SCENARIOS.length-1) line='If every offer so far became a monthly payment, scenario 3 would be paid for.';
+  else line='If every offer so far became a monthly payment, we would be '+money(Math.round(next.monthly-total))+' a month short of scenario '+(reached+2)+'.';
+  $('r-where').textContent=line;
+  var top=SCENARIOS[SCENARIOS.length-1].monthly, t='<i style="width:'+Math.min(100, 100*total/top).toFixed(1)+'%"></i>';
+  for(var m=0;m<SCENARIOS.length;m++){
+    var left=100*SCENARIOS[m].monthly/top;
+    t+='<u style="left:'+(m===SCENARIOS.length-1?'calc(100% - 2px)':left+'%')+'"><span'+(m===SCENARIOS.length-1?' style="left:auto;right:0;transform:none"':(m===0?' style="left:0;transform:none"':''))+'>'+(m+1)+': '+money(SCENARIOS[m].monthly)+'</span></u>';
+  }
+  $('track').innerHTML=t;
+}
+
+/* ------------------------------------------------------------------ the ask: log in, agree, pay */
+function askPaint(){
+  var known=!!(S.email && S.pass);
+  $('who').hidden=known; $('code-box').hidden=true; $('commit').hidden=!known;
+  if(known) $('hello').textContent='Logged in as '+S.email;
+  else if(S.email) $('email').value=S.email;
+}
+function post(path, body){
+  return fetch(API+path,{method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(body)})
+    .then(function(r){ return r.json().catch(function(){ return {ok:false}; }); });
+}
+function sendCode(){
+  var e=String($('email').value||'').trim();
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(e)){ say('ask-err','Please put in your email address.'); return; }
+  if($('website').value){ return; }
+  say('ask-err',''); S.email=e; keep();
+  var b=$('code-go'); b.disabled=true; b.textContent='Sending…';
+  post('/public/backer/code',{email:e}).then(function(d){
+    b.disabled=false; b.textContent='Email me a login code';
+    if(d&&d.ok){ $('who').hidden=true; $('code-box').hidden=false; $('code').focus(); track('y2027_code_sent',''); }
+    else say('ask-err', d&&d.reason==='too_many_requests' ? 'We have sent several codes to that address already. Please check your inbox and junk folder.' : 'We could not send the code. Please check the address and try again.');
+  }).catch(function(){ b.disabled=false; b.textContent='Email me a login code'; say('ask-err','We could not send the code. Please try again in a moment.'); });
+}
+function verifyCode(){
+  var c=String($('code').value||'').replace(/\D/g,'');
+  if(c.length!==6){ say('ask-err','The code is six digits.'); return; }
+  say('ask-err','');
+  var b=$('verify-go'); b.disabled=true; b.textContent='Checking…';
+  post('/public/backer/verify',{email:S.email, code:c}).then(function(d){
+    b.disabled=false; b.textContent='Log in';
+    if(d&&d.ok&&d.pass){ S.pass=d.pass; keep(); save(); askPaint(); track('y2027_logged_in',''); }
+    else say('ask-err','That code is wrong or has expired. Please try again.');
+  }).catch(function(){ b.disabled=false; b.textContent='Log in'; say('ask-err','We could not check the code. Please try again in a moment.'); });
+}
+function stripeJs(then, fail){
+  if(window.Stripe){ then(); return; }
+  var tag=document.createElement('script'); tag.src='https://js.stripe.com/v3/'; tag.onload=then; tag.onerror=fail; document.head.appendChild(tag);
+}
+function startPay(){
+  var v=num($('amt2').value), b=$('pay-go');
+  if(isNaN(v) || v<MIN_PAY){ say('ask-err','The smallest monthly payment we can take is '+money(MIN_PAY)+'.'); return; }
+  if(!$('agree').checked){ say('ask-err','Please tick the box to confirm the 12 months and the Terms.'); return; }
+  say('ask-err',''); S.amount=v; keep();
+  b.disabled=true; b.textContent='One moment…';
+  /* the agreement is recorded the moment it is given, whether or not the payment is finished */
+  post('/public/consent',{email:S.email, agreed:true, event:'y2027_12_month_commitment', terms_url:location.origin+'/terms',
+    page:'2027', slide:money(v)+' a month for 12 months', page_url:location.href, referrer:document.referrer||'',
+    language:navigator.language||'', session_id:sid()}).catch(function(){});
+  save({checkout:true});
+  track('y2027_pay_start', v);
+  var failed=function(msg){ b.disabled=false; b.textContent='Set up my monthly payment'; b.hidden=false; say('ask-err', msg||'We could not open the payment form. Please try again in a moment.'); };
+  post('/public/donate/session',{tier:'monthly_custom', amount:v, return_url:location.origin+location.pathname, email:S.email, pass:S.pass, ref:REF})
+    .then(function(d){
+      if(d&&d.ok&&d.client_secret){
+        stripeJs(function(){
+          try{ Stripe(d.publishable_key||PK).initEmbeddedCheckout({clientSecret:d.client_secret}).then(function(co){ b.hidden=true; co.mount('#pay'); }, function(){ failed(); }); }
+          catch(e){ failed(); }
+        }, function(){ failed('Stripe would not load. Please try again in a moment.'); });
+        return;
+      }
+      if(d&&d.already_monthly){
+        b.disabled=false; b.textContent='Change my monthly amount'; b.onclick=openPortal;
+        say('ask-err','You already back us monthly. Thank you. Change your amount on your own billing page: same card, no second payment.');
+        return;
+      }
+      failed(d&&d.reason);
+    }).catch(function(){ failed(); });
+}
+function openPortal(){
+  var b=$('pay-go'); b.disabled=true;
+  post('/public/donate/portal',{email:S.email, pass:S.pass, return_url:location.origin+location.pathname}).then(function(d){
+    if(d&&d.ok&&d.url){ track('y2027_portal',''); location.href=d.url; }
+    else{ b.disabled=false; say('ask-err',(d&&d.reason)||'We could not open your billing page. Please try again in a moment.'); }
+  }).catch(function(){ b.disabled=false; say('ask-err','We could not open your billing page. Please try again in a moment.'); });
+}
+/* back from Stripe: thank nobody until Central says the payment, or the Direct Debit, is real */
+function payReturn(tries){
+  var m=/[?&]session_id=(cs_[A-Za-z0-9_]+)/.exec(location.search||''); if(!m) return false;
+  tries=tries||0;
+  if(!tries){ var cs=document.querySelectorAll('[data-s]'); for(var i=0;i<cs.length;i++) cs[i].hidden=true; }
+  fetch(API+'/public/donate/status?session_id='+encodeURIComponent(m[1])).then(function(r){ return r.json(); }).then(function(d){
+    var paid=!!(d&&d.ok&&(d.paid===true||d.pending===true));
+    track('y2027_pay_result', paid?'paid':'failed');
+    if(paid){
+      go(STEPS.indexOf('thanks'));
+      $('thanks-line').textContent=(S.amount?money(S.amount)+' a month. ':'')+(d.pending?'Your Direct Debit is being set up, and the first payment takes a few working days.':'');
+      loadSummary().then(paintResults);
+    } else { go(STEPS.indexOf('ask')); say('ask-err','That payment did not go through. Nothing has been taken. Please try again.'); }
+  }).catch(function(){
+    if(tries<3) setTimeout(function(){ payReturn(tries+1); }, 1500);
+    else { go(STEPS.indexOf('ask')); say('ask-err','We could not confirm the payment. If Stripe has emailed you a receipt, it went through.'); }
+  });
+  return true;
+}
+
+/* ------------------------------------------------------------------ start */
+if(DRAFT) $('draft').hidden=false;
+recall();
+track('pageview','');
+if(!payReturn()) go(0);
+loadSummary();
+</script>
+</body>
+</html>
