@@ -1,0 +1,696 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#041440">
+<title>Your briefing | ExecProsec</title>
+<link rel="icon" href="/_web/brand/favicon.ico">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#041440;--deep:#020b28;--navy2:#0c2160;--gold:#ddbc66;--gold2:#ebd294;--red:#d64045;--paper:#fcfaf4;--ink:#17203f;--mute:#5b6480;
+--t1:#fff;--t2:rgba(255,255,255,.76);--t3:rgba(255,255,255,.56);--hair:rgba(255,255,255,.16);
+--g:#26805a;--gb:#cdeeda;--o:#a8610a;--ob:#fbdfb0;--r:#b32d33;--rb:#f7cfcd;--n:#6a7086;--nb:#e7e4dc;
+--serif:'DM Serif Display',Georgia,serif;--sans:'DM Sans',system-ui,-apple-system,'Segoe UI',sans-serif;--bill:'Palatino Linotype','Book Antiqua',Palatino,'URW Palladio L',Georgia,serif;
+--ease:cubic-bezier(.2,.75,.25,1);--pad:40px}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--navy);color:var(--t1);font:400 17px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
+button,input,textarea,select{font:inherit;color:inherit}button{cursor:pointer}
+a{color:var(--gold);text-underline-offset:3px}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px;border-radius:4px}
+h1,h2,h3{font-family:var(--serif);font-weight:400;margin:0;line-height:1.1;text-wrap:balance}
+p{margin:0}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+/* strip and header */
+.strip{display:flex;gap:12px;align-items:center;justify-content:center;background:var(--deep);padding:7px 16px;font-size:14px;line-height:1.3;color:var(--t2);flex:0 0 auto}
+.strip b{color:#fff;font-weight:600}
+.strip .em{background:var(--red);color:#fff;font-weight:700;font-size:13px;padding:3px 9px;border-radius:3px;white-space:nowrap}
+.head{display:flex;align-items:center;gap:18px;padding:10px var(--pad);flex:0 0 auto}
+.head .logo{display:block;line-height:0}.head .logo img{height:40px;width:auto}
+.head .sp{flex:1}
+.tabs{display:flex;gap:4px}
+.tabs button{background:none;border:0;color:var(--t2);font-weight:500;font-size:15px;padding:9px 13px;border-radius:6px;white-space:nowrap}
+.tabs button:hover{color:#fff;background:rgba(255,255,255,.07)}
+.tabs button[aria-current=page]{color:var(--navy);background:var(--gold);font-weight:700}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;border:0;border-radius:7px;background:var(--gold);color:var(--navy);font-weight:700;font-size:16px;padding:12px 20px;text-decoration:none;transition:background .2s,transform .12s;white-space:nowrap}
+.btn:hover{background:var(--gold2)}.btn:active{transform:scale(.98)}
+.btn[disabled]{opacity:.4;pointer-events:none}
+.btn.ln{background:none;color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.4)}.btn.ln:hover{background:rgba(255,255,255,.08)}
+.btn.sm{padding:9px 15px;font-size:15px}
+
+/* first screen: everything above the fold */
+.fold{min-height:100vh;min-height:100svh;display:flex;flex-direction:column}
+.hero{flex:1;display:grid;grid-template-columns:minmax(360px,5fr) 7fr;gap:44px;padding:10px var(--pad) 14px;min-height:0}
+.who{display:flex;flex-direction:column;justify-content:center;min-width:0}
+.id{display:grid;grid-template-columns:132px 1fr;gap:20px;align-items:center}
+.pic{width:132px;height:176px;border-radius:6px;overflow:hidden;background:var(--navy2);display:grid;place-items:center;font:400 46px/1 var(--serif);color:var(--gold);box-shadow:0 0 0 1px rgba(221,188,102,.55),0 18px 40px rgba(0,0,0,.35)}
+.pic img{width:100%;height:100%;object-fit:cover;object-position:50% 12%;display:block}
+.att{color:var(--gold);font-weight:500;font-size:16px;margin-bottom:5px}
+.id h1{font-size:clamp(27px,2.5vw,38px)}
+.rec{list-style:none;margin:11px 0 0;padding:0;font-size:14.5px;line-height:1.4;color:var(--t2)}
+.rec li{display:grid;grid-template-columns:96px 1fr;gap:8px;padding:2px 0}
+.rec b{font-weight:500;color:var(--gold);font-variant-numeric:tabular-nums}
+.ty{margin-top:22px;font-size:16px;color:var(--t2)}
+.big{font-size:clamp(32px,3.35vw,52px);margin-top:8px;line-height:1.06}
+.sub{margin-top:14px;color:var(--t2);font-size:17px;max-width:34em}
+.more{margin-top:16px;font-size:15.5px;font-weight:500}
+.tiles{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:16px;min-height:0;max-height:760px;align-self:center;width:100%;height:100%}
+.tile{position:relative;overflow:hidden;border:0;border-radius:12px;text-align:left;padding:0;display:flex;flex-direction:column;justify-content:flex-end;min-height:0;background:var(--navy2);color:#fff;isolation:isolate;transition:transform .3s var(--ease),box-shadow .3s}
+.tile:hover{transform:translateY(-3px);box-shadow:0 18px 44px rgba(0,0,0,.42)}
+.tile .art{position:absolute;inset:0;z-index:-1}
+.tile .cap{padding:18px 20px 17px}
+.tile .cap strong{display:block;font:400 clamp(22px,1.95vw,29px)/1.1 var(--serif)}
+.tile .cap span{display:block;font-size:15px;line-height:1.35;margin-top:5px;color:var(--t2)}
+.tile .done{position:absolute;top:13px;right:13px;background:var(--gold);color:var(--navy);font-weight:700;font-size:13px;border-radius:20px;padding:3px 11px}
+.t-film .art img{width:100%;height:100%;object-fit:cover;object-position:50% 22%}
+.t-film .art:after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(4,20,64,.12) 25%,rgba(4,20,64,.93) 82%)}
+.play{position:absolute;left:20px;bottom:calc(clamp(22px,1.95vw,29px) + 80px);width:58px;height:58px;z-index:1;border-radius:50%;background:var(--gold);display:grid;place-items:center;box-shadow:0 8px 30px rgba(0,0,0,.4)}
+.play svg{width:25px;height:25px;margin-left:4px;fill:var(--navy)}
+.t-am{background:var(--paper);color:var(--ink)}
+.t-am .art{padding:18px 20px;font:400 clamp(13.5px,1.16vw,17px)/1.62 var(--bill);color:#343d5c;-webkit-mask-image:linear-gradient(180deg,#000 38%,transparent 76%);mask-image:linear-gradient(180deg,#000 38%,transparent 76%)}
+.t-am .art i{display:block;margin-bottom:6px;color:var(--ink)}
+.t-am .art mark{background:var(--gb);color:inherit;padding:1px 0}.t-am .art mark.hl{background:var(--ob)}
+.t-am .cap span{color:var(--mute)}
+.t-pub{background:linear-gradient(160deg,#0d2468,#071a50)}
+.t-pub svg.mini{position:absolute;right:10px;top:10px;height:calc(100% - 20px);width:54%}
+.t-pub .num{font:400 clamp(34px,3.6vw,56px)/1 var(--serif);color:var(--gold);font-variant-numeric:tabular-nums;padding:20px 20px 0;position:absolute;top:0;left:0}
+.t-pub .num small{display:block;font:400 15px/1.35 var(--sans);color:var(--t2);margin-top:6px;max-width:11em}
+.t-pub .cap{max-width:62%}
+.t-say{background:var(--gold);color:var(--navy)}
+.t-say .cap span{color:rgba(4,20,64,.8)}
+.t-say .bub{position:absolute;left:20px;right:20px;top:18px}
+.t-say .bub p{background:#fff;border-radius:14px 14px 14px 3px;padding:12px 15px;font-size:15.5px;line-height:1.38;color:var(--navy);max-width:24em;box-shadow:0 6px 18px rgba(80,55,0,.18)}
+.t-say .bub div{display:flex;gap:7px;justify-content:flex-end;margin-top:9px}
+.t-say .bub div span{background:var(--navy);color:#fff;font-weight:600;font-size:14px;border-radius:20px;padding:6px 15px}
+.down{flex:0 0 auto;text-align:center;padding:2px 0 13px;font-size:15px}
+.down a{color:var(--t2);text-decoration:none}.down a:hover{color:#fff}
+
+/* below the fold: the emergency and the win */
+.two{display:grid;grid-template-columns:1fr 1fr;gap:0}
+.two>section{padding:64px var(--pad)}
+.emg{background:#7f1c22}.win{background:var(--gold);color:var(--navy)}
+.two h2{font-size:clamp(29px,3vw,44px);margin-bottom:18px;max-width:15em}
+.two p{max-width:33em;margin-bottom:14px;font-size:18px}
+.emg p{color:rgba(255,255,255,.9)}
+.heads{background:var(--deep);padding:60px var(--pad) 66px}
+.heads h2{font-size:clamp(27px,2.7vw,40px);margin-bottom:26px}
+.papers{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.np{background:var(--paper);color:var(--ink);padding:16px 16px 18px;border-radius:2px}
+.np:nth-child(odd){transform:rotate(-.7deg)}.np:nth-child(even){transform:rotate(.6deg) translateY(6px)}
+.np small{display:block;border-top:3px double #9aa0b4;border-bottom:1px solid #9aa0b4;font:400 13px/1 var(--bill);padding:6px 0;margin-bottom:12px;color:var(--mute)}
+.np b{display:block;font:400 25px/1.12 var(--serif);text-wrap:balance}
+.np i{display:block;height:44px;margin-top:14px;background:repeating-linear-gradient(180deg,#cdd0da 0 2px,transparent 2px 8px);opacity:.75}
+.heads .after{max-width:44em;margin-top:34px;color:var(--t2);font-size:18px}
+.foot{padding:30px var(--pad) 96px;font-size:14.5px;color:var(--t2);background:var(--deep);border-top:1px solid var(--hair);display:grid;gap:8px}
+.foot p{max-width:62em}
+
+/* inner views */
+.view{min-height:100vh;min-height:100svh;display:flex;flex-direction:column}
+.in{padding:18px var(--pad) 80px;width:100%;max-width:1320px;margin:0 auto}
+.in>h2{font-size:clamp(30px,3.2vw,46px);margin-bottom:10px}
+.lead{color:var(--t2);font-size:18px;max-width:42em}
+
+/* film */
+.film{display:grid;grid-template-columns:auto 1fr;gap:56px;align-items:center}
+.box{height:min(74vh,720px);aspect-ratio:9/16;border-radius:12px;background:repeating-linear-gradient(135deg,#0a1c55 0 14px,#0c2160 14px 28px);border:2px dashed rgba(221,188,102,.7);display:grid;place-content:center;justify-items:center;text-align:center;padding:24px;gap:18px;color:var(--t2)}
+.box .play{position:static}
+.box b{font:400 25px/1.2 var(--serif);color:#fff}
+.chap{list-style:none;margin:24px 0 0;padding:0;max-width:34em}
+.chap li{border-top:1px solid var(--hair);padding:11px 0;color:var(--t1)}
+
+/* amendment */
+.third{background:#fff;color:var(--ink);border-radius:12px;padding:28px 32px 30px;margin:20px 0 30px;display:grid;grid-template-columns:minmax(230px,1fr) 2.2fr;gap:34px;border-left:8px solid var(--red)}
+.third h3{font-size:clamp(25px,2.4vw,34px)}
+.third .dl{margin-top:14px;font-size:16px;color:var(--mute)}.third .dl b{color:var(--red);font-weight:700}
+.third ul{margin:0;padding:0;list-style:none;display:grid;gap:14px}
+.third li{font-size:16.5px;line-height:1.5;color:#38415f}.third li b{display:block;color:var(--ink);font-size:18px;line-height:1.35}
+.am{background:var(--paper);color:var(--ink);border-radius:12px;overflow:hidden}
+.row{display:grid;grid-template-columns:1.75fr 1fr}
+.row>div{padding:15px 34px}
+.row .tx{font:400 17px/1.66 var(--bill)}
+.row .nt{background:#f1ecdd;font-size:16px;line-height:1.5;color:#39425f}
+.row .nt b{color:var(--ink);display:block;font-weight:700}
+.row.first>div{padding-top:28px}.row.last>div{padding-bottom:32px}
+.sub1{padding-left:26px!important}.row .tx.sub1{padding-left:60px!important}
+.ins{color:var(--mute);margin-bottom:8px}
+.es{margin-top:22px;color:var(--t2);font-size:16px;max-width:56em}
+
+/* paper used in the questions */
+.paper{background:var(--paper);color:var(--ink);font:400 15.5px/1.62 var(--bill);padding:26px 30px 30px;border-radius:12px}
+.paper p{margin:0 0 10px}.paper p.s{padding-left:24px}
+.sg{border-radius:3px;transition:background .6s,box-shadow .6s;-webkit-box-decoration-break:clone;box-decoration-break:clone;padding:1px 2px;margin:0 -2px}
+.sg.y{background:var(--gb);box-shadow:inset 0 -2px 0 var(--g)}.sg.u{background:var(--ob);box-shadow:inset 0 -2px 0 var(--o)}.sg.n{background:var(--rb);box-shadow:inset 0 -2px 0 var(--r)}
+.col .sg:not(.y):not(.u):not(.n){background:var(--nb)}
+.sg.hot{outline:2px solid var(--navy);outline-offset:1px}
+.edit .sg{cursor:pointer}.edit .sg:hover{filter:brightness(.95)}
+.key{display:flex;flex-wrap:wrap;gap:8px 18px;font:500 14.5px/1.3 var(--sans)}
+.key span{display:inline-flex;align-items:center;gap:7px}
+.key i{width:17px;height:17px;border-radius:3px;display:grid;place-items:center;font:700 12px/1 var(--sans);font-style:normal}
+.key .y i{background:var(--gb);color:var(--g)}.key .u i{background:var(--ob);color:var(--o)}.key .n i{background:var(--rb);color:var(--r)}.key .x i{background:var(--nb);color:var(--n)}
+
+/* the public */
+.pub{display:grid;grid-template-columns:1.05fr .95fr 1.15fr;gap:20px;margin-top:20px}
+.card{background:rgba(255,255,255,.06);border-radius:12px;padding:22px 24px;min-width:0}
+.card h3{font-size:23px;margin-bottom:12px}
+.tot{font:400 clamp(50px,5.4vw,82px)/.95 var(--serif);color:var(--gold);font-variant-numeric:tabular-nums}
+.tot+p{margin-top:8px;font-size:17px;color:var(--t2)}
+.mine{margin-top:20px;padding-top:18px;border-top:1px solid var(--hair)}
+.mine b{font:400 38px/1 var(--serif);color:#fff;font-variant-numeric:tabular-nums}
+.mine p{color:var(--t2);font-size:16.5px;margin-top:4px}
+.map{display:block;width:100%;height:auto;max-height:560px}
+.map path{stroke:#071a50;stroke-width:.6}.map path.me{stroke:#fff;stroke-width:3;paint-order:stroke}
+.maptip{min-height:1.5em;font-size:15px;color:var(--t2);margin-top:8px;text-align:center}
+.st{padding:11px 0;border-top:1px solid var(--hair)}.st:first-of-type{border-top:0;padding-top:0}
+.st q{display:block;quotes:none;font-size:15.5px;line-height:1.42}
+.st div{display:flex;align-items:center;gap:12px;margin-top:7px}
+.bar{flex:1;height:9px;background:rgba(255,255,255,.14);border-radius:5px;overflow:hidden}.bar i{display:block;height:100%;background:var(--gold);border-radius:5px}
+.st strong{font:400 24px/1 var(--serif);color:var(--gold);min-width:54px;text-align:right}
+.pt{display:grid;grid-template-columns:122px 1fr 48px;gap:10px;align-items:center;font-size:15.5px;padding:4px 0}
+.pt strong{text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+.facts{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:20px}
+.facts b{display:block;font:400 clamp(27px,2.6vw,38px)/1.05 var(--serif);color:var(--gold);font-variant-numeric:tabular-nums}
+.facts span{color:var(--t2);font-size:15.5px;line-height:1.4;display:block;margin-top:6px}
+.said{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:14px}
+.said figure{margin:0;background:var(--paper);color:var(--ink);border-radius:12px;padding:20px}
+.said blockquote{margin:0 0 14px;font:400 16.5px/1.5 var(--bill)}
+.said figcaption{display:flex;gap:11px;align-items:center;font-size:14px;line-height:1.35;color:var(--mute)}
+.said figcaption b{display:block;color:var(--ink);font-size:15px}
+.said img{width:46px;height:46px;border-radius:50%;object-fit:cover}
+.hon{margin-top:18px;font-size:15px;color:var(--t2);max-width:60em}
+
+/* your say */
+.view.fix{height:100vh;height:100svh;min-height:0;overflow:hidden}
+.say{flex:1;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:minmax(0,1fr);gap:26px;padding:6px var(--pad) 22px;min-height:0;max-width:1440px;width:100%;margin:0 auto}
+.chat{display:flex;flex-direction:column;min-height:0;background:#eef0f6;color:var(--ink);border-radius:12px;overflow:hidden}
+.prog{height:5px;background:#d5d9e6;flex:0 0 auto}.prog i{display:block;height:100%;width:0;background:var(--gold);transition:width .5s var(--ease)}
+.log{flex:1;overflow-y:auto;padding:22px 22px 12px;display:flex;flex-direction:column;gap:11px;overscroll-behavior:contain}
+.log>:first-child{margin-top:auto}
+.m{display:flex;gap:10px;align-items:flex-end;max-width:92%}
+.m>img{width:34px;height:34px;border-radius:50%;object-fit:cover;flex:0 0 auto}
+.m .b{background:#fff;border-radius:16px 16px 16px 4px;padding:12px 16px;font-size:17px;line-height:1.45}
+.m .b p+p{margin-top:9px}
+.m .b q{display:block;quotes:none;font:400 15px/1.5 var(--bill);border-left:3px solid var(--gold);padding-left:12px;margin-top:10px;color:#39425f}
+.m.me{align-self:flex-end;max-width:84%}.m.me .b{background:var(--navy);color:#fff;border-radius:16px 16px 4px 16px;font-weight:500}
+.m.me .b small{display:block;font-weight:400;font-size:14px;opacity:.85}
+@keyframes pop{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:none}}
+.m{animation:pop .34s var(--ease) both}
+.ask{flex:0 0 auto;background:#fff;padding:15px 22px 17px;border-top:1px solid #dadeea}
+.opts{display:flex;flex-wrap:wrap;gap:9px}
+.o{border:1.5px solid #b9c0d6;background:#fff;color:var(--navy);border-radius:9px;font-weight:600;font-size:16.5px;padding:11px 18px;flex:1 1 auto;min-width:92px;transition:background .15s,border-color .15s}
+.o:hover{border-color:var(--navy);background:#f3f5fb}
+.o[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.o.y[aria-pressed=true]{background:var(--g);border-color:var(--g)}.o.u[aria-pressed=true]{background:var(--o);border-color:var(--o)}.o.n[aria-pressed=true]{background:var(--r);border-color:var(--r)}
+.rw{display:grid;grid-template-columns:1fr auto;gap:8px 16px;align-items:center;padding:8px 0;border-top:1px solid #e5e8f0}.rw:first-child{border-top:0;padding-top:0}
+.rw b{font-weight:600;font-size:16px;line-height:1.3;display:block}.rw small{color:var(--mute);font-size:14px;line-height:1.35;display:block}
+.rw .opts{gap:5px;flex-wrap:nowrap}.rw .o{min-width:0;padding:8px 11px;font-size:14.5px;border-radius:7px}
+.ask textarea,.fld input,.fld textarea,.pick input{width:100%;border:1.5px solid #b9c0d6;border-radius:9px;padding:11px 13px;background:#fff;color:var(--ink);font-size:16.5px;resize:vertical}
+.ask .btn{margin-top:11px;width:100%}
+.ask .two-b{display:flex;gap:9px}.ask .two-b .btn{flex:1}
+.ask .btn.ln{color:var(--navy);box-shadow:inset 0 0 0 1.5px #b9c0d6}.ask .btn.ln:hover{background:#f3f5fb}
+.ask .all{background:none;border:0;color:var(--navy);text-decoration:underline;text-underline-offset:3px;font-size:15px;padding:2px 0 8px}
+.lnk{background:none;border:0;color:var(--mute);font-size:15px;text-decoration:underline;text-underline-offset:3px;padding:9px 0 0}
+.lnk:hover{color:var(--ink)}
+.side{min-height:0;display:flex;flex-direction:column;gap:11px}
+.side .key{color:#fff}
+.side .paper{flex:1;overflow-y:auto;min-height:0}
+.consent{max-width:720px;margin:0 auto;background:#fff;color:var(--ink);border-radius:12px;padding:34px 38px}
+.consent h2{font-size:clamp(28px,2.8vw,38px);margin-bottom:14px}
+.consent ul{margin:16px 0 20px;padding:0;list-style:none}
+.consent li{padding:11px 0 11px 30px;border-top:1px solid #e2e5ee;position:relative;font-size:17px}
+.consent li:before{content:'';position:absolute;left:4px;top:18px;width:12px;height:7px;border:solid var(--g);border-width:0 0 2.5px 2.5px;transform:rotate(-45deg)}
+.tick{display:grid;grid-template-columns:26px 1fr;gap:12px;background:#f3efe1;border-radius:9px;padding:15px 16px;font-weight:500;cursor:pointer;line-height:1.45}
+.tick input{width:22px;height:22px;margin:1px 0 0;accent-color:var(--navy)}
+.consent .btn{margin-top:16px;width:100%}
+.consent .sm2{font-size:14.5px;color:var(--mute);margin-top:14px}
+.rev{display:grid;grid-template-columns:minmax(290px,1fr) 2fr;gap:30px;align-items:start}
+.rev aside{position:sticky;top:18px}
+.rev aside h2{font-size:clamp(29px,2.9vw,42px);margin-bottom:12px}
+.rev aside p{color:var(--t2);margin-bottom:14px}
+.rev .key{margin:6px 0 20px;flex-direction:column}
+.rev .tick{background:rgba(255,255,255,.08);color:#fff;font-weight:400;margin-bottom:14px}
+.rev .btn{width:100%}
+.pop{position:fixed;inset:0;background:rgba(2,11,40,.62);display:grid;place-items:center;z-index:40;padding:18px}
+.pop>div{background:#fff;color:var(--ink);border-radius:14px;padding:24px 26px;max-width:560px;width:100%;max-height:88vh;overflow:auto}
+.pop h3{font-size:24px;margin-bottom:14px;line-height:1.2}
+.pop .btn{width:100%;margin-top:14px}
+.ty2{max-width:760px;margin:6vh auto 0;text-align:center}
+.ty2 h2{font-size:clamp(36px,4.4vw,60px)}.ty2 p{font-size:19px;color:var(--t2);margin:18px auto 28px;max-width:32em}
+.ty2 div{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+
+/* meeting */
+.meet{display:grid;grid-template-columns:1.05fr 1fr;gap:26px;margin-top:20px;align-items:start}
+.wh{background:#fff;color:var(--ink);border-radius:12px;padding:24px 26px}
+.wh h3{font-size:24px;margin-bottom:14px}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:5px}
+.cal span{font-size:13.5px;color:var(--mute);text-align:center;padding-bottom:3px}
+.day{border:0;background:#eef1f8;border-radius:8px;padding:9px 2px 8px;font-weight:600;font-size:17px;line-height:1.1;color:var(--navy)}
+.day small{display:block;font-weight:500;font-size:12px;color:var(--mute);margin-top:2px}
+.day:hover:not([disabled]){background:#dde3f2}
+.day[aria-pressed=true]{background:var(--navy);color:#fff}.day[aria-pressed=true] small{color:var(--gold)}
+.day[disabled]{background:none;color:#b4b9c9;cursor:default}.day[disabled] small{color:#b4b9c9}
+.day.vote[disabled]{background:var(--red);color:#fff}.day.vote[disabled] small{color:#fff}
+.tg{margin-top:16px}.tg b{font-size:15px;color:var(--mute);font-weight:500}
+.tg div{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:6px;margin-top:6px}
+.tm{border:1.5px solid #c9cfe0;background:#fff;border-radius:7px;padding:8px 2px;font-weight:600;font-size:15px;color:var(--navy);font-variant-numeric:tabular-nums}
+.tm:hover{border-color:var(--navy)}.tm[aria-pressed=true]{background:var(--navy);border-color:var(--navy);color:#fff}
+.fld{display:block;margin-bottom:13px;font-weight:600;font-size:15.5px}.fld input,.fld textarea{margin-top:5px;font-weight:400}
+.fld em{font-style:normal;font-weight:400;color:var(--mute)}
+.how{display:flex;gap:8px;margin-bottom:15px}
+.sum{background:#f3efe1;border-radius:9px;padding:13px 16px;margin-bottom:16px;font-size:17px;line-height:1.4}
+.err{color:var(--r);font-weight:600;font-size:15.5px;margin:0 0 10px}
+
+/* preview chooser (not part of the real page) */
+.pv{background:none;color:var(--t2);border:1px dashed rgba(255,255,255,.4);border-radius:7px;padding:8px 13px;font-size:14px;font-weight:500;white-space:nowrap}.pv i{font-style:normal}.pv:hover{color:#fff;border-color:#fff}
+.pick h3{margin-bottom:6px}.pick p{color:var(--mute);font-size:15.5px;margin-bottom:14px}
+.pick ul{list-style:none;margin:12px 0 0;padding:0;max-height:46vh;overflow:auto}
+.pick li button{display:grid;grid-template-columns:1fr auto;gap:10px;width:100%;text-align:left;background:none;border:0;border-top:1px solid #e5e8f0;padding:10px 4px;font-size:16px;font-weight:600}
+.pick li button:hover{background:#f3f5fb}.pick li span{font-weight:400;color:var(--mute);font-size:14.5px}
+
+@media(max-width:1120px){:root{--pad:26px}.hero{gap:28px}.papers,.said{grid-template-columns:1fr 1fr}.pub{grid-template-columns:1fr 1fr}.pub>:last-child{grid-column:1/-1}.facts{grid-template-columns:1fr 1fr}}
+@media(min-width:861px) and (max-height:760px){.pic{width:104px;height:138px}.id{grid-template-columns:104px 1fr}.ty{margin-top:14px}.big{font-size:clamp(28px,2.9vw,42px)}.sub{font-size:16px;margin-top:10px}.more{margin-top:10px}.t-say .bub{top:13px}.t-say .bub p{font-size:14.5px;padding:10px 13px}.tile .cap{padding:13px 18px}.play{width:50px;height:50px;left:18px;bottom:84px}}
+@media(max-width:860px){
+:root{--pad:16px}
+body{font-size:16.5px}
+.strip{font-size:13px;padding:6px 12px;gap:8px;justify-content:flex-start}.strip .em{font-size:12px;padding:2px 7px}.strip .long{display:none}
+.head{padding:7px var(--pad);gap:10px;flex-wrap:wrap}.head .logo img{height:32px}
+.head .btn{padding:8px 14px;font-size:14.5px}
+.tabs{order:9;width:100%;gap:3px}.tabs button{flex:1;padding:8px 2px;font-size:14px;background:rgba(255,255,255,.07)}
+.hero{grid-template-columns:1fr;grid-template-rows:auto 1fr;gap:12px;padding:2px var(--pad) 8px}
+.who{justify-content:flex-start}
+.id{grid-template-columns:74px 1fr;gap:13px}.pic{width:74px;height:92px;font-size:28px}
+.att{font-size:14px;margin-bottom:2px}.id h1{font-size:25px}
+.rec{font-size:13.5px;margin-top:5px}.rec li{grid-template-columns:auto 1fr;gap:7px;padding:0}.rec li:nth-child(n+2){display:none}
+.ty{display:none}.big{font-size:26px;margin-top:11px}.sub,.more{display:none}
+.tiles{gap:10px;max-height:none;min-height:350px}
+.tile .cap{padding:11px 12px 12px}.tile .cap strong{font-size:20px}.tile .cap span{font-size:13.5px;margin-top:3px}
+.play{width:38px;height:38px;left:12px;bottom:80px}.play svg{width:15px;height:15px;margin-left:2px}
+.t-am .art{font-size:11.5px;line-height:1.5;padding:12px}
+.t-pub .num{font-size:33px;padding:12px 12px 0}.t-pub .num small{font-size:13px;margin-top:3px}
+.t-pub svg.mini{width:60%;right:-20px;opacity:.5}.t-pub .cap{max-width:none}
+.t-say .bub{left:11px;right:11px;top:11px}.t-say .bub p{font-size:13px;padding:9px 11px;line-height:1.33}.t-say .bub div{justify-content:flex-start;gap:4px;margin-top:6px}.t-say .bub div span{font-size:12px;padding:4px 8px}
+.tile .done{top:8px;right:8px;font-size:12px;padding:2px 8px}
+.down{padding:0 0 10px;font-size:14px}
+.two,.papers,.said,.pub,.facts,.film,.third,.rev,.meet{grid-template-columns:1fr}
+.two>section{padding:40px var(--pad)}.heads{padding:40px var(--pad)}
+.facts{grid-template-columns:1fr 1fr;gap:12px}.facts .card{padding:16px}
+.np b{font-size:22px}.np i{height:26px}
+.in{padding:12px var(--pad) 90px}
+.film{gap:24px}.box{height:auto;width:min(100%,330px);margin:0 auto}
+.third{padding:20px 18px 22px;gap:18px;border-left-width:5px}
+.row{grid-template-columns:1fr}.row>div{padding:14px 18px}.row .tx{font-size:16.5px}.row .tx.sub1{padding-left:32px!important}.row .nt.sub1{padding-left:32px!important}
+.row.first>div{padding-top:18px}.row.last>div{padding-bottom:18px}
+.say{grid-template-columns:1fr;padding:0;gap:0}
+.chat{border-radius:0}.side{display:none}
+.log{padding:16px 14px 10px}.m .b{font-size:16.5px}.m{max-width:96%}
+.ask{padding:12px 14px 14px}.rw{grid-template-columns:1fr}.rw .opts .o{flex:1;padding:9px 4px}
+.ask.tall{max-height:62svh;overflow:auto}
+.consent{padding:24px 18px 26px;border-radius:12px;margin:0 14px 60px}
+.rev aside{position:static}.paper{padding:20px 18px}.paper p.s{padding-left:14px}
+.wh{padding:18px 14px}.day{font-size:16px;padding:8px 0}.day small{font-size:11px}
+.how .o{padding:10px 6px;font-size:15px}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.t-say .bub .bq{display:block;background:#fff;border-radius:14px 14px 14px 3px;padding:clamp(12px,1.1vw,18px) clamp(15px,1.3vw,21px);font-size:clamp(15.5px,1.38vw,21px);line-height:1.36;color:var(--navy);max-width:24em;box-shadow:0 6px 18px rgba(80,55,0,.18)}
+.t-say .bub .ba{display:flex;gap:8px;justify-content:flex-end;margin-top:12px}
+.t-say .bub .ba span{background:var(--navy);color:#fff;font-weight:600;font-size:clamp(14px,1.15vw,17px);border-radius:24px;padding:clamp(6px,.65vw,10px) clamp(15px,1.4vw,22px)}
+.nx{margin-top:26px!important}
+.fh{font-size:clamp(30px,3.4vw,50px);margin-bottom:14px}
+.ts{margin-top:8px;font-size:17px;color:var(--t2)}
+.pl{margin:0 0 10px!important}
+.st p{font-size:14px;color:var(--t2);margin-top:3px}
+.sh{font-size:28px;margin-top:40px}
+.aq{font-weight:600;margin-bottom:9px}
+.tn{margin-top:16px;color:var(--mute)}
+.wide{width:100%}
+.ty2 .po{font-size:15.5px;margin-top:34px}
+.consent a{color:inherit}
+.tick small{display:block;font-size:14px;opacity:.8;margin-top:3px}
+.pick .no{padding:12px 4px}
+#app:focus{outline:none}
+@media(min-width:861px) and (max-height:760px){.t-say .bub{top:13px}.t-say .bub .bq{font-size:14.5px;padding:10px 13px}.t-say .bub .ba span{padding:5px 13px}}
+@media(max-width:860px){
+.t-say .bub .bq{font-size:13px;padding:9px 11px;line-height:1.33}
+.t-say .bub .ba{justify-content:flex-start;gap:4px;margin-top:6px}
+.t-say .bub .ba span{font-size:12px;padding:4px 8px}
+}
+@media(max-width:860px){.pv{padding:7px 10px;font-size:13px}.pv i{display:none}.foot{padding-bottom:34px}}
+.foot{padding-bottom:40px}
+.ld{padding:44vh 20px 0;text-align:center;color:var(--t2)}
+.sg.y:before,.sg.u:before,.sg.n:before{font:700 .72em/1 var(--sans);margin:0 4px 0 1px;vertical-align:.08em}
+.sg.y:before{content:'✓';color:var(--g)}.sg.u:before{content:'?';color:var(--o)}.sg.n:before{content:'✕';color:var(--r)}
+.tile .cap{position:relative;z-index:1}
+.tile .cap .play{position:static;display:grid;margin:0 0 13px}
+@media(max-width:860px){.tile .cap .play{margin:0 0 8px;width:40px;height:40px}.t-am .art{-webkit-mask-image:linear-gradient(180deg,#000 26%,transparent 58%);mask-image:linear-gradient(180deg,#000 26%,transparent 58%)}.t-pub svg.mini{top:auto;bottom:34%;height:52%;right:-6px;width:62%;opacity:.8}.strip{justify-content:center}}
+</style>
+</head>
+<body>
+<div id="app"><p class="ld">Opening your page…</p></div>
+<noscript><p style="padding:40px">This page needs JavaScript. The amendment and our answers are at <a href="/amendments-briefing/">execprosec.org/amendments-briefing</a>.</p></noscript>
+<script>
+(function(){
+'use strict';
+var API='https://central-2-mcp-production.up.railway.app/public/';
+var VOTE='2027-01-19', LAST='2027-01-18';
+var $=function(i){return document.getElementById(i);};
+var esc=function(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c];});};
+var fmt=function(n){return Number(n).toLocaleString('en-GB');};
+var calm=function(){return matchMedia('(prefers-reduced-motion:reduce)').matches;};
+var ALL=[],P=null,A={},A0={},NOTE={},SEEN={},step=0,agreed=false,sent=false,HEX=null;
+/* figures used until the live ones arrive: read from Central on 19 December 2026 */
+var D={signers:116255,nations:{England:97511,Scotland:9397,Wales:5153,'Northern Ireland':1440},constituencies:null,
+ st:{s7:[11268,11508],s4:[11253,11490],s5:[11274,11477],s14:[17256,17781]},
+ pa:{1:[15871,16219],2:[3036,3130],3:[7686,7943],4:[3934,4018],5:[8866,9053],6:[1677,1720],7:[506,517]}},SOC={views:10318864,followers:197758};
+/* the petition's own statements, word for word */
+var ST={s7:'Elections and criminal courts do different jobs: being elected should not put a lawmaker above the criminal law.',
+ s4:'Proven reckless or intentional lying to the public to justify starting an aggressive war should be a crime.',
+ s5:'Proven reckless or intentional lying to the public to manipulate a referendum result should be a crime.',
+ s14:'Parliament’s own rules only deal with what is said inside Parliament. When an MP or peer is proven to have intentionally or recklessly lied to the public outside it, a jury should decide, just as it would for a police officer or civil servant.'};
+var PARTY={1:'Labour',2:'Conservative',3:'Reform UK',4:'Liberal Democrat',5:'Green',6:'SNP',7:'Plaid Cymru'};
+
+/* ---- who is reading ---- */
+var K={
+ L:{big:'On 19 January, you can give our democracy a historic win.',
+  win:'Show the whole country what the House of Lords is for',
+  winp:['On 17 December the Prime Minister announced a plan to replace the House of Lords with a senate. On 19 January the House can show the nation that it is a champion for the public.',
+   'If you vote to include every legislator under the offence of misleading the public, it will be national and international news. You will earn an enormous amount of goodwill from the public, and you can take it into every negotiation about the future of the House.',
+   'Our democracy needs champions: people with the decency and the integrity to say that the rules we set for everyone else, we’ll live by too. That’s you.'],
+  voteq:'If our amendment is put to a vote on 19 January, how would you vote?',
+  helpq:'Would you be willing to do any of these before or on 19 January?',
+  help:[['table','Table the amendment'],['sign','Add my name to it'],['speak','Speak for it in the Chamber'],['there','Be there to vote for it'],['talk','Talk to other peers about it']],
+  next:'Every peer can act on this now. The amendment can be tabled up to Monday 18 January.',where:'In Parliament, or anywhere that suits you'},
+ C:{big:'The Lords decide on 19 January. Then it comes to you.',
+  win:'You can finish what the Lords start',
+  winp:['If the Lords vote to include every legislator under the offence of misleading the public, the Bill comes back to the Commons, and you will be asked to approve what they have decided.',
+   'Vote for it, and you will be one of the MPs who included themselves in their own law against lying. It will be national and international news. How could people say that politicians are nothing more than a bunch of liars, ever again?',
+   'Most people in politics went into it for the right reasons: to serve their communities, their country and the public. This is how to show it.'],
+  voteq:'If the Lords pass our amendment, how would you vote when it comes to the Commons?',
+  helpq:'Would you be willing to do any of these?',
+  help:[['back','Say publicly that I support it'],['lords','Ask peers I know to vote for it'],['speak','Speak for it in the Commons'],['talk','Talk to other MPs about it']],
+  next:'If the Lords agree to it on 19 January, the Commons will be asked to approve what they have decided.',where:'In Parliament, in your constituency, or anywhere that suits you'}
+};
+function dev(leg,short,nation,place){return {nation:nation,
+  big:'The Lords decide on 19 January. Then '+short+' has its say.',
+  win:'Protect '+short+', and lead by example',
+  winp:['Ministers in Edinburgh, Cardiff and Belfast are already covered by the offence of misleading the public, yet their chambers do not have the protection that Article IX of the Bill of Rights gives Westminster.',
+   'Our amendment gives proceedings in '+leg+' the same protection against this offence as the Commons and the Lords. It is good for your free speech, and good for the public.',
+   'After the Lords, '+leg+' will be asked to approve whether its own members should be included. Say yes, and you will have shown the whole country what decent politics looks like.'],
+  voteq:'When '+leg+' is asked to approve including its own members, how would you vote?',
+  helpq:'Would you be willing to do any of these?',
+  help:[['back','Say publicly that I support it'],['lords','Ask peers or MPs I know to vote for it'],['speak','Speak for it in '+place],['talk','Talk to other members about it']],
+  next:'After Westminster, '+leg+' will be asked to approve whether its own members should be included.',where:'At '+place+', or anywhere that suits you'};}
+K.S=dev('the Scottish Parliament','your Parliament','Scotland','Holyrood');
+K.W=dev('the Senedd','the Senedd','Wales','the Senedd');
+K.N=dev('the Northern Ireland Assembly','your Assembly','Northern Ireland','Stormont');
+
+/* ---- the amendment, word for word (10 December 2026, HL Bill 70). Each piece belongs to one question ---- */
+var AM=[{"s":0,"t":[["principle","“Legislators and their functions as public officials"]]},{"s":0,"t":[["principle","3A (1) For the purposes of section 16 (offence of misleading the public), “public official” also includes a legislator. For that offence, this paragraph sets out when a legislator acts in their capacity as such an official and within their functions as such an official under paragraph 3(2). A “legislator” is "],["who.both","a Member of either House of Parliament"],["who.dev"," or a member of the Scottish Parliament, Senedd Cymru or the Northern Ireland Assembly."],["rest.same"," This paragraph does not affect the duty of candour and assistance or liability for its breach and, subject to sub-paragraph (2)(b), does not restrict how section 16 applies to a person acting in any capacity other than that of legislator."]]},{"s":0,"t":[["speech","(2) To protect freedom of political debate, the following limits apply to who is treated as a public official, and to what falls within their functions as such an official, for the purposes of section 16—"]]},{"s":1,"t":[["police","(a) A report to the police, police investigation or prosecution may treat a legislator as a public official under this paragraph only if it identifies which of the six acts in sub-paragraph (3) is alleged."],["evid"," At each of those stages, recorded or documentary evidence, taken in context, must be capable of proving two things:"],["lie"," that the legislator made, or caused to be made, the alleged statement of fact to the public and that, when making it, the legislator knew it to be false in a material respect. A statement of fact made, or caused to be made, to the public by a legislator with that knowledge is a “qualifying statement”."],["evid"," Neither of those two things may be proved solely by the evidence of witnesses."],["police"," A report to the police which relies on this paragraph must be made in writing and be accompanied by that evidence of a qualifying statement. The police must not record as a crime, or investigate, an allegation made in such a report unless and until every requirement in this sub-paragraph is met."]]},{"s":1,"t":[["proc","(b) Section 16 does not apply to anything said or done by any person as part of proceedings in either House of Parliament, the Scottish Parliament, Senedd Cymru or the Northern Ireland Assembly, which is to be treated, for the purposes of that offence only, as falling outside their functions as a public authority or public official. In either House of Parliament, this exclusion reflects the protection already afforded by Article IX of the Bill of Rights 1689. Article IX does not extend to the devolved legislatures. This sub-paragraph gives their proceedings the same protection against this offence."]]},{"s":0,"t":[["acts","(3) For the purposes of section 16 and paragraph 3(2), a legislator is treated by virtue of this paragraph as acting in their capacity as a public official, and within their functions as such an official, if and only if they do at least one of the following six acts, each of which is making a qualifying statement, with the intention that the public will believe it to be true, about—"]]},{"s":1,"t":[["acts.a","(a) the case for or against the United Kingdom entering, having entered or continuing military action which has resulted, whether before or after the statement is made, in the death or serious injury of a United Kingdom national (but a statement made to deceive an enemy about the conduct of military operations is not a qualifying statement),"]]},{"s":1,"t":[["acts.b","(b) a fact central to the case for or against an outcome in a referendum held under an enactment throughout the United Kingdom, England, Scotland, Wales or Northern Ireland, but only where the statement is one of at least three qualifying statements about that fact made by the legislator on separate occasions during the referendum period fixed by or under that enactment,"]]},{"s":1,"t":[["acts.c","(c) the cause or circumstances of an event in which a total of at least ten people died or suffered serious injury,"]]},{"s":1,"t":[["acts.d","(d) whether or how at least £50 million of public money has been or is being spent,"]]},{"s":1,"t":[["acts.e","(e) a risk to life from a public health emergency, or the measures taken to protect people from that emergency, where the statement created or increased a serious risk of additional deaths or serious injuries, or"]]},{"s":1,"t":[["acts.f","(f) a financial gain of at least £1 million which the legislator has obtained or expects to obtain for themselves or another person through the use of the legislator’s political influence in relation to public contracts, funds or resources."]]},{"s":0,"t":[["rest.pub","(4) For the purposes of section 16(3)(c), a legislator’s functions as a public official include communicating with the public, and making statements of fact to the public, about the matters described in sub-paragraph (3)(a) to (f).”"]]}];
+var NOTES=[["Where it goes","This goes in at the end of the list of who counts as a public official."],["Every legislator in the UK","MPs, peers, MSPs, Members of the Senedd and MLAs. The separate duty of candour is left as it is."],["The limits come first","They are there to protect free political debate."],["Proven, deliberate lies only. No flood of complaints.","There must be a recording or a document showing that the legislator said it and knew it was false. Witnesses alone are never enough. Without that evidence, in writing, the police can’t record a complaint or investigate it."],["What’s said in your chamber is safe","Nothing said or done in proceedings can be prosecuted under this offence, in any of the four legislatures."],["Six acts. Nothing else.","And only where the legislator meant the public to believe it."],["1. War",""],["2. Referendums",""],["3. Why people died",""],["4. Public money",""],["5. Public health emergencies",""],["6. Personal financial gain",""],["Part of the job","Speaking to the public about these six subjects counts as part of a legislator’s role."]];
+var SAID=[["In my view, this is about leading by example. We cannot credibly legislate for honesty in public life while exempting ourselves.","Lord Knight of Weymouth","House of Lords, 26 February 2026",4160],["Basically, if you are knowingly misleading then there should be consequences. Why should the consequences be any less in this House than elsewhere?","Baroness Bowles of Berkhamsted","House of Lords, 12 October 2026",4562],["Parliamentary Privilege is a longstanding pillar of our Parliamentary process. However, it should not be a shield behind which individuals hide when there are important issues at stake.","Lord Dannatt","Given on the record, October 2026",4220],["I therefore support clause 11, but I also feel strongly that it ought to apply to all of us as politicians","Luke Myer MP","House of Commons, 14 July 2026",5147]];
+var ACTS=['a','b','c','d','e','f'];
+
+/* ---- the questions ---- */
+function Q(){var k=K[P.k],west=P.k==='L'||P.k==='C';return [
+ {id:'principle',t:'yn',q:'Let’s start with how you feel today. Should legislators be covered by the offence of misleading the public, like nurses, police officers and government ministers?',
+  short:'Legislators should be covered by the offence',say:{y:'Yes, they should',u:'I’m unsure',n:'No, they shouldn’t'},
+  ack:{y:'Thank you. Let me take you through how it would work, one part at a time.',u:'That’s fair. Let me take you through how it would work, one part at a time.',n:'Thank you for being straight with me. Let me take you through how it would work, one part at a time, and tell me where it goes wrong for you.'}},
+ {id:'who',t:'rows',q:'Who should it cover?',rows:[['mps','Members of Parliament'],['peers','Members of the House of Lords'],['dev','Members of the Scottish Parliament, the Senedd and the Northern Ireland Assembly']],
+  help:'An election decides who should have power. It can’t fairly decide whether one person lied. A jury, looking carefully at the evidence, can. And if only some legislators are covered, the public will see one rule for some and another for the rest.'},
+ {id:'proc',t:'yn',q:'Nothing said or done in proceedings in any of our four legislatures'+(west?'':', including yours,')+' could ever be prosecuted under this offence. Do you support that protection?',
+  short:'Protection for everything said in proceedings',help:'At Westminster this reflects Article IX of the Bill of Rights. In Edinburgh, Cardiff and Belfast it would be new. Ministers there are already covered by this offence, and their chambers don’t have that protection today.',
+  quote:'Section 16 does not apply to anything said or done by any person as part of proceedings in either House of Parliament, the Scottish Parliament, Senedd Cymru or the Northern Ireland Assembly'},
+ {id:'lie',t:'yn',q:'For legislators, only a proven, deliberate lie would count: a statement of fact that you knew was false when you said it. Being wrong, mistaken or careless would not be enough. Is that the right test?',
+  short:'Only a lie the legislator knew was false',help:'For a nurse, a police officer or a minister, being reckless is enough. For a legislator it would not be. Political debate needs room for opinions, challenges and honest mistakes, so the bar for you is higher.',
+  quote:'the legislator knew it to be false in a material respect'},
+ {id:'evid',t:'yn',q:'There would have to be recorded or documentary evidence that the legislator said it, and knew it was false. Witnesses alone would never be enough. Do you support that?',
+  short:'Recorded or documentary evidence, never witnesses alone',help:'This stops a case resting on rumour, or on one person’s word against another’s. Without a recording or a document, there is no case.',
+  quote:'Neither of those two things may be proved solely by the evidence of witnesses.'},
+ {id:'police',t:'yn',q:'A report to the police would have to be in writing, name one of the six acts, and come with that evidence. Without all of it, the police could not record it or investigate it. Do you support that?',
+  short:'Strict rules for a report to the police',help:'Peers told the House they feared a flood of complaints made for political reasons. They’re right to worry about that. This is our answer to it.',
+  quote:'The police must not record as a crime, or investigate, an allegation made in such a report unless and until every requirement in this sub-paragraph is met.'},
+ {id:'acts',t:'rows',all:1,q:'Only six kinds of deliberate lie would be covered, and nothing else. Should each one be covered?',rows:[
+   ['a','Lying about the case for a war','where a UK national has died or been seriously injured'],
+   ['b','Lying to swing a referendum','a fact central to the vote, stated at least three times'],
+   ['c','Lying about why people died','where ten or more people died or were seriously injured'],
+   ['d','Lying about public money','£50 million or more'],
+   ['e','Lying about a public health emergency','where the lie put lives at serious risk'],
+   ['f','Lying about personal financial gain','£1 million or more, through political influence']],
+  help:'These come from the worst examples of lying in politics of the last 40 years or so. Nothing else a legislator says would be covered.'},
+ {id:'speech',t:'yn',q:'Taken together, do these limits protect free political speech?',
+  short:'The limits protect free political speech',help:'Opinions and honest mistakes are outside the amendment, because the person speaking doesn’t know them to be false. So is everything said in proceedings. What’s left is a proven, deliberate lie about one of six subjects.',
+  quote:'To protect freedom of political debate, the following limits apply'},
+ {id:'rest',t:'rows',q:'Two smaller points in the wording. Are you content with each?',rows:[['pub','Speaking to the public about those six subjects counts as part of a legislator’s job'],['same','Everything else stays as it is, including the separate duty of candour and how the offence applies to ministers']]},
+ {id:'trust',t:'one',q:'If legislators leave themselves out of this law, what do you think it would do to the public’s trust in our democracy?',opts:[['harm','Harm it'],['none','Make no difference'],['help','Improve it'],['u','I’m unsure']]},
+ {id:'overall',t:'one',q:'Now you’ve been through all of it: do you support the amendment as it’s drafted?',opts:[['y','Yes'],['c','Yes, with changes'],['u','I’m unsure'],['n','No']],ask:{c:1,u:1,n:1}},
+ {id:'vote',t:'one',q:k.voteq,opts:[['for','For it'],['against','Against it'],['abstain','I’d abstain'],['undecided','Undecided'],['nosay','I’d rather not say']]},
+ {id:'help',t:'multi',q:k.helpq,opts:k.help}
+];}
+var VAL={y:'Yes',u:'Unsure',n:'No'},YUN=[['y','Yes'],['u','Unsure'],['n','No']];
+
+/* ---- the colour of each piece of the amendment ---- */
+function mix(a){a=a.filter(Boolean);if(!a.length)return '';if(a.every(function(v){return v==='y';}))return 'y';if(a.every(function(v){return v==='n';}))return 'n';return 'u';}
+function val(id){var p=id.split('.'),v=A[p[0]];if(v==null)return '';return p[1]?(v[p[1]]||''):v;}
+function stat(q){
+ if(q==='who.both')return mix([val('who.mps'),val('who.peers')]);
+ if(q==='acts')return A.acts?mix(ACTS.map(function(k){return A.acts[k];})):'';
+ return val(q);}
+function paper(cls){var ed=cls.indexOf('edit')>=0;
+ return '<div class="paper '+cls+'">'+AM.map(function(r){return '<p'+(r.s?' class="s"':'')+'>'+r.t.map(function(x){
+  return '<span class="sg" data-q="'+x[0]+'"'+(ed?' role="button" tabindex="0"':'')+'>'+x[1]+'</span>';}).join('')+'</p>';}).join('')+'</div>';}
+function paint(root,hot){
+ [].forEach.call(root.querySelectorAll('.sg'),function(e){var q=e.dataset.q,s=stat(q);
+  e.classList.remove('y','u','n','hot');if(s)e.classList.add(s);
+  if(hot&&(q===hot||q.split('.')[0]===hot))e.classList.add('hot');
+  if(e.hasAttribute('role'))e.setAttribute('aria-label',e.textContent+' ('+({y:'you support this',u:'you are unsure or have conditions',n:'you oppose this'}[s]||'not answered')+')');});}
+var KEY='<div class="key"><span class="y"><i>✓</i>You support it</span><span class="u"><i>?</i>Unsure, or with conditions</span><span class="n"><i>✕</i>You oppose it</span><span class="x"><i>–</i>Not answered</span></div>';
+
+/* ---- shared pieces ---- */
+function londonNow(){var p={};new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/London',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric',hour12:false}).formatToParts(new Date()).forEach(function(x){p[x.type]=+x.value;});return {y:p.year,m:p.month,d:p.day,h:p.hour%24,i:p.minute};}
+function days(){var n=londonNow();return Math.round((Date.UTC(2027,0,19)-Date.UTC(n.y,n.m-1,n.d))/864e5);}
+function strip(){var n=days();return '<div class="strip"><span class="em">Emergency for our democracy</span><span><span class="long">Third Reading in the House of Lords: </span><b><span class="long">Tuesday </span>19 January</b>'+(n>0?', '+n+' day'+(n===1?'':'s')+' left':n===0?', today':'')+'</span></div>';}
+var TABS=[['film','The film'],['amendment','Amendment'],['public','The public'],['say','Your say']];
+function head(v){return strip()+'<header class="head"><a class="logo" href="#home" aria-label="Back to your page"><img src="/_web/brand/logo-nav.png" alt="ExecProsec" width="73" height="40"></a>'+
+ (v==='home'?'':'<nav class="tabs" aria-label="Your briefing">'+TABS.map(function(t){return '<button type="button" data-go="'+t[0]+'"'+(v===t[0]?' aria-current="page"':'')+'>'+t[1]+'</button>';}).join('')+'</nav>')+
+ '<span class="sp"></span><button type="button" class="pv" data-pv="1">Preview<i>: see anyone’s page</i></button>'+(v==='meet'?'':'<button type="button" class="btn sm'+(v==='home'?'':' ln')+'" data-go="meet">Book a meeting</button>')+'</header>';}
+function photo(p){if(!p.p)return '';return p.k==='L'||p.k==='C'?'https://members-api.parliament.uk/api/Members/'+p.p+'/Portrait?cropType=ThreeFour':p.p;}
+function ini(n){return n.replace(/\b(Lord|Baroness|The|Bishop|Archbishop|of|Dr|Mr|Mrs|Ms|Sir|Dame|Rt|Hon|MP|MSP|MS|MLA|OBE|MBE|CBE|Viscount|Earl)\b/g,' ').trim().split(/\s+/).map(function(w){return w[0];}).slice(0,2).join('');}
+function plain(n){return n.replace(/ (MP|MSP|MS|MLA)$/,'').replace(/ (OBE|MBE|CBE)$/,'');}
+function done(v){return SEEN[v]?'<span class="done">'+(v==='say'&&!sent?'Started':'Done')+'</span>':'';}
+
+/* ---- first screen: everything that matters, above the fold ---- */
+function home(){
+ var k=K[P.k],ty=P.k!=='L'?'Thank you for serving the people of '+esc(P.s)+'.':P.y>1?'Thank you for '+P.y+' years of service in Parliament.':'Thank you for choosing public service.';
+ return '<div class="fold">'+head('home')+'<main class="hero"><section class="who"><div class="id"><div class="pic"><img src="'+esc(photo(P))+'" alt="Official portrait of '+esc(P.n)+'" data-ini="'+esc(ini(P.n))+'"></div><div><p class="att">For the attention of</p><h1>'+esc(P.n)+'</h1><ul class="rec">'+
+ P.r.map(function(r){return '<li><b>'+esc(r[0])+'</b><span>'+esc(r[1])+'</span></li>';}).join('')+'</ul></div></div>'+
+ '<p class="ty">'+ty+'</p><h2 class="big">'+k.big+'</h2><p class="sub">The Hillsborough Law will make it a crime to mislead the public seriously. As it stands, it leaves out the UK’s legislators. Including yourselves, in a safe and limited way, is a huge win for the public and for you.</p></section>'+
+ '<section class="tiles" aria-label="Your briefing">'+
+ '<button type="button" class="tile t-film" data-go="film"><span class="art"><img src="/_web/marcus-ball-portrait-2.jpg" alt=""></span>'+done('film')+'<span class="cap"><span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l16 9-16 9z"/></svg></span><strong>Watch the film</strong><span>My case to you, in person. Watch it if you’d like to.</span></span></button>'+
+ '<button type="button" class="tile t-am" data-go="amendment"><span class="art" aria-hidden="true"><i>“Legislators and their functions as public officials</i>3A (1) For the purposes of section 16 (offence of misleading the public), <mark>“public official” also includes a legislator.</mark> … (2) <mark>To protect freedom of political debate, the following limits apply</mark> to who is treated as a public official … (3) … if and only if they do at least one of <mark class="hl">the following six acts</mark> …</span>'+done('amendment')+'<span class="cap"><strong>Read the amendment</strong><span>One paragraph. Six acts. Nothing else.</span></span></button>'+
+ '<button type="button" class="tile t-pub" data-go="public"><svg class="mini" aria-hidden="true"></svg><span class="num"><span data-live="signers">'+fmt(D.signers)+'</span><small>people have signed the petition</small></span>'+done('public')+'<span class="cap"><strong>See how big this is</strong><span>Signed in all 650 constituencies.</span></span></button>'+
+ '<button type="button" class="tile t-say" data-go="say"><span class="bub" aria-hidden="true"><span class="bq">Should legislators be covered, like nurses, police officers and ministers?</span><span class="ba"><span>Yes</span><span>Unsure</span><span>No</span></span></span>'+done('say')+'<span class="cap"><strong>Have your say</strong><span>Private. See the amendment in your own colours.</span></span></button>'+
+ '</section></main><p class="down"><a href="#why" data-down="1">Why this is an emergency, and a huge win ↓</a></p></div>'+
+ '<div class="two" id="why"><section class="emg"><h2>This is an emergency for our democracy</h2><p>This Bill makes it a crime for nurses, police officers, soldiers, civil servants and ministers to mislead the public seriously. If legislators choose to leave themselves out, it would be the greatest act of reputational self-harm in the history of our democracy.</p><p>The total opposite can be achieved instead. You can be included in a way that cannot be abused or weaponised, and which will not result in high levels of police complaints. We’ve already done the hard work for you.</p><p>'+k.next+'</p></section>'+
+ '<section class="win"><h2>'+k.win+'</h2>'+k.winp.map(function(x){return '<p>'+x+'</p>';}).join('')+'</section></div>'+
+ '<section class="heads"><h2>Just imagine the headlines</h2><div class="papers">'+['Parliament makes it a crime to lie to start a war','Parliament makes it a crime to lie to swing a referendum','Parliament makes it a crime to lie about why people died','Parliament makes it a crime to lie about public money'].map(function(x){return '<div class="np"><small>20 January 2027</small><b>'+x+'</b><i></i></div>';}).join('')+'</div>'+
+ '<p class="after">Our documentary film, made by Sozo21, will celebrate your decision as an example for every democracy in the world to follow. We’ll champion it in the press and on social media, and we’ll campaign for it to be recognised with the Nobel Peace Prize, because it makes it a crime to lie to start a war.</p></section>'+foot();}
+function foot(){return '<footer class="foot"><p>Published by Executive Prosecutions (ExecProsec Ltd, registered in England and Wales, 10520032). Not-for-profit, funded entirely by the public.</p><p>Your career details and photograph come from '+({L:'Parliament',C:'Parliament',S:'the Scottish Parliament',W:'the Senedd',N:'the Northern Ireland Assembly'}[P.k])+'’s own public record. If anything is wrong, tell <a href="mailto:mjb@execprosec.com">mjb@execprosec.com</a> and we’ll put it right.</p><p><a href="/terms/">Terms and privacy policy</a></p></footer>';}
+
+/* ---- the film ---- */
+function film(){return head('film')+'<main class="in"><div class="film"><div class="box"><span class="play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3l16 9-16 9z"/></svg></span><b>The film goes here</b><span>Placeholder: nearly finished</span></div><div><h2 class="fh">A message to every legislator in the UK</h2><p class="lead">To every member of the House of Lords, the House of Commons, the Senedd, the Scottish Parliament and the Northern Ireland Assembly. Watch all of it, or go straight to the part you care about.</p><ul class="chap">'+
+ ['What happened at Report stage','A lie, or an opinion?','A chilling effect on free speech','A flood of police complaints','Most politicians don’t lie','Let the voters decide','Only people with executive power','Tuesday 19 January'].map(function(x){return '<li>'+x+'</li>';}).join('')+'</ul><p class="nx"><button type="button" class="btn" data-go="amendment">Read the amendment</button></p></div></div></main>';}
+
+/* ---- the amendment, with the Third Reading argument above it ---- */
+function amend(){
+ var rows=AM.map(function(r,i){var n=NOTES[i];return '<div class="row'+(i===0?' first':'')+(i===AM.length-1?' last':'')+'"><div class="tx'+(r.s?' sub1':'')+'">'+(i?'':'<p class="ins">Schedule 2, page 62, line 37, at end insert—</p>')+r.t.map(function(x){return x[1];}).join('')+'</div><div class="nt">'+(n?'<b>'+n[0]+'</b>'+(n[1]||''):'')+'</div></div>';}).join('');
+ return head('amendment')+'<main class="in"><h2>The amendment</h2><p class="lead">One new paragraph in Schedule 2. It brings the UK’s legislators under the offence of misleading the public, with limits so strict that it can’t be used to frighten, abuse or silence anyone.</p>'+
+ '<section class="third"><div><h3>Can this still be done on 19 January? Yes.</h3><p class="dl">Third Reading: <b>Tuesday 19 January</b><br>Last day to table it: <b>Monday 18 January</b></p></div><ul>'+
+ '<li><b>The House has never decided on this amendment.</b>Amendments at Third Reading are normally for tidying a Bill up, not for reopening an issue that’s already been decided. This one hasn’t been. The first version was tabled at Committee stage and never voted on, and it was never raised at Report.</li>'+
+ '<li><b>What fell at Report was a different amendment.</b>Baroness Jones bravely tabled her own, in her own words, and we thank her for it. It looked nothing like the one below.</li>'+
+ '<li><b>The House sets its own rules, and it has done this before.</b>In the Welfare Reform Bill, an amendment to protect support for disabled children was lost at Report by two votes, 187 to 189. At Third Reading, on 31 January 2012, a new version on the same issue was tabled, debated and agreed, by 246 votes to 230.</li>'+
+ (P.k==='L'?'':'<li><b>Then it’s your turn.</b>'+K[P.k].next+'</li>')+'</ul></section>'+
+ '<div class="am">'+rows+'</div><p class="es"><b>Member’s explanatory statement.</b> This amendment would apply the offence of misleading the public to UK legislators for six specified acts only, where a statement of fact was known to be false in a material respect. Without recorded or documentary evidence of that, the police could not record or investigate a report.</p>'+
+ '<p class="es">Worded by Marcus Ball, 10 December 2026. Page and line numbers are those of HL Bill 70. Any member of the House of Lords may table it. <a href="/amendments-briefing/#objections" target="_blank" rel="noopener">Read our answers to every objection</a></p>'+
+ '<p class="nx"><button type="button" class="btn" data-go="say">Tell us what you think of it</button></p></main>';}
+
+/* ---- the public ---- */
+var RAMP=['#22418f','#4a61a0','#8f8a78','#c0a05a','#ddbc66','#f3dda0'];
+function drawMap(svg,mini){
+ if(!HEX)return;var H=HEX.hexes,cs=Object.keys(H),C=D.constituencies||{},vals=cs.map(function(c){return C[c];}).filter(function(v){return v!=null;}).sort(function(a,b){return a-b;});
+ var br=[.12,.32,.55,.78,.93].map(function(p){return vals[Math.floor(p*(vals.length-1))]||0;});
+ function bin(v){if(v==null)return 0;for(var k=4;k>=0;k--)if(v>=br[k])return k+1;return 0;}
+ var r0=1e9,r1=-1e9,q0=1e9,q1=-1e9;cs.forEach(function(c){var h=H[c];r0=Math.min(r0,h.r);r1=Math.max(r1,h.r);q0=Math.min(q0,h.q);q1=Math.max(q1,h.q);});
+ var s=10,w=Math.sqrt(3)*s,html='',me='';
+ cs.forEach(function(c){var h=H[c],sh=(((h.r%2)+2)%2===1)?w/2:0,x=(h.q-q0)*w+sh+w/2+3,y=(r1-h.r)*1.5*s+s+3,d='M';
+  for(var a=0;a<6;a++){var t=Math.PI/180*(60*a-90);d+=(a?'L':'')+(x+9.4*Math.cos(t)).toFixed(1)+','+(y+9.4*Math.sin(t)).toFixed(1);}
+  var mine=c===P.c&&!mini,e='<path d="'+d+'Z" fill="'+RAMP[bin(C[c])]+'"'+(mini?'':' data-c="'+c+'"')+(mine?' class="me"':'')+'/>';if(mine)me=e;else html+=e;});
+ svg.setAttribute('viewBox','0 0 '+((q1-q0+1.5)*w+6).toFixed(0)+' '+((r1-r0)*1.5*s+2*s+6).toFixed(0));svg.innerHTML=html+me;}
+function pct(a){return Math.round(100*a[0]/a[1]);}
+function pub(){
+ var n=P.c&&D.constituencies?D.constituencies[P.c]:null,k=K[P.k],mine='';
+ if(P.k==='C')mine=n!=null&&n>=10?'<div class="mine"><b>'+fmt(n)+'</b><p>of them live in '+esc(P.s)+', your constituency</p></div>':'';
+ else if(k.nation&&D.nations[k.nation])mine='<div class="mine"><b>'+fmt(D.nations[k.nation])+'</b><p>of them live in '+k.nation+'</p></div>';
+ return head('public')+'<main class="in"><h2>See how big this is</h2><p class="lead">These people want their legislators to live by the same law as everyone else, and they come from every corner of the country.</p>'+
+ '<div class="pub"><section class="card"><div class="tot" data-live="signers">'+fmt(D.signers)+'</div><p class="ts">people have signed the petition to include every legislator, each confirmed by email</p>'+mine+
+ '<div class="mine"><h3>They voted for every party</h3><p class="pl">How often signers agreed with the statements we put to them, by how they voted in 2024:</p>'+Object.keys(PARTY).map(function(i){var x=pct(D.pa[i]);return '<div class="pt"><span>'+PARTY[i]+'</span><span class="bar"><i style="width:'+x+'%"></i></span><strong>'+x+'%</strong></div>';}).join('')+'</div></section>'+
+ '<section class="card"><h3>All 650 constituencies</h3><svg class="map" role="img" aria-label="Map of the 650 UK constituencies, each coloured by how many people signed the petition there"></svg><p class="maptip" id="tip">'+(P.k==='C'&&P.c?'Yours is outlined in white. ':'')+'The brighter the gold, the more people signed.</p></section>'+
+ '<section class="card"><h3>What they told us</h3>'+Object.keys(ST).map(function(i){var x=pct(D.st[i]);return '<div class="st"><q>“'+ST[i]+'”</q><div><span class="bar"><i style="width:'+x+'%"></i></span><strong>'+x+'%</strong></div><p>agree, of '+fmt(D.st[i][1])+' signers who answered</p></div>';}).join('')+'</section></div>'+
+ '<div class="facts"><div class="card"><b>70,000 to 100,000</b><span>emails sent into Parliament and the Cabinet Office on this issue so far, by our estimate</span></div><div class="card"><b>'+(SOC.views/1e6).toFixed(1)+' million</b><span>views of the campaign’s videos and posts</span></div><div class="card"><b>'+fmt(SOC.followers)+'</b><span>people now follow the campaign</span></div><div class="card"><b>National news</b><span>BBC News, Sky News, LBC, The Guardian, The Times, The Independent, GB News, The Sunday Telegraph and the Daily Express have covered our story so far</span></div></div>'+
+ '<h3 class="sh">Legislators who have already spoken up</h3><div class="said">'+SAID.map(function(c){return '<figure><blockquote>“'+c[0]+'”</blockquote><figcaption><img src="https://members-api.parliament.uk/api/Members/'+c[3]+'/Thumbnail" alt="" loading="lazy"><span><b>'+c[1]+'</b>'+c[2]+'</span></figcaption></figure>';}).join('')+'</div>'+
+ '<p class="hon">The figures come from people who signed the petition and answered our questions. They are not a poll of the whole country. The legislators quoted were speaking about holding legislators to the same standard, not about this wording.</p>'+
+ '<p class="nx"><button type="button" class="btn" data-go="say">Have your say</button></p></main>';}
+
+/* ---- your say ---- */
+function say(){
+ if(sent)return head('say')+'<main class="in">'+thanks()+'</main>';
+ if(!agreed)return head('say')+'<main class="in"><section class="consent"><h2>May I ask you about this?</h2><p>I’d like to take you through the amendment one part at a time and hear what you think of each. It takes about five minutes, and you can skip anything. At the end you’ll see the whole amendment in your own colours.</p><ul><li><b>Your answers are private.</b> We will never name you, or tell anyone what you said, unless you tell us we can.</li><li><b>We will publish totals,</b> such as how many legislators support the amendment, and never a total so small that it could point to you.</li><li><b>You stay in control.</b> You can see, change or delete your answers at any time by emailing <a href="mailto:mjb@execprosec.com">mjb@execprosec.com</a>.</li></ul><label class="tick"><input type="checkbox" id="ok"><span>I am '+esc(P.n)+'. I agree that ExecProsec can ask me for my political opinions on this amendment, store my answers, and use them as described here.</span></label><button type="button" class="btn" id="begin" disabled>Start</button><p class="sm2">Working for '+esc(P.n)+'? Please read and watch anything here, but leave these questions for them to answer. <a href="/terms/">Privacy policy</a></p></section></main>';
+ if(step>=Q().length)return head('say')+'<main class="in">'+review()+'</main>';
+ return head('say')+'<main class="say"><section class="chat" aria-label="Questions"><div class="prog"><i id="pg"></i></div><div class="log" id="log" aria-live="polite"></div><div class="ask" id="ask"></div></section><aside class="side" aria-label="The amendment, coloured by your answers">'+KEY+paper('col')+'</aside></main>';}
+var LOG=[];
+function bhtml(h,me){return '<div class="m'+(me?' me':'')+'">'+(me?'':'<img src="/_web/photos/mjb-face.webp" alt="Marcus Ball">')+'<div class="b">'+h+'</div></div>';}
+function tail(){var l=$('log');if(l)requestAnimationFrame(function(){l.scrollTop=l.scrollHeight;});}
+function bub(h,me){LOG.push([h,me]);var l=$('log');if(l){l.insertAdjacentHTML('beforeend',bhtml(h,me));tail();}}
+function optBtns(o,name,sel){return o.map(function(x){return '<button type="button" class="o '+(x[0].length===1?x[0]:'')+'" data-o="'+x[0]+'"'+(name?' data-r="'+name+'"':'')+' aria-pressed="'+(sel===x[0])+'">'+x[1]+'</button>';}).join('');}
+function sideSync(hot){var s=document.querySelector('.side .paper');if(!s)return;paint(s,hot);var h=s.querySelector('.hot');if(h)s.scrollTo({top:Math.max(0,h.offsetTop-s.offsetTop-90),behavior:calm()?'auto':'smooth'});}
+function askStep(quiet){
+ var q=Q()[step];if(!q){draw('say');return;}
+ $('pg').style.width=(100*step/Q().length)+'%';
+ if(!quiet)bub('<p>'+q.q+'</p>');
+ var a=$('ask'),h='';a.className='ask'+(q.t==='rows'?' tall':'');a.onclick=askClick;
+ if(q.t==='yn')h='<div class="opts">'+optBtns(YUN)+'</div>';
+ if(q.t==='one')h='<div class="opts">'+optBtns(q.opts)+'</div>';
+ if(q.t==='multi')h='<div class="opts">'+optBtns(q.opts)+'</div><button type="button" class="btn" id="go">Done</button>';
+ if(q.t==='rows'){var cur=A[q.id]||{};h=(q.all?'<button type="button" class="all" id="ally">Yes to all six</button>':'')+q.rows.map(function(r){return '<div class="rw"><div><b>'+r[1]+'</b>'+(r[2]?'<small>'+r[2]+'</small>':'')+'</div><div class="opts" role="group" aria-label="'+esc(r[1])+'">'+optBtns(YUN,r[0],cur[r[0]])+'</div></div>';}).join('')+'<button type="button" class="btn" id="go"'+(q.rows.every(function(r){return cur[r[0]];})?'':' disabled')+'>Continue</button>';}
+ a.innerHTML=h+'<button type="button" class="lnk" id="skip">Skip this question</button>';
+ sideSync(q.id);tail();}
+function next(){step++;if(step>=Q().length){draw('say');scrollTo(0,0);}else askStep();}
+function follow(q){ /* after a no or an unsure: our answer, then ask again */
+ bub('<p>'+q.help+'</p>'+(q.quote?'<q>“'+q.quote+'”</q>':''));
+ if(q.t!=='yn'){comment(q);return;}
+ var a=$('ask');a.className='ask';a.innerHTML='<p class="aq">Does that change your answer?</p><div class="opts">'+optBtns([['y','Yes, I’d support it'],['u','I’m still unsure'],['n','Still no']])+'</div>';
+ a.onclick=function(e){var o=e.target.closest('[data-o]');if(!o)return;var v=o.dataset.o;bub(esc(o.textContent),1);A[q.id]=v;sideSync(q.id);if(v==='y')next();else comment(q);};tail();}
+function comment(q){
+ bub('<p>'+(q.id==='overall'?'What would need to change for you to support it?':'What would you change? I’ll read every word.')+'</p>');
+ var a=$('ask');a.className='ask';a.innerHTML='<label class="sr" for="cm">Your comment</label><textarea id="cm" rows="2" maxlength="1500" placeholder="In your own words, if you’d like to"></textarea><div class="two-b"><button type="button" class="btn ln" id="cskip">Carry on</button><button type="button" class="btn" id="csend">Send</button></div>';
+ a.onclick=function(e){if(e.target.id!=='cskip'&&e.target.id!=='csend')return;var v=$('cm').value.trim();if(e.target.id==='csend'&&v){NOTE[q.id]=v;bub(esc(v),1);}next();};tail();}
+function askClick(e){
+ var q=Q()[step],a=$('ask'),b=e.target.closest('button');if(!b||!q)return;
+ if(b.id==='skip'){delete A[q.id];bub('Skip',1);sideSync();next();return;}
+ if(q.t==='yn'&&b.dataset.o){var v=b.dataset.o;A[q.id]=v;if(!A0[q.id])A0[q.id]=v;bub(q.say?q.say[v]:VAL[v],1);sideSync(q.id);
+  if(q.ack){bub('<p>'+q.ack[v]+'</p>');next();}else if(v==='y')next();else follow(q);return;}
+ if(q.t==='one'&&b.dataset.o){var w=b.dataset.o;A[q.id]=w;bub(esc(b.textContent),1);if(q.ask&&q.ask[w])comment(q);else next();return;}
+ if(q.t==='multi'&&b.dataset.o){b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true');return;}
+ if(b.id==='ally'){A[q.id]={};q.rows.forEach(function(r){A[q.id][r[0]]='y';});askStep(true);return;}
+ if(q.t==='rows'&&b.dataset.r){var c=A[q.id]=A[q.id]||{};c[b.dataset.r]=b.dataset.o;[].forEach.call(a.querySelectorAll('[data-r="'+b.dataset.r+'"]'),function(x){x.setAttribute('aria-pressed',x===b);});$('go').disabled=!q.rows.every(function(r){return c[r[0]];});sideSync(q.id);return;}
+ if(b.id!=='go')return;
+ if(q.t==='multi'){var on=[].slice.call(a.querySelectorAll('[aria-pressed=true]'));A[q.id]=on.map(function(x){return x.dataset.o;});bub(on.length?on.map(function(x){return esc(x.textContent);}).join('<br>'):'None of these for now',1);next();return;}
+ var cc=A[q.id];if(!A0[q.id])A0[q.id]=JSON.parse(JSON.stringify(cc));
+ var g={y:[],u:[],n:[]};q.rows.forEach(function(r){g[cc[r[0]]].push(r[1]);});
+ var all=g.y.length===q.rows.length;
+ bub(all?'Yes to '+{2:'both',3:'all three',6:'all six'}[q.rows.length]:['y','u','n'].filter(function(z){return g[z].length;}).map(function(z){return '<small>'+VAL[z]+'</small>'+esc(g[z].join('; '));}).join(''),1);
+ if(all)next();else if(q.help)follow(q);else comment(q);}
+function review(){
+ var o=A.overall,line={y:'You support it as it’s drafted.',c:'You support it, with changes.',u:'You’re unsure about it as it’s drafted.',n:'You don’t support it as it’s drafted.'}[o]||'';
+ return '<div class="rev"><aside><h2>The amendment, in your colours</h2><p>'+line+' Tap any part of it to change your answer.</p>'+KEY+
+ ((o==='y'||o==='c')?'<label class="tick"><input type="checkbox" id="nm"><span>You can say publicly that I support the amendment. <small>Leave this empty and your name stays private.</small></span></label>':'')+
+ '<button type="button" class="btn" id="send">This is right. Send my answers</button></aside>'+paper('col edit')+'</div>';}
+function thanks(){return '<div class="ty2"><h2>Thank you, '+esc(plain(P.n))+'</h2><p>You’ve told us exactly where you stand on every part of it, and what would make it better. I’d love to talk it through with you.</p><div><button type="button" class="btn" data-go="meet">Book a meeting</button><button type="button" class="btn ln" data-go="home">Back to your page</button></div><p class="po">Preview only: nothing you tapped has been saved or sent.</p></div>';}
+function pop(q){
+ var root=q.split('.')[0],st=Q().filter(function(x){return x.id===root;})[0];if(!st)return;
+ var rows=st.t==='rows'?st.rows.filter(function(r){return q==='acts'||(q==='who.both'?r[0]!=='dev':q.split('.')[1]===r[0]);}):[[null,st.short]];
+ var d=document.createElement('div');d.className='pop';d.innerHTML='<div role="dialog" aria-modal="true" aria-label="Change your answer"><h3>Change your answer</h3>'+rows.map(function(r){var v=r[0]?val(root+'.'+r[0]):val(root);return '<div class="rw"><div><b>'+r[1]+'</b>'+(r[2]?'<small>'+r[2]+'</small>':'')+'</div><div class="opts">'+optBtns(YUN,r[0]||'_',v)+'</div></div>';}).join('')+'<button type="button" class="btn" data-x="1">Done</button></div>';
+ d.onclick=function(e){if(e.target===d||e.target.dataset.x){d.remove();return;}var b=e.target.closest('[data-r]');if(!b)return;if(b.dataset.r==='_')A[root]=b.dataset.o;else{A[root]=A[root]||{};A[root][b.dataset.r]=b.dataset.o;}
+  [].forEach.call(d.querySelectorAll('[data-r="'+b.dataset.r+'"]'),function(x){x.setAttribute('aria-pressed',x===b);});var p=document.querySelector('.rev .paper');if(p)paint(p);};
+ document.body.appendChild(d);d.querySelector('button').focus();}
+
+/* ---- book a meeting: any day up to 18 January, 7am to 10pm, except Christmas Day ---- */
+var BLOCK=[['2026-12-21','17:45','18:45']],MT={how:'in'};
+var MON=['January','February','March','April','May','June','July','August','September','October','November','December'],DOW=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+function iso(d){return d.toISOString().slice(0,10);}
+function mins(t){return +t.slice(0,2)*60+ +t.slice(3);}
+function t12(m){var h=Math.floor(m/60),i=m%60;return ((h+11)%12+1)+(i?':'+('0'+i).slice(-2):'')+(h<12?'am':'pm');}
+function free(day){
+ if(day==='2026-12-25'||day>LAST)return [];var n=londonNow(),td=n.y+'-'+('0'+n.m).slice(-2)+'-'+('0'+n.d).slice(-2);if(day<td)return [];
+ var out=[];for(var m=420;m<1320;m+=30){if(day===td&&m<n.h*60+n.i+120)continue;if(BLOCK.some(function(b){return b[0]===day&&m<mins(b[2])&&m+30>mins(b[1]);}))continue;out.push(m);}return out;}
+function long(day){var d=new Date(day+'T12:00:00Z');return DOW[d.getUTCDay()]+' '+d.getUTCDate()+' '+MON[d.getUTCMonth()];}
+function meet(){
+ if(MT.ok)return head('meet')+'<main class="in"><div class="ty2"><h2>'+long(MT.day)+', '+t12(MT.t)+'</h2><p>'+({'in':'Marcus will meet you in person.',ph:'Marcus will call you.',vi:'We’ll send you a video link.'}[MT.how])+' A confirmation with a calendar invitation will come to your email.</p><div><button type="button" class="btn" data-go="home">Back to your page</button><button type="button" class="btn ln" id="again">Choose another time</button></div><p class="po">Preview only: no meeting has been booked.</p></div></main>';
+ return head('meet')+'<main class="in"><h2>Book a meeting with Marcus</h2><p class="lead">In person, by phone or by video. Any day up to the vote, from 7am to 10pm.</p><div class="meet"><section class="wh"><h3>Choose a day and time</h3><div id="cal"></div><div id="times"></div></section><section class="wh" id="form"></section></div></main>';}
+function cal(){
+ var h='<div class="cal">'+['Mon','Tue','Wed','Thu','Fri','Sat','Sun'].map(function(x){return '<span>'+x+'</span>';}).join(''),n=londonNow(),d=new Date(Date.UTC(n.y,n.m-1,n.d));d.setUTCDate(d.getUTCDate()-((d.getUTCDay()+6)%7));
+ for(;iso(d)<='2027-01-24';d.setUTCDate(d.getUTCDate()+1)){var i=iso(d),f=free(i).length,v=i===VOTE;h+='<button type="button" class="day'+(v?' vote':'')+'" data-d="'+i+'"'+(f?'':' disabled')+' aria-pressed="'+(MT.day===i)+'" aria-label="'+long(i)+(v?', Third Reading':'')+'">'+d.getUTCDate()+'<small>'+(v?'Vote':MON[d.getUTCMonth()].slice(0,3))+'</small></button>';}
+ $('cal').innerHTML=h+'</div>';
+ var t='';if(MT.day){var fr=free(MT.day);[['Morning',0,720],['Afternoon',720,1020],['Evening',1020,1440]].forEach(function(g){var x=fr.filter(function(m){return m>=g[1]&&m<g[2];});if(x.length)t+='<div class="tg"><b>'+g[0]+'</b><div>'+x.map(function(m){return '<button type="button" class="tm" data-t="'+m+'" aria-pressed="'+(MT.t===m)+'">'+t12(m)+'</button>';}).join('')+'</div></div>';});}
+ $('times').innerHTML=t||'<p class="tn">Choose a day to see the times. Each meeting is half an hour, UK time.</p>';}
+function form(){
+ $('form').innerHTML='<h3>Your details</h3>'+(MT.day&&MT.t!=null?'<p class="sum"><b>'+long(MT.day)+'</b>, '+t12(MT.t)+' to '+t12(MT.t+30)+'</p>':'')+'<div class="how" role="group" aria-label="How to meet">'+[['in','In person'],['ph','Phone'],['vi','Video']].map(function(x){return '<button type="button" class="o" data-h="'+x[0]+'" aria-pressed="'+(MT.how===x[0])+'">'+x[1]+'</button>';}).join('')+'</div>'+
+ '<label class="fld">Name<input id="f-n" autocomplete="name" value="'+esc(MT.n==null?plain(P.n):MT.n)+'"></label><label class="fld">Email<input id="f-e" type="email" autocomplete="email" value="'+esc(MT.e||'')+'"></label>'+
+ '<label class="fld">Phone'+(MT.how==='ph'?'':' <em>(optional)</em>')+'<input id="f-p" type="tel" autocomplete="tel" value="'+esc(MT.p||'')+'"></label>'+
+ (MT.how==='in'?'<label class="fld">Where would you like to meet?<input id="f-w" value="'+esc(MT.w||'')+'" placeholder="'+esc(K[P.k].where)+'"></label>':'')+
+ '<label class="fld">Anything you’d like to talk about <em>(optional)</em><textarea id="f-m" rows="2">'+esc(MT.m||'')+'</textarea></label><p class="err" id="err" role="alert" hidden></p><button type="button" class="btn wide" id="book">Book this meeting</button>';}
+function keep(){[['n','f-n'],['e','f-e'],['p','f-p'],['w','f-w'],['m','f-m']].forEach(function(x){if($(x[1]))MT[x[0]]=$(x[1]).value;});}
+function book(){keep();
+ var w=!MT.day||MT.t==null?'Please choose a day and a time.':!MT.n.trim()?'Please tell us your name.':!/^[^@\s]+@[^@\s]+\.[a-z]{2,}$/i.test(MT.e)?'Please check your email address.':MT.how==='ph'&&MT.p.replace(/\D/g,'').length<9?'Please give a phone number for the call.':'';
+ if(w){$('err').textContent=w;$('err').hidden=false;}else{MT.ok=1;draw('meet');scrollTo(0,0);}}
+
+/* ---- preview chooser: for Marcus only, never on the real pages ---- */
+function norm(s){return s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');}
+function chooser(){
+ if(!ALL.length){get('names.json').then(function(a){ALL=a.map(function(x){return {i:x[0],n:x[1],k:x[2],s:x[3]};});chooser();});return;}
+ var d=document.createElement('div');d.className='pop pick';d.innerHTML='<div role="dialog" aria-modal="true" aria-label="Choose a legislator"><h3>See anyone’s page</h3><p>All '+fmt(ALL.length)+' UK legislators are in here. Type a name or a constituency.</p><input id="pq" type="search" placeholder="Lord Black, Liverpool, Holyrood" aria-label="Name or constituency"><ul id="pl"></ul></div>';
+ var LAB={L:'House of Lords',C:'MP',S:'MSP',W:'Senedd',N:'NI Assembly'},EX={L:'house of lords',C:'mp commons',S:'holyrood scottish parliament',N:'stormont northern ireland assembly',W:'senedd wales cardiff'},SAM=['Lord Black of Brentwood','Baroness Fox of Buckley','The Lord Bishop of Durham','Ian Byrne MP','Angela Constance MSP','Rhun ap Iorwerth MS','Naomi Long MLA'];
+ function list(){var t=norm(d.querySelector('input').value).trim(),r=t.length<2?SAM.map(function(n){return ALL.filter(function(p){return p.n.indexOf(n)>=0;})[0];}).filter(Boolean):ALL.filter(function(p){return norm(p.n+' '+p.s+' '+EX[p.k]).indexOf(t)>=0;}).slice(0,60);
+  d.querySelector('ul').innerHTML=r.map(function(p){return '<li><button type="button" data-i="'+p.i+'">'+esc(p.n)+'<span>'+(p.s?esc(p.s)+', ':'')+LAB[p.k]+'</span></button></li>';}).join('')||'<li class="no">No one by that name.</li>';}
+ d.oninput=list;d.onclick=function(e){if(e.target===d){d.remove();return;}var b=e.target.closest('[data-i]');if(b){d.remove();location.href='?p='+b.dataset.i;}};
+ document.body.appendChild(d);list();d.querySelector('input').focus();}
+
+/* ---- drawing and moving about ---- */
+var V={home:home,film:film,amendment:amend,public:pub,say:say,meet:meet},now='home';
+function draw(v){
+ now=V[v]?v:'home';var r=$('app');r.className=now==='home'?'':'view'+(now==='say'&&agreed&&!sent&&step<Q().length?' fix':'');r.innerHTML=V[now]();
+ if(now==='film'||now==='amendment'||now==='public')SEEN[now]=1;
+ [].forEach.call(r.querySelectorAll('.pic img'),function(i){i.onerror=function(){var b=document.createElement('span');b.textContent=i.dataset.ini;i.replaceWith(b);};});
+ [].forEach.call(r.querySelectorAll('svg.mini'),function(s){drawMap(s,1);});[].forEach.call(r.querySelectorAll('svg.map'),function(s){drawMap(s);});
+ if(now==='say'&&agreed&&!sent){SEEN.say=1;if(step<Q().length){$('log').innerHTML=LOG.map(function(x){return bhtml(x[0],x[1]);}).join('');askStep(LOG.length>0);}else paint(r.querySelector('.paper'));}
+ if(now==='meet'&&!MT.ok){cal();form();}
+ document.title=(now==='home'?'':{film:'The film',amendment:'The amendment',public:'The public',say:'Your say',meet:'Book a meeting'}[now]+' | ')+P.n+' | ExecProsec';}
+function go(v){if(location.hash==='#'+v){draw(v);scrollTo(0,0);}else location.hash=v;}
+addEventListener('hashchange',function(){if(!P)return;draw(location.hash.slice(1)||'home');scrollTo(0,0);});
+document.addEventListener('click',function(e){
+ var t=e.target,g=t.closest('[data-go]');if(g){go(g.dataset.go);return;}
+ if(t.closest('[data-pv]')){chooser();return;}
+ if(t.closest('[data-down]')){e.preventDefault();$('why').scrollIntoView({behavior:calm()?'auto':'smooth'});return;}
+ if(t.id==='ok'){$('begin').disabled=!t.checked;return;}
+ if(t.id==='begin'){agreed=true;LOG=[];bub('<p>Thank you. I’m Marcus Ball. I worded this amendment, and I want to get it right with you.</p>');bub('<p>'+Q()[0].q+'</p>');draw('say');scrollTo(0,0);return;}
+ if(t.id==='send'){sent=true;draw('say');scrollTo(0,0);return;}
+ var s=t.closest('.edit .sg');if(s){pop(s.dataset.q);return;}
+ var c=t.closest('.map path');if(c&&c.dataset.c){tip(c.dataset.c);return;}
+ if(now!=='meet')return;
+ var d=t.closest('[data-d]'),m=t.closest('[data-t]'),h=t.closest('[data-h]');
+ if(d){keep();MT.day=d.dataset.d;MT.t=null;cal();form();}else if(m){keep();MT.t=+m.dataset.t;cal();form();}else if(h){keep();MT.how=h.dataset.h;form();}
+ else if(t.id==='book')book();else if(t.id==='again'){MT.ok=0;draw('meet');}
+});
+document.addEventListener('keydown',function(e){if(e.key==='Escape'){var p=document.querySelector('.pop');if(p)p.remove();}if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('.edit .sg')){e.preventDefault();pop(e.target.dataset.q);}});
+document.addEventListener('mouseover',function(e){var c=e.target.closest&&e.target.closest('.map path');if(c&&c.dataset.c)tip(c.dataset.c);});
+function tip(c){var v=D.constituencies&&D.constituencies[c];$('tip').textContent=HEX.hexes[c].n+': '+(v==null?'fewer than 10':fmt(v))+' signed';}
+
+/* ---- start ---- */
+function j(u){return fetch(u,{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json();});}
+function again(){if(!P)return;if(now==='home'){[].forEach.call(document.querySelectorAll('[data-live=signers]'),function(e){e.textContent=fmt(D.signers);});[].forEach.call(document.querySelectorAll('svg.mini'),function(s){drawMap(s,1);});}else if(now==='public'){var y=scrollY;draw('public');scrollTo(0,y);}}
+function live(){
+ j(API+'petition/insights').then(function(d){if(!d||!d.ok)return;D.signers=d.signers;D.nations=d.nations;D.constituencies=d.constituencies;
+  Object.keys(ST).forEach(function(i){var s=d.statements[i];if(s)D.st[i]=[(s.counts[0]||0)+(s.counts[1]||0),s.answered];});
+  Object.keys(PARTY).forEach(function(i){var p=d.parties[i];if(p&&p.answers)D.pa[i]=[p.agree,p.answers];});again();}).catch(function(){});
+ j(API+'social/summary').then(function(s){if(s&&s.posts){SOC.views=s.posts.views;SOC.followers=s.followers.now;again();}}).catch(function(){});}
+function get(u){return fetch(u).then(function(r){if(!r.ok)throw 0;return r.json();});}
+var ID=(location.search.match(/[?&]p=([a-z]\d+)/)||[])[1]||'l4171';
+get('people/'+('0'+ID.slice(1)).slice(-2)+'.json').then(function(a){P=a.filter(function(p){return p.i===ID;})[0];if(!P)throw 0;draw(location.hash.slice(1)||'home');
+ get('/_web/data/uk-constituencies-hex.json').then(function(h){HEX=h;again();}).catch(function(){});live();
+}).catch(function(){$('app').innerHTML='<p class="ld">This page could not open. Please refresh it.</p>';});
+})();
+</script>
+</body>
+</html>
