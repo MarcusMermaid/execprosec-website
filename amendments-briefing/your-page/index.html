@@ -9,6 +9,9 @@
 <link rel="icon" href="/_web/brand/favicon.ico">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://members-api.parliament.uk">
+<script>/* their photo starts loading before anything else on the page */
+(function(){var m=/[?&]p=([a-z])(\d+)/.exec(location.search)||[0,'l','4171'];if(m[1]==='l'||m[1]==='c')window.PH=['/Thumbnail','/Portrait?cropType=ThreeFour'].map(function(u){var i=new Image();i.fetchPriority='high';i.src='https://members-api.parliament.uk/api/Members/'+m[2]+u;return i;});})();</script>
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{--navy:#041440;--deep:#020b28;--navy2:#10266b;--gold:#ddbc66;--gold2:#ebd294;--red:#d64045;--paper:#fcfaf4;--ink:#17203f;--mute:#5b6480;
@@ -40,7 +43,7 @@ h1,h2{font-family:var(--serif);font-weight:400;line-height:1.1;text-wrap:balance
 .cover .pv{position:absolute;top:14px;right:14px}
 .cover main{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:48px 24px 20px}
 .pic{display:grid;place-items:center;width:min(57vw,252px);aspect-ratio:3/4;border-radius:18px;overflow:hidden;background:var(--navy2);font:400 72px/1 var(--serif);color:var(--gold);box-shadow:0 0 0 2px var(--gold),0 30px 70px rgba(0,0,0,.45)}
-.pic img{width:100%;height:100%;object-fit:cover;object-position:50% 12%;display:block}
+.pic{position:relative}.pic em{font-style:normal}.pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 12%;display:block;opacity:0;transition:opacity .45s}.pic .in{opacity:1}.pic .lo{transition-duration:.2s;filter:blur(7px);transform:scale(1.08)}
 .cover .att{margin-top:30px;color:var(--gold);font-size:19px}
 .cover h1{font-size:clamp(36px,5.4vw,62px);margin-top:6px;max-width:13em}
 .cover .b1{width:min(100%,300px);margin-top:34px}
@@ -76,25 +79,26 @@ h1,h2{font-family:var(--serif);font-weight:400;line-height:1.1;text-wrap:balance
 .row2{display:grid;grid-template-columns:1fr 2fr;gap:10px;margin-top:12px}
 textarea,.fld input{width:100%;border:0;border-radius:14px;background:#fff;color:var(--ink);padding:15px 17px;font-size:19px;line-height:1.4;resize:none;display:block}
 textarea::placeholder,input::placeholder{color:#6d7489}
-.me{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:11px;align-items:end;justify-items:end;animation:up .34s var(--ease) both!important}
-.me p{background:var(--gold);color:var(--navy);font-weight:600;font-size:21px;line-height:1.35;border-radius:20px 20px 5px 20px;padding:13px 19px;overflow-wrap:anywhere}
-.av{width:44px;height:44px;border-radius:50%;overflow:hidden;background:var(--navy2);display:grid;place-items:center;font:400 18px/1 var(--serif);color:var(--gold)}
-.av img{width:100%;height:100%;object-fit:cover;object-position:50% 10%}
+.said .dock button:not(.ok),.said .ask{opacity:.3;transition:opacity .25s}.dock .ok,.el .ok{background:linear-gradient(180deg,#f2dc9f,#ddbc66 52%,#cfa850)!important;color:var(--navy)!important;opacity:1!important;box-shadow:0 0 0 3px rgba(255,240,200,.35),0 12px 40px rgba(221,188,102,.5)!important}.dock .ok:after{content:' ✓'}.said .dock{pointer-events:none}
 
 /* one number */
 .num{text-align:center}
 .num b{display:block;font:400 clamp(62px,17.5vw,128px)/1.04 var(--serif);padding:0 .04em;background:var(--foil);background-size:260% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 10px 34px rgba(221,188,102,.3));animation:foil 6s ease-in-out 2;font-variant-numeric:tabular-nums;letter-spacing:-.01em}
+.num b i{font-style:normal;display:inline-block;text-align:center;width:.575em}.num b i:last-child,.num b i{margin:0 -.004em}
 .num[data-num=views] b{font-size:clamp(52px,14.6vw,112px)}
-.num.two b{font-size:clamp(56px,15vw,104px)}
+.num.two b{font-size:clamp(50px,14vw,84px);text-wrap:balance}
 .num em{display:block;font-style:normal;font-weight:600;font-size:24px;min-height:34px;margin-top:8px}
 .num p{font-size:23px;line-height:1.35;color:#fff;max-width:16em;margin:8px auto 0;text-wrap:balance}
-.num.two p{margin-top:20px}
-.map{display:block;width:100%;height:min(52svh,560px)}
+.num.two p{margin-top:12px;max-width:24em;font-size:21px}
+.map{display:block;width:100%;height:min(47svh,540px);overflow:visible}
 .map path{animation:lit .5s ease-out calc(.75s + var(--y)*1s) both}@keyframes lit{from{fill:#0f2566}}
+.map .lit{stroke:#fff3c4;stroke-width:1.5}.map .fl path,.map .fl circle{transform-box:view-box;animation:none}.map .fl path{fill:#fff;animation:fl 1.15s cubic-bezier(.2,.8,.3,1) both!important}.map .bigf path{animation-name:flb!important}.map .fl circle{fill:none;stroke:#ffe9a8;stroke-width:2.5;animation:rip 1.3s cubic-bezier(.15,.7,.3,1) both!important}
+@keyframes fl{0%{transform:scale(.8);opacity:1}18%{transform:scale(3);opacity:1}100%{transform:scale(1);opacity:0;fill:#f4d27c}}@keyframes flb{0%{transform:scale(.8);opacity:1}18%{transform:scale(3.5);opacity:1}100%{transform:scale(1);opacity:0;fill:#f4d27c}}@keyframes rip{from{transform:scale(.6);opacity:1}to{transform:scale(5.4);opacity:0;stroke-width:.5}}
+.tick{text-align:center;font-size:20px;font-weight:600;min-height:58px;margin-top:12px;line-height:1.3}.tick b{font:400 31px/1 var(--serif);color:var(--gold2);display:inline-block;min-width:1.2em;margin-right:2px}.tick span{display:block;font-weight:400;font-size:17px;color:var(--t2)}
 .map .me{stroke:#fff;stroke-width:4;paint-order:stroke;animation:lit .5s ease-out .6s both;display:inline}
 .grow svg{width:100%;display:block;overflow:visible}
 .grow .ln{fill:none;stroke:var(--gold);stroke-width:5;stroke-linejoin:round;stroke-linecap:round;stroke-dasharray:1;animation:draw 1.7s ease-in-out .9s both}@keyframes draw{from{stroke-dashoffset:1}}
-.grow .ar{fill:rgba(221,188,102,.14);animation:fd .8s ease-out 2.2s both}.grow circle{fill:#fff;stroke:var(--gold);stroke-width:4;animation:fd .3s 2.4s both}@keyframes fd{from{opacity:0}}
+.grow .ar{fill:rgba(221,188,102,.14);animation:fd .8s ease-out 2.2s both}.grow .dot{fill:#fff;stroke:var(--gold);stroke-width:4;animation:fd .3s 2.4s both}.grow .rip{fill:none;stroke:var(--gold2);stroke-width:2.5;animation:rip2 2.4s ease-out 2.6s infinite backwards}.grow .r2{animation-delay:3.8s}@keyframes rip2{from{transform:scale(.8);opacity:.95}to{transform:scale(5);opacity:0}}@keyframes fd{from{opacity:0}}
 .grow text{font:400 42px var(--serif);fill:#fff;animation:fd .4s 2.4s both}
 .grow figcaption{color:var(--t2);font-size:17px;text-align:center;margin-top:10px}
 
@@ -125,9 +129,11 @@ textarea::placeholder,input::placeholder{color:#6d7489}
 .wait .dock>:not(.lnk){display:none}.beat:not(.wait) [data-skipclip]{display:none}
 
 /* the amendment's own words */
-.stat{background:var(--glass);box-shadow:var(--edge);border-radius:16px;padding:16px 20px 18px;text-align:center}
-.stat>b{display:block;margin-bottom:8px;font:400 clamp(60px,17vw,92px)/1 var(--serif);background:var(--foil);background-size:260% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:foil 6s ease-in-out 2}
-.stat q{font-size:18px;line-height:1.4;display:block;quotes:'“' '”'}.stat p{font-size:16px;color:var(--t2);margin-top:8px}
+.stat{text-align:center}.stat q{display:block;font:400 clamp(27px,7.2vw,42px)/1.2 var(--serif);quotes:'“' '”';text-wrap:balance;color:#fff}
+.pc{margin-top:16px;font:400 clamp(34px,9vw,52px)/1 var(--serif);background:var(--foil);background-size:260% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:foil 6s ease-in-out 2;filter:drop-shadow(0 8px 26px rgba(221,188,102,.3))}.pc b{font-weight:400;font-size:1.9em;margin-right:.06em}
+.stat small{display:block;margin-top:12px;font-size:16px;color:var(--t2)}
+/* a line of gold drawn under the words as they are read */
+.ul{text-decoration:none;background:linear-gradient(90deg,#e8c469,#c8952f) 0 96%/100% .13em no-repeat;padding-bottom:.08em;animation:under 2.4s cubic-bezier(.45,.05,.4,1) calc(var(--d,0s) + 2.1s) both}@keyframes under{from{background-size:0 .13em}}
 
 /* ---- version 3: the same calm page, made beautiful ---- */
 #app{position:relative;z-index:1}#dust{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
@@ -146,7 +152,7 @@ body:after{width:90vmax;height:90vmax;left:50%;bottom:-66vmax;margin-left:-45vma
 /* things that arrive one after another */
 .who li,.risk li,.cov li,.sums li,.votes>div{animation:up .45s var(--ease) calc(var(--d,.8s) + .13s*var(--i)) both}
 .tiles li{animation:up .45s var(--ease) calc(var(--d,.8s) + .3s + .1s*var(--i)) both,bob 5.5s ease-in-out calc(var(--d,.8s) + 1.2s + .37s*var(--i)) infinite}
-.now .a,.now .dock,.now .who li,.now .who i,.now .risk li,.now .cov li,.now .sums li,.now .votes>div,.now .left,.now .map path,.now .grow *,.now mark{animation:none!important}
+.now .a,.now .dock,.now .who li,.now .who i,.now .risk li,.now .cov li,.now .sums li,.now .votes>div,.now .left,.now .map>path,.now .grow .ar,.now .grow .ln,.now .grow .dot,.now .grow text,.now mark{animation:none!important}
 .now .tiles li{animation:bob 5.5s ease-in-out calc(.37s*var(--i)) infinite!important}
 
 .amb{position:absolute;inset:0;background-size:cover;background-position:50% 20%;filter:blur(70px) saturate(1.2);opacity:.34;transform:scale(1.25);z-index:-1;-webkit-mask-image:radial-gradient(70% 60% at 50% 40%,#000,transparent);mask-image:radial-gradient(70% 60% at 50% 40%,#000,transparent)}
@@ -155,20 +161,20 @@ body:after{width:90vmax;height:90vmax;left:50%;bottom:-66vmax;margin-left:-45vma
 /* who the offence covers */
 .who{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
 .who li{position:relative;display:grid;justify-items:center;align-content:center;gap:7px;text-align:center;min-height:100px;padding:13px 6px 11px;border-radius:16px;background:var(--glass);box-shadow:var(--edge);transition:opacity .5s}
-.who svg,.left svg,.risk svg{width:36px;height:36px;fill:none;stroke:var(--gold2);stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.who img,.left img,.risk img{display:block;width:74px;height:74px;filter:drop-shadow(0 7px 14px rgba(0,4,24,.5))}.risk img{width:84px;height:84px}
 .who b{font-weight:600;font-size:15.5px;line-height:1.2;text-wrap:balance}
 .who i{position:absolute;top:7px;right:7px;width:21px;height:21px;border-radius:50%;background:#2b9a6c;display:grid;place-items:center;font:700 12px/1 var(--sans);animation:tick .4s cubic-bezier(.3,1.7,.5,1) calc(var(--d,.8s) + .25s + .13s*var(--i)) both}@keyframes tick{from{transform:scale(0)}}
-.who.dim{gap:7px}.who.dim li{min-height:0;padding:9px 6px 8px;opacity:.5;animation:none}.who.dim svg{width:25px;height:25px}.who.dim b{font-size:14px;font-weight:500}.who.dim i{width:17px;height:17px;font-size:10px;animation:none;top:5px;right:5px}
+.who.dim{gap:7px}.who.dim li{min-height:0;padding:9px 6px 8px;opacity:.5;animation:none}.who.dim img{width:44px;height:44px}.who.dim b{font-size:14px;font-weight:500}.who.dim i{width:17px;height:17px;font-size:10px;animation:none;top:5px;right:5px}
 .left{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center;margin-top:13px;padding:17px 20px;border-radius:18px;background:linear-gradient(155deg,#c9363d,#8e1f2c);box-shadow:inset 0 1px 0 rgba(255,255,255,.3),0 16px 44px rgba(214,64,69,.38);animation:up .6s var(--ease) calc(var(--d,.8s) + .5s) both}
-.left svg{width:46px;height:46px;stroke:#fff}.left p{font-size:16px;line-height:1.35;color:rgba(255,255,255,.9)}.left b{display:block;font-size:19px;line-height:1.25;color:#fff;margin-bottom:3px}
+.left img{width:76px;height:76px}.left p{font-size:16px;line-height:1.35;color:rgba(255,255,255,.9)}.left b{display:block;font-size:19px;line-height:1.25;color:#fff;margin-bottom:3px}
 
 /* a number with the logos of the platforms dancing slowly round it */
 .orb{position:relative;display:grid;place-items:center;min-height:min(60svh,400px)}
 .ring{position:absolute;inset:0;pointer-events:none}.ring li{position:absolute;left:50%;top:50%;width:42px;height:42px;margin:-21px 0 0 -21px;border-radius:50%;display:grid;place-items:center;box-shadow:0 8px 22px rgba(0,4,24,.5);will-change:transform}
 .ring svg{width:22px;height:22px;display:block;overflow:visible}
 .ring .ig{background:radial-gradient(circle at 30% 107%,#fdf497 0%,#fdf497 5%,#fd5949 45%,#d6249f 60%,#285aeb 90%)}.ring .fb{background:#1877f2}.ring .yt{background:#f00}.ring .x,.ring .tt,.ring .th{background:#000;box-shadow:0 0 0 1px rgba(255,255,255,.3),0 8px 22px rgba(0,4,24,.5)}
-.orb .num p{max-width:11.2em}.orb .num.two p{max-width:14.5em;font-size:19px;margin-top:14px}
-.post li{border-radius:9px;width:44px;height:33px;margin:-16px 0 0 -22px;background:#fff}.post svg{width:28px;height:28px;fill:none;stroke:#1c3a86;stroke-width:1.6}
+.orb .num p{max-width:11.2em}.pal{margin:18px auto 0;width:min(100%,640px,66svh)}.pal img{display:block;width:100%;height:auto;filter:drop-shadow(0 0 44px rgba(235,200,120,.34))}
+.storm{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:3;animation:fd .4s both}
 .num.sm{display:grid;grid-template-columns:auto minmax(0,auto);gap:16px;align-items:center;justify-content:center;text-align:left}.num.sm b{font-size:clamp(68px,17vw,96px)}.num.sm p{margin:0;font-size:20px;max-width:11.5em;text-wrap:pretty}
 
 /* the two press collages */
@@ -238,6 +244,7 @@ mark{color:inherit;background:linear-gradient(transparent 58%,#f6dc93 58%,#f6dc9
 .tg{margin-bottom:16px}.tg b{display:block;font-weight:600;margin-bottom:8px}.tg>div{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
 .tm{border:0;border-radius:10px;background:rgba(255,255,255,.12);font-weight:600;font-size:17px;min-height:48px;padding:0 2px}
 .fld{display:block;font-weight:600;margin-top:14px}.fld input{margin-top:6px}
+.okq{display:grid;grid-template-columns:30px 1fr;gap:12px;align-items:start;font-size:17px;line-height:1.4;margin:14px 2px 0;cursor:pointer}.okq input{width:28px;height:28px;margin:0;accent-color:#ddbc66}
 .sum{font:400 27px/1.2 var(--serif);color:var(--gold)}.err{background:var(--red);border-radius:10px;padding:10px 14px;margin-top:14px;font-weight:600}
 .fin{align-items:center;text-align:center;padding-bottom:40px}.fin>:last-child{margin-bottom:auto}
 .fin .pic{width:min(42vw,190px)}.fin h1{font-size:clamp(35px,9vw,52px);margin:26px 0 12px}.fin>p:not(.note){font-size:21px;line-height:1.4;max-width:22em}
@@ -261,23 +268,24 @@ mark{color:inherit;background:linear-gradient(transparent 58%,#f6dc93 58%,#f6dc9
  .bub{font-size:22px;padding:15px 21px}.big .bub{font-size:29px;padding:20px 25px}
  .num p{font-size:26px}.num em{font-size:27px}.el{margin-top:26px}
  .wide{max-width:900px}.wide .talk{width:100%;max-width:640px;margin-left:auto;margin-right:auto}.ptb{max-width:760px}.ptb>.talk .bub{font-size:20px}.sheet{font-size:19.5px;padding:22px 28px 24px}.act{font-size:17px}
- .ring li{width:54px;height:54px;margin:-27px 0 0 -27px}.ring svg{width:28px;height:28px}.post li{width:58px;height:43px;margin:-21px 0 0 -29px}.post svg{width:38px;height:38px}.orb{min-height:min(58svh,460px);margin-bottom:8px}
- .orb .num.two p{font-size:24px}.num.sm p{font-size:24px}.col{margin-top:20px}.news{width:min(100%,600px)}.rec{width:min(100%,620px)}.clipg{left:-7%;width:62%;padding:15px 19px 17px}.tiles{gap:9px;margin-top:24px}.tiles li{width:86px;height:46px;padding:7px 9px}.tiles .ty{width:auto;max-width:none;padding:7px 11px;font-size:14.5px}
+ .ring li{width:54px;height:54px;margin:-27px 0 0 -27px}.ring svg{width:28px;height:28px}.orb{min-height:min(58svh,460px);margin-bottom:8px}
+ .num.two p{font-size:23px}.num.sm p{font-size:24px}.col{margin-top:20px}.news{width:min(100%,600px)}.rec{width:min(100%,620px)}.clipg{left:-7%;width:62%;padding:15px 19px 17px}.tiles{gap:9px;margin-top:24px}.tiles li{width:86px;height:46px;padding:7px 9px}.tiles .ty{width:auto;max-width:none;padding:7px 11px;font-size:14.5px}
  .hist{width:86%}.facts{grid-template-columns:repeat(4,1fr);gap:12px}.facts li{display:block;text-align:center;font-size:16px;padding:11px 12px 13px}.mq li{height:46px;width:132px}.mq{margin-left:0;margin-right:0}
- .who{gap:12px}.who li{min-height:122px}.who svg{width:42px;height:42px}.who b{font-size:17.5px}.who.dim b{font-size:15.5px}.who.dim svg{width:28px;height:28px}.left b{font-size:21px}
+ .who{gap:12px}.who li{min-height:122px}.who img{width:92px;height:92px}.risk img{width:104px;height:104px}.who b{font-size:17.5px}.who.dim b{font-size:15.5px}.who.dim img{width:48px;height:48px}.left b{font-size:21px}
  .b1:not(.pop .b1){max-width:420px;margin-left:auto;margin-right:auto}
 }
 /* short laptop windows */
 @media(min-width:760px) and (min-height:640px) and (max-height:820px){
- .beat{padding-bottom:22px}.dock{padding-top:20px}.el{margin-top:18px}.news{width:min(100%,500px)}.rec{width:min(100%,520px)}.rec .tv img{aspect-ratio:2.3;object-fit:cover;object-position:50% 20%}.tiles{margin-top:14px}.facts{margin-top:10px}.mq .bk{display:none}.mq{margin-top:10px}.who li{min-height:96px}.who svg{width:34px;height:34px}.num.sm b{font-size:74px}.num.sm p{font-size:21px}.np img{height:18svh}
+ .beat{padding-bottom:22px}.dock{padding-top:20px}.el{margin-top:18px}.news{width:min(100%,500px)}.rec{width:min(100%,520px)}.rec .tv img{aspect-ratio:2.3;object-fit:cover;object-position:50% 20%}.tiles{margin-top:14px}.facts{margin-top:10px}.mq .bk{display:none}.mq{margin-top:10px}.who{gap:9px}.who li{min-height:96px;padding:9px 6px 9px;gap:5px}.who img{width:70px;height:70px}.who b{font-size:16px}.risk img{width:84px;height:84px}.num.sm b{font-size:74px}.num.sm p{font-size:21px}.np img{height:18svh}
 }
-@media(min-width:760px) and (min-height:640px) and (max-height:735px){.news,.rec{width:min(100%,430px)}.hist b{font-size:22px}.sums li{padding:9px 18px}.sums b{font-size:36px}.np img{height:13svh}.np b{font-size:29px}.beat{padding-top:0}}
+@media(min-width:760px) and (min-height:640px) and (max-height:735px){.top{padding-top:5px;padding-bottom:5px}.dock{padding-top:15px}.el{margin-top:13px}.bub{font-size:19.5px;padding:11px 18px}.who li{min-height:0;padding:7px 6px}.who img{width:58px;height:58px}.who.dim img{width:38px;height:38px}.left{padding:12px 18px;margin-top:9px}.left img{width:62px;height:62px}.risk li{padding:11px 10px}.risk img{width:70px;height:70px}.flaw{gap:8px}.flaw .no{padding:9px 14px;font-size:18px}.stat q{font-size:34px}.pc{font-size:40px;margin-top:10px}.stat small{margin-top:6px}.b1,.o,.b2{min-height:52px}.ask{margin-bottom:10px}.tiles{margin-top:10px}.facts li{padding:7px 10px 8px}.votes{gap:8px}.votes>div{padding:11px 18px}.news,.rec{width:min(100%,430px)}.hist b{font-size:22px}.sums li{padding:9px 18px}.sums b{font-size:36px}.np img{height:13svh}.np b{font-size:29px}.beat{padding-top:0}}
+@media(max-width:759px){[data-id=flaws] .bub{font-size:18px;line-height:1.36}.flaw{gap:9px}.flaw .no{font-size:18px;padding:11px 13px}[data-id=flaws] .el{margin-top:14px}[data-id=flaws] .dock{padding-top:14px}}
 /* short phones */
 @media(max-width:759px) and (max-height:720px),(max-height:639px){
  .bub{font-size:18px;padding:11px 15px}.big .bub{font-size:22px;padding:14px 18px}.el{margin-top:14px}.dock{padding-top:14px}
  .b1,.o,.b2{min-height:52px;font-size:18px;padding-top:11px;padding-bottom:11px}.ask{font-size:18.5px;margin-bottom:10px}
  .cov li{padding:7px 12px;font-size:17.5px}.cov{gap:6px}.cov i{width:27px;height:27px;font-size:15px}
- .stat{padding:14px}.stat q{font-size:16.5px}.num p{font-size:20px}.flaw .no{font-size:18px;padding:12px}.who li{min-height:82px;padding:10px 5px 8px}.who svg{width:29px;height:29px}.who b{font-size:14.5px}.left{padding:13px 15px}.left b{font-size:17px}
+ .stat q{font-size:25px}.stat small{margin-top:8px;font-size:15px}.pc{margin-top:10px;font-size:32px}.tick{font-size:18px;min-height:52px;margin-top:8px}.tick b{font-size:27px}.tick span{font-size:15.5px}.map{height:min(44svh,540px)}.num.two p{font-size:18px;margin-top:8px}.pal{margin-top:12px;width:min(100%,56svh)}.num p{font-size:20px}.flaw{gap:7px}.flaw .no{font-size:16.5px;line-height:1.25;padding:8px 12px}[data-id=flaws] .bub{font-size:16.5px;line-height:1.34;padding:10px 14px}.votes>div{padding:11px 16px}.votes{gap:8px}.who li{min-height:82px;padding:8px 5px 7px;gap:4px}.who img{width:56px;height:56px}.who.dim img{width:38px;height:38px}.who b{font-size:14.5px}.left img{width:60px;height:60px}.risk img{width:64px;height:64px}.left{padding:13px 15px}.left b{font-size:17px}
  .sheet{font-size:16.5px;line-height:1.5;padding:13px 16px 14px}.ptb>.talk .bub{font-size:16.5px}.pt{font-size:15px}.pt span{font-size:26px}.mq .bk{display:none}.col{margin-top:10px}.rec .tv img{aspect-ratio:2.4;object-fit:cover;object-position:50% 20%}.facts{gap:6px;margin-top:10px}.facts li{padding:5px 8px 7px;font-size:13.5px}.facts b{font-size:25px}.mq{margin-top:9px}.tiles{margin-top:13px}.tiles li{height:37px}.risk li{padding:13px 9px 12px;gap:7px}.risk b{font-size:16px}.num.sm b{font-size:60px}.num.sm p{font-size:18px}.np img{height:15svh}.orb{min-height:330px}.sums li{padding:10px 15px}.sums{gap:8px}
  .pic{width:min(50vw,200px)}.cover .att{margin-top:20px}.cover .b1{margin-top:22px}.tag{margin-bottom:8px;font-size:16px}
 }
@@ -293,6 +301,10 @@ mark{color:inherit;background:linear-gradient(transparent 58%,#f6dc93 58%,#f6dc9
 }
 @media(max-width:374px){.o{font-size:17px}.talk{grid-template-columns:36px minmax(0,1fr);gap:8px}.mjb{width:36px;height:36px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-delay:0s!important;transition:none!important}}
+
+/* the first screen: a slow glint across Start, and a soft breath of gold round it */
+.cover .b1{position:relative;overflow:hidden;isolation:isolate}.cover .b1:before{content:'';position:absolute;inset:-40% auto -40% 0;width:34%;z-index:-1;background:linear-gradient(100deg,transparent,rgba(255,255,255,.85),transparent);transform:translateX(-160%) skewX(-16deg);animation:sheen 5.2s ease-in-out 1.6s infinite}@keyframes sheen{0%{transform:translateX(-160%) skewX(-16deg)}26%,100%{transform:translateX(420%) skewX(-16deg)}}
+.cover .b1{animation:breathe 4.4s ease-in-out infinite}@keyframes breathe{0%,100%{box-shadow:inset 0 1px 0 rgba(255,255,255,.65),0 10px 30px rgba(221,188,102,.24)}50%{box-shadow:inset 0 1px 0 rgba(255,255,255,.65),0 10px 54px rgba(235,205,130,.62)}}
 </style>
 </head>
 <body>
@@ -327,20 +339,8 @@ var CL={concerns:[49,'Seven members of the House of Lords',['l3337','l4529','l38
  johnson:[56,'Boris Johnson, 2016',[],.8]};
 function self(c){return CL[c][2].indexOf(P.i)>=0;}
 
-/* ---- small line drawings ---- */
-var IC={nurse:'<path d="M4 9c2-3 5-4 8-4s6 1 8 4l-1.5 8.5h-13z"/><path d="M12 8.5v5.5M9.2 11.2h5.6"/>',
- doctor:'<path d="M5.5 3v5a4 4 0 0 0 8 0V3M9.5 12v3.5a4.6 4.6 0 0 0 9.2 0V13"/><circle cx="18.7" cy="11" r="2"/>',
- nhs:'<path d="M4 21V8h16v13M9.5 21v-4h5v4M12 10v4.4M9.8 12.2h4.4M9 8V4h6v4"/>',
- civil:'<rect x="3" y="7.5" width="18" height="12" rx="2"/><path d="M9 7.5V5h6v2.5M3 13h18M12 12v2"/>',
- police:'<path d="M5 17c0-8 3-12.5 7-12.5S19 9 19 17M3.5 17h17v2.8h-17zM12 4.5V3"/><circle cx="12" cy="12.4" r="2.2"/>',
- army:'<path d="M8 3l2.6 6.4M16 3l-2.6 6.4M8 3h8"/><circle cx="12" cy="15" r="5.6"/><path d="M12 12.2l.9 1.8 2 .3-1.45 1.4.35 2-1.8-.95-1.8.95.35-2-1.45-1.4 2-.3z"/>',
- minister:'<path d="M5 9h14l-1.8 5H6.800zM12 14v7M8 21h8M10 9V5.500M14 9V5.5"/><circle cx="10" cy="4.6" r=".9"/><circle cx="14" cy="4.6" r=".9"/>',
- pm:'<path d="M6 21V3.500h12V21M4 21h16M6 7.500h12"/><circle cx="15.4" cy="15.5" r=".7"/><text x="12" y="13.4" font-size="5.4" font-weight="700" text-anchor="middle" fill="currentColor" stroke="none">10</text>',
- spy:'<path d="M3 12h18M6.5 12l1.2-6.500c2-1 2.8.5 4.3.5s2.3-1.5 4.3-.5l1.2 6.5"/><circle cx="8" cy="17" r="2.8"/><circle cx="16" cy="17" r="2.8"/><path d="M10.8 16.600c.8-.5 1.6-.5 2.4 0"/>',
- house:'<path d="M3 9l9-5.500L21 9zM5 9v9M9.7 9v9M14.3 9v9M19 9v9M3 18h18M2.5 21h19"/>',
- speech:'<path d="M4 5h16v11h-9l-4.5 4v-4H4zM8 10.500h8"/>',scales:'<path d="M12 4v16M7 20h10M5 7h14M5 7l-2.5 6h5zM19 7l-2.5 6h5z"/>',
- papers:'<path d="M8 3h8l4 4v11H8zM16 3v4h4M11 11h6M11 14.500h6"/><path d="M8 6H4v15h12v-3"/>',target:'<circle cx="12" cy="12" r="7.5"/><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/>'};
-function ic(k){return '<svg viewBox="0 0 24 24" aria-hidden="true">'+IC[k]+'</svg>';}
+/* ---- mini portraits, drawn for this page ---- */
+function ic(k){return '<img src="art/who-'+k+'.svg" width="120" height="120" alt="">';}
 var COV=[['nurse','Nurses'],['doctor','Doctors'],['nhs','NHS staff'],['civil','Civil servants'],['police','Police officers'],['army','The military'],['minister','Government ministers'],['pm','The Prime Minister'],['spy','Even spies']];
 function grid(dim){return '<ul class="who'+(dim?' dim':'')+'">'+COV.map(function(x,i){return '<li style="--i:'+i+'">'+ic(x[0])+'<b>'+x[1]+'</b><i>✓</i></li>';}).join('')+'</ul>'+(dim?'<div class="left">'+ic('house')+'<p><b>MPs, peers, MSPs, Senedd members and MLAs</b>Not covered, unless they’re ministers</p></div>':'');}
 function pics(L,ext){return L.map(function(x,i){return '<li style="--i:'+i+'"><img src="art/'+x[1]+(ext||'')+'" alt="'+esc(x[0])+'"></li>';}).join('');}
@@ -366,30 +366,34 @@ function B(){
  /* 1. the law */
  {id:'hello',ch:0,big:1,bg:1,say:['Hello, '+hi+'. I’m Marcus Ball.',L?'On Tuesday 19 January, you can help make history. I’d like to show you how.':'On Tuesday 19 January, the House of Lords can make history. Then it comes to '+(C?'you':k.your)+'. I’d like to show you how.'],
   note:'It takes about ten minutes. You can stop at any time and pick up where you left off.',o:[['','Show me']]},
- {id:'covered',ch:0,say:['The Hillsborough Law is about to make it a crime to mislead the public. It will cover:'],el:grid(),note:'Its formal name is the Public Office (Accountability) Bill.',o:[['','Next']]},
+ {id:'covered',ch:0,say:['The Public Office (Accountability) Bill’s “Misleading the Public” offence is about to make lying to the public criminal. It will apply to:'],el:grid(),o:[['','Next']]},
  {id:'left',ch:0,say:['But it won’t cover the legislators who make the law, anywhere in the UK.'],el:grid(1),o:[['','Next']]},
  /* 2. the public */
  num('signers','people have signed a petition to change it',{say:['This has really upset the public. They’re very angry.'],o:[['','Understood']]}),
  {id:'seat',ch:1,when:function(){return C?seat!=null&&seat>=10:dev;},num:C?'seat':'nation',lab:C?'of them live in '+esc(P.s)+', your constituency':'of them live in '+k.nation,o:[['','Keep going']]},
- {id:'map',ch:1,say:['They live in every one of the UK’s 650 constituencies.'],el:'<svg class="map" id="map" role="img" aria-label="Map of the 650 UK constituencies. Every one has people who signed."></svg>',o:[['','Next']]},
+ {id:'map',ch:1,say:['They live in every one of the UK’s 650 constituencies.'],el:'<svg class="map" id="map" role="img" aria-label="Map of the 650 UK constituencies. Every one has people who signed."></svg><div class="tick" id="tick" aria-hidden="true"></div>',o:[['','Next']]},
  num('views','views of our campaign’s videos and posts',{ring:'social',o:[['','Keep going']]}),
  num('shares','times people have shared them',{ring:'social',o:[['','Next']]}),
  num('followers','people now follow the campaign',{ring:'social',o:[['','Keep going']]}),
- {id:'emails',ch:1,ring:'post',el:'<div class="num two"><b>70,000 to<br>100,000</b><p>emails sent into Parliament and the Cabinet Office about this so far, by our estimate</p></div>',o:[['','Next']]},
- {id:'news',ch:1,wide:1,el:'<div class="num sm"><b>10</b><p>national news organisations have covered it this year</p></div><div class="col news"><div class="tv"><img src="art/tv-gbnews.webp" width="1280" height="720" alt="Marcus Ball interviewed on GB News, 6 December 2026"></div><div class="clipg"><img src="art/guardian.webp" alt="The Guardian"><small>Opinion</small><b>Public servants who lie must feel the full weight of the law. Parliamentarians can’t exempt themselves</b><p>Max Hill</p><i></i></div></div><ul class="tiles">'+pics(UKN)+'<li style="--i:7" class="ty">Morning Star</li></ul>',o:[['','Keep going']]},
+ {id:'emails',ch:1,wide:1,el:'<div class="num two"><b>70,000 to 100,000</b><p>emails sent into Parliament and the Cabinet Office about this so far, by our estimate</p></div><div class="pal"><img src="art/parliament.svg" width="680" height="346" alt="The Houses of Parliament"></div>',o:[['','Next']]},
+ {id:'news',ch:1,wide:1,el:'<div class="num sm"><b>Ten</b><p>national news organisations have covered the story so far</p></div><div class="col news"><div class="tv"><img src="art/tv-gbnews.webp" width="1280" height="720" alt="Marcus Ball interviewed on GB News, 6 December 2026"></div><div class="clipg"><img src="art/guardian.webp" alt="The Guardian"><small>Opinion</small><b>Public servants who lie must feel the full weight of the law. Parliamentarians can’t exempt themselves</b><p>Max Hill</p><i></i></div></div><ul class="tiles">'+pics(UKN)+'<li style="--i:7" class="ty">Morning Star</li></ul>',o:[['','Keep going']]},
  {id:'grow',ch:1,say:['And it’s growing. It gets bigger every day.'],el:'<figure class="grow"><svg id="chart" role="img" aria-label="Line chart of signatures since 25 October, rising all the way"></svg><figcaption>Petition signatures since 25 October</figcaption></figure>',o:[['','Understood']]},
  /* 3. the risks */
- {id:'consent',ch:2,plain:1,say:['Now I’d like to hear from you. First, a promise. <b>Your answers are private.</b> I’ll never tell anyone what you said unless you let me.','I will publish totals, such as how many legislators support this. Is that all right?'],
-  note:'By saying yes, you agree that ExecProsec can ask for your political opinions on this, store your answers and use them in this way. You can see, change or delete them at any time: <a href="mailto:mjb@execprosec.com">mjb@execprosec.com</a>. <a href="/terms/" target="_blank" rel="noopener">Privacy policy</a>',o:[['y','Yes, I agree'],['n','No, just show me']],stack:1},
- {id:'why',ch:2,big:1,say:['The public see one rule for them, and another for the people who make the rules.'],ask:'Can you see why they’re upset?',o:YUN},
+ {id:'consent',ch:2,plain:1,say:['Now I’d like to ask what you think.','Your answers are confidential. We’ll only ever publish totals, such as “20 in 100 legislators said this”. <b>We’ll never name you,</b> unless you give us permission at the end.'],
+  ask:'Are you happy for ExecProsec to store your answers and use them in this way?',o:[['y','Yes, I agree']],
+  note:'Political opinions have extra protection in law, so we need your clear permission. We’ll store your answers with your name, securely, and only ExecProsec will see them. You can see, change or delete them at any time: <a href="mailto:mjb@execprosec.com">mjb@execprosec.com</a>. <a href="/terms/" target="_blank" rel="noopener">Privacy policy</a>'},
+ {id:'why',ch:2,big:1,say:['The public see one rule for almost everyone who works for them, and another for the people who make the rules.'],ask:'Can you see why they’re upset?',o:YUN},
  {id:'how1',ch:2,big:1,say:['But how can legislators be included, given the risks?','We understand the risks, and they’re real. We’ve listened carefully to what members of the Lords said about them.'],o:[['','Go on']]},
  {id:'worries',ch:2,say:[self('concerns')?'These are the risks, as you and other members of the Lords put them on 7 December.':'These are the risks, as members of the Lords put them on 7 December.'],clip:'concerns',o:[['','Next']]},
- {id:'valid',ch:2,say:['These are valid concerns. You’re right to see the dangers.'],el:'<ul class="risk">'+[['speech','It could chill free speech'],['scales','Opinions could be treated as lies'],['papers','The police could be flooded with complaints'],['target','It could be used as a political weapon']].map(function(x,i){return '<li style="--i:'+i+'">'+ic(x[0])+'<b>'+x[1]+'</b></li>';}).join('')+'</ul>',ask:'Do you share these concerns?',o:YUN},
- {id:'flaws',ch:2,say:[jones?'You bravely tried to fix this on 7 December, and we thank you for it. You’d tabled our amendment at Committee stage. The one you tabled at Report stage was very different, and we think it had three major flaws.':'On 7 December, Baroness Jones bravely tried to fix this. She’d tabled our amendment at Committee stage. But at Report stage she tabled a very different one, with three major flaws.'],
+ {id:'valid',ch:2,say:['These are valid concerns. You’re right to see the dangers.'],el:'<ul class="risk">'+[['r-speech','It could chill free speech'],['r-scales','Opinions could be treated as lies'],['r-papers','The police could be flooded with complaints'],['r-target','It could be used as a political weapon']].map(function(x,i){return '<li style="--i:'+i+'">'+ic(x[0])+'<b>'+x[1]+'</b></li>';}).join('')+'</ul>',ask:'Do you share these concerns?',o:YUN},
+ {id:'flaws',ch:2,say:jones?['You were brave to stand up for this, and we thank you. At Committee stage, you tabled ExecProsec’s amendment, with far stronger safeguards.',
+   'But on 7 December, at Report stage, you tabled a very different one. <b>ExecProsec didn’t write it,</b> and it’s the one those Lords were criticising. We think it had three major flaws.']:
+  ['Baroness Jones was brave to stand up for this, and we thank her. At Committee stage, she tabled ExecProsec’s amendment, with far stronger safeguards.',
+   'But on 7 December, at Report stage, she tabled a very different one. <b>ExecProsec didn’t write it,</b> and it’s the one those Lords were criticising. It had three major flaws.'],
   el:'<ul class="cov flaw">'+['There weren’t enough restrictions or safeguards','It risked a flood of police complaints','It left out legislators in Scotland, Wales and Northern Ireland'].map(function(x,i){return '<li class="no" style="--i:'+i*2+'"><i>✕</i>'+x+'</li>';}).join('')+'</ul>',o:[['',jones?'Next':'What happened?']]},
  {id:'voted',ch:2,when:function(){return !jones;},say:['The House was angry. That’s more than understandable.'],clip:'vote',ask:'Was the House right to want stronger safeguards?',o:YUN},
- {id:'courts',ch:2,say:['Some members said it’s for the voters to decide. So we asked the people who signed our petition.'],stat:'s7',ask:'Do you agree with them?',o:YUN},
- {id:'only',ch:2,big:1,bg:1,say:['So legislators have to be included, or it looks hypocritical. But they can only be included in <b>a very safeguarded and restricted way.</b>','Otherwise this offence will be abused, and our democracy will be damaged.'],ask:'Do you agree that it must be tightly restricted?',o:YUN},
+ {id:'courts',ch:2,say:['Some members said it’s for the voters to decide. So we asked '+fmt(D.st.s7[1])+' people what they thought.'],stat:'s7',ask:'Do you agree with them?',o:YUN},
+ {id:'only',ch:2,big:1,bg:1,say:['So legislators have to be included, or it looks hypocritical. But they can only be included in <b><u class="ul">a very safeguarded and restricted way.</u></b>','Otherwise this offence will be abused, and our democracy will be damaged.'],ask:'Do you agree that it must be tightly restricted?',o:YUN},
  /* 4. our record */
  {id:'record',ch:3,wide:1,say:['In 2019, I prosecuted Boris Johnson.'],el:'<div class="col rec"><div class="tv"><img src="art/tv-c4.webp" width="1280" height="617" alt="Cathy Newman interviewing Marcus Ball on Channel 4 News, 7 June 2019"></div><div class="hist"><small>We made history</small><b>The first criminal prosecution of a powerful UK politician for lying to the public</b></div></div><ul class="facts"><li><b>100+</b><span>news organisations</span></li><li><b>20+</b><span>countries</span></li><li><b>21,000+</b><span>people funded us</span></li><li><b>10½</b><span>years, full-time</span></li></ul><div class="mq" aria-label="Some of the news organisations that covered it"><ul>'+pics(W1,'.webp')+pics(W1,'.webp')+'</ul><ul class="bk">'+pics(W2,'.webp')+pics(W2,'.webp')+'</ul></div>',o:[['','Next']]},
  {id:'claims',ch:3,say:['This is what he told the public about the money we send to the EU. <b>Listen to the numbers.</b>'],clip:'johnson',o:[['','Next']]},
@@ -421,7 +425,8 @@ function B(){
  {id:'sponsor',ch:6,when:function(){return L&&forit();},big:1,plain:1,say:['Would you put your name to it as a sponsor?'],o:YUN},
  {id:'table',ch:6,when:function(){return L&&forit();},big:1,plain:1,say:['Would you be willing to table it yourself?'],note:'The last day to table it is Monday 18 January.',o:YUN},
  {id:'lords',ch:6,when:function(){return !L&&forit();},big:1,plain:1,say:['The Lords vote first. Would you ask any peers you know to support it on 19 January?'],o:YUN},
- {id:'name',ch:6,when:forit,plain:1,say:['One more thing. <b>May I tell people that you support it?</b>','If you say no, nobody will ever know from me.'],o:[['y','Yes, use my name'],['n','No, keep it private']],stack:1},
+ {id:'name',ch:6,when:forit,plain:1,say:['One more thing. <b>May I tell people that you support it?</b>','If you say no, your support stays confidential.'],o:[['y','Yes, use my name'],['n','No, keep it private']],stack:1},
+ {id:'quote',ch:6,when:function(){return forit()&&A.name==='y';},plain:1,say:['Thank you. <b>Would you give us a short quote for the press?</b>','A line or two, in your own words, on why you support it.'],quote:1},
  {id:'meet',ch:6,big:1,plain:1,say:['I’d love to talk it through with you.','In person, by phone or by video. Any day up to the vote, from 7am to 10pm.'],ask:'Shall we book a time?',o:[['y','Yes'],['n','Not now']]},
  {id:'day',ch:6,when:booking,say:['Which day suits you?'],cal:1},
  {id:'time',ch:6,when:booking,say:['What time on '+(MT.day?long(MT.day):'')+'?'],times:1},
@@ -457,7 +462,8 @@ function pop(q){
 
 /* ---- drawing one moment ---- */
 function photo(){return !P.p?'':P.k==='L'||P.k==='C'?'https://members-api.parliament.uk/api/Members/'+P.p+'/Portrait?cropType=ThreeFour':P.p;}
-function face(c){return '<span class="'+c+'">'+(photo()?'<img src="'+esc(photo())+'" alt="'+(c==='pic'?'Portrait of '+esc(P.n):'')+'" data-face="1">':esc(P.a))+'</span>';}
+function small(){return !P.p?'':P.k==='L'||P.k==='C'?'https://members-api.parliament.uk/api/Members/'+P.p+'/Thumbnail':P.p;}
+function face(){return '<span class="pic"><em>'+esc(P.a)+'</em>'+(P.p?(small()!==photo()?'<img class="lo" src="'+esc(small())+'" alt="" data-face="1">':'')+'<img class="hi" src="'+esc(photo())+'" alt="Portrait of '+esc(P.n)+'" data-face="1">':'')+'</span>';}
 /* iPhones only play video from servers that send it in pieces, which the preview server does not, so each clip is
    fetched whole (about 5 MB) a few moments before it is needed, and played from memory */
 var BL={};
@@ -472,21 +478,21 @@ function clip(c){var x=CL[c];return '<div class="clip" data-clip="'+c+'" style="
 function dock(b){
  var h=b.ask?'<p class="ask">'+b.ask+'</p>':'';
  if(b.text)return '<label class="sr" for="cm">Your answer</label><textarea id="cm" rows="4" maxlength="2000" placeholder="In your own words">'+esc(N[b.id]||'')+'</textarea><div class="row2"><button type="button" class="b2" data-skip="1">Skip</button><button type="button" class="b1" id="send">Send</button></div>';
+ if(b.quote)return '<label class="sr" for="cm">Your quote</label><textarea id="cm" rows="4" maxlength="600" placeholder="“I support this because…”">'+esc(N.quote||'')+'</textarea><label class="okq"><input type="checkbox" id="okq"'+(A.quote==='y'?' checked':'')+'><span>Yes, I give ExecProsec permission to use this quote publicly, with my name, in the press and on social media.</span></label><p class="err" id="err" role="alert" hidden></p><div class="row2"><button type="button" class="b2" data-skip="1">Skip</button><button type="button" class="b1" id="sendq">Send my quote</button></div>';
  if(b.acts)return h+'<button type="button" class="b1" id="keep"></button>';
  if(b.cal||b.times)return '';
  if(b.form)return '<button type="button" class="b1" id="book">Book the meeting</button>';
  if(!b.o)return '';
- if(b.o.length===1)return '<button type="button" class="b1" data-v="">'+b.o[0][1]+'</button>';
+ if(b.o.length===1)return h+'<button type="button" class="b1" data-v="'+b.o[0][0]+'">'+b.o[0][1]+'</button>';
  return h+'<div class="opts '+(b.stack?'st':'n'+b.o.length)+(b.plain?'':' lead')+'">'+b.o.map(function(x){return '<button type="button" class="o" data-v="'+x[0]+'"'+(A[b.id]===x[0]?' aria-pressed="true"':'')+'>'+x[1]+'</button>';}).join('')+'</div>';}
-var MAIL='<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5.5" width="18" height="13" rx="1.5"/><path d="M3.5 6.500l8.5 7 8.5-7"/></svg>';
-function ringOf(k){return '<ul class="ring '+k+'"'+(k==='social'?' aria-label="'+PLAT.map(function(p){return p[1];}).join(', ')+'"':' aria-hidden="true"')+'>'+(k==='social'?PLAT.map(function(p){return '<li class="'+p[0]+'" title="'+p[1]+'">'+p[2]+'</li>';}):[0,1,2,3,4,5,6,7,8,9].map(function(){return '<li>'+MAIL+'</li>';})).join('')+'</ul>';}
+function ringOf(){return '<ul class="ring social" aria-label="'+PLAT.map(function(p){return p[1];}).join(', ')+'">'+PLAT.map(function(p){return '<li class="'+p[0]+'" title="'+p[1]+'">'+p[2]+'</li>';}).join('')+'</ul>';}
 function middle(b){
  var h='';
- if(b.num)h='<div class="num" data-num="'+b.num+'"><b>0</b><em></em><p>'+b.lab+'</p></div>';
+ if(b.num)h='<div class="num" data-num="'+b.num+'"><span class="sr">'+fmt(live(b.num)[0])+'</span><b aria-hidden="true">&nbsp;</b><em></em><p>'+b.lab+'</p></div>';
  if(b.clip)h=clip(b.clip);
  if(b.el)h=b.el;
- if(b.ring)h='<div class="orb">'+ringOf(b.ring)+h+'</div>';
- if(b.stat){var s=D.st[b.stat];h='<div class="stat"><b>'+Math.round(100*s[0]/s[1])+'%</b><div><q>'+ST[b.stat]+'</q><p>agreed, of '+fmt(s[1])+' signers who answered</p></div></div>';}
+ if(b.ring)h='<div class="orb">'+ringOf()+h+'</div>';
+ if(b.stat){var s=D.st[b.stat];h='<div class="stat"><q>'+ST[b.stat]+'</q><p class="pc"><b data-pc="'+Math.round(100*s[0]/s[1])+'">'+Math.round(100*s[0]/s[1])+'%</b> agreed</p><small>Everyone we asked had signed our petition</small></div>';}
  if(b.part)h=sheet(b);
  if(b.paper)h=paper();
  if(b.cal)h=cal();if(b.times)h=times();if(b.form)h=form();
@@ -517,13 +523,15 @@ function show(id,still){
  if(b.el&&/--i:6/.test(m))t+=.4;
  h+='<div class="dock a" style="--d:'+(t+.15)+'s">'+dock(b)+'</div>';
  r.className='chat';
- r.innerHTML=top(b.ch)+'<main class="beat'+(b.big?' big':'')+(b.clip?' hasclip':'')+(b.paper||b.cal||b.times||b.part?' full':'')+(b.part?' ptb':'')+(b.wide||b.ring?' wide':'')+(b.text||b.form?' wr':'')+(still?' now':'')+'" id="beat" tabindex="-1" data-id="'+id+'">'+h+'</main>';
+ r.innerHTML=top(b.ch)+'<main class="beat'+(b.big?' big':'')+(b.clip?' hasclip':'')+(b.paper||b.cal||b.times||b.part?' full':'')+(b.part?' ptb':'')+(b.wide||b.ring?' wide':'')+(b.text||b.form||b.quote?' wr':'')+(still?' now':'')+'" id="beat" tabindex="-1" data-id="'+id+'">'+h+'</main>';
  if(b.bg)r.insertAdjacentHTML('beforeend','<div class="bg"></div>');
  var be=$('beat');fit();if(!still)be.focus({preventScroll:true});
  faces(r);
- if(b.num)later(function(){count(b.num,0);},t*1000-300);
+ if(b.num)later(function(){count(b.num,be.querySelector('.num'));},t*1000-300);
+ if(b.stat)later(function(){percent(be.querySelector('[data-pc]'));},t*1000-200);
+ if(b.id==='emails')later(storm,t*1000-250);
  [].forEach.call(be.querySelectorAll('.ring'),ring);
- if(b.id==='map')drawMap($('map'));if(b.id==='grow')drawGrow();
+ if(b.id==='map'){drawMap($('map'));later(pulse,t*1000+900);}if(b.id==='grow')drawGrow();
  if(b.acts)keepLab();
  if(b.clip){ready(be.querySelector('.clip'));be.classList.add('wait');var dk=be.querySelector('.dock');dk.insertAdjacentHTML('beforeend','<button type="button" class="lnk" data-skipclip="1">Skip the video</button>');}
  later(function(){if(be.isConnected)be.classList.add('now');},t*1000+4200); /* whatever happens, everything is showing by then */
@@ -531,43 +539,60 @@ function show(id,still){
  for(var j=i+1;j<L.length&&j<i+6;j++){if(L[j].clip){new Image().src='clips/'+L[j].clip+'.jpg';fetchClip(L[j].clip);break;}if(L[j].wide)(L[j].el.match(/art\/[\w.-]+/g)||[]).forEach(function(u){new Image().src=u;});}}
 function top(ch){return '<header class="top"><button type="button" class="back" id="back" aria-label="Go back"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><div class="prog" role="img" aria-label="Part '+(ch+1)+' of '+CH.length+': '+CH[ch]+'">'+CH.map(function(c,i){var f=i<ch?1:i>ch?0:done(ch);return '<i><b style="transform:scaleX('+f+')"></b></i>';}).join('')+'</div><button type="button" class="pv" data-pv="1">Preview</button></header>';}
 function done(ch){var L=B().filter(function(b){return b.ch===ch&&(!b.when||b.when()||b.id===cur);}),i=idx(L,cur);return ((i+1)/L.length).toFixed(3);}
-function faces(r){[].forEach.call(r.querySelectorAll('[data-face]'),function(i){i.onerror=function(){i.parentNode.textContent=P.a;};});}
+function faces(r){[].forEach.call(r.querySelectorAll('[data-face]'),function(i){i.onerror=function(){if(i.className==='hi'){var l=i.parentNode.querySelector('.lo');if(l)l.remove();}i.remove();};i.onload=function(){i.classList.add('in');};if(i.complete&&i.naturalWidth)i.classList.add('in');});}
 function cover(){
  var saved=HIST.length>1;
  $('app').className='cover';document.body.dataset.ch='c';
- $('app').innerHTML=(photo()?'<div class="amb" style="background-image:url('+esc(photo())+')"></div>':'')+'<button type="button" class="pv" data-pv="1">Preview</button><main>'+face('pic')+'<p class="att">For the attention of</p><h1>'+esc(P.n)+'</h1><button type="button" class="b1" id="start">'+(saved?'Carry on':'Start')+'</button>'+(saved?'<button type="button" class="lnk" id="fresh">Start again</button>':'')+'</main><footer>Published by Executive Prosecutions, ExecProsec Ltd. <a href="/terms/">Terms and privacy</a></footer>';
- faces($('app'));document.title=P.n+' | ExecProsec';}
+ $('app').innerHTML=(small()?'<div class="amb" style="background-image:url('+esc(small())+')"></div>':'')+'<button type="button" class="pv" data-pv="1">Preview</button><main>'+face()+'<p class="att">For the attention of</p><h1>'+esc(P.n)+'</h1><button type="button" class="b1" id="start">'+(saved?'Carry on':'Start')+'</button>'+(saved?'<button type="button" class="lnk" id="fresh">Start again</button>':'')+'</main><footer>Published by ExecProsec Ltd. <a href="/terms/">Terms and privacy</a></footer>';
+ faces($('app'));document.title=P.n+' | ExecProsec';COV.concat([['house']]).forEach(function(x){new Image().src='art/who-'+x[0]+'.svg';});}
 function end(){
  var m=booking()&&MT.day&&MT.t!=null&&MT.e;
  $('app').className='chat';document.body.dataset.ch='5';later(spark,500);
- $('app').innerHTML=top(6)+'<main class="beat fin" id="beat" tabindex="-1">'+face('pic')+'<h1>Thank you, '+esc(P.g)+'.</h1><p>You’re a vital part of this. What you’ve told me will help to get it right.</p>'+(m?'<p class="mt"><b>'+long(MT.day)+', '+t12(MT.t)+'</b>'+({'in':'I’ll see you in person.',ph:'I’ll call you.',vi:'I’ll send you a video link.'}[A.how])+'</p>':'<button type="button" class="b1" id="rebook">Book a meeting</button>')+'<p class="note">Preview only: nothing you tapped has been saved or sent'+(m?', and no meeting has been booked':'')+'.</p></main>';
+ $('app').innerHTML=top(6)+'<main class="beat fin" id="beat" tabindex="-1">'+face()+'<h1>Thank you, '+esc(P.g)+'.</h1><p>You’re a vital part of this. What you’ve told me will help to get it right.</p>'+(m?'<p class="mt"><b>'+long(MT.day)+', '+t12(MT.t)+'</b>'+({'in':'I’ll see you in person.',ph:'I’ll call you.',vi:'I’ll send you a video link.'}[A.how])+'</p>':'<button type="button" class="b1" id="rebook">Book a meeting</button>')+'<p class="note">Preview only: nothing you tapped has been saved or sent'+(m?', and no meeting has been booked':'')+'.</p></main>';
  faces($('app'));}
 function step(){var L=B(),i=idx(L,cur);for(i++;i<L.length;i++)if(!L[i].when||L[i].when())return L[i].id;return 'end';}
 function go(id){var o=$('beat');HIST.push(id);if(o&&!calm()){o.classList.add('out');setTimeout(function(){show(id);},190);}else show(id);}
 function next(){go(step());}
-function reply(t){ /* their answer appears as their own message, then the conversation moves on */
- var b=$('beat'),d=b.querySelector('.dock');b.classList.add('now');
- if(d)d.innerHTML='<div class="me"><p>'+t+'</p>'+face('av')+'</div>';faces(b);b.classList.add('said');
- setTimeout(next,calm()?250:620);}
+function reply(e){ /* nothing new to read: the button they pressed turns gold with a tick, then the conversation moves on */
+ var b=$('beat');b.classList.add('now','said');if(e)e.classList.add('ok');setTimeout(next,calm()?200:480);}
 
 /* ---- live numbers ---- */
-function live(k){return {signers:[D.signers,D.signersToday],views:[D.views,D.viewsToday],shares:[D.shares,D.sharesToday],followers:[D.followers,D.followersToday],seat:[D.seats&&D.seats[P.c]||0,0],nation:[D.nations[K[P.k].nation]||0,0]}[k];}
-var showing={};
-function count(k,from){
- var e=document.querySelector('[data-num="'+k+'"]');if(!e)return;var v=live(k),b=e.querySelector('b'),t0=performance.now(),ms=from?900:1500;
- e.querySelector('em').textContent=v[1]>0?'(+'+fmt(v[1])+' today)':'';showing[k]=v[0];
- if(calm()){b.textContent=fmt(v[0]);return;}
- (function f(now){var x=Math.min(1,(now-t0)/ms),y=1-Math.pow(1-x,4);if(!b.isConnected)return;b.textContent=fmt(from+(v[0]-from)*y);if(x<1)requestAnimationFrame(f);else spark();})(t0);
- setTimeout(function(){if(b.isConnected&&showing[k]===v[0])b.textContent=fmt(v[0]);},ms+80);}
+function today(c){return (D.people||[]).filter(function(p){return p.c&&p.c.charAt(0)===c;}).length;}
+function live(k){if(k==='nation'){var t=today(P.k==='N'?'N':P.k);return [D.nations[K[P.k].nation]||0,t>9?t:0];}
+ return {signers:[D.signers,D.signersToday],grow:[D.signers,0],views:[D.views,D.viewsToday],shares:[D.shares,D.sharesToday],followers:[D.followers,D.followersToday],seat:[D.seats&&D.seats[P.c]||0,0]}[k];}
+/* Marcus, 19 Dec 2026: every number starts a little behind (views 3,000) and climbs through today's growth to the
+   latest live figure in about thirty seconds, then waits there until the live figure moves. It never goes past it. */
+var UP={},SPAN=30000;
+function behind(k){var v=live(k),g=k==='views'?3000:Math.max({shares:32,followers:45,signers:30,grow:30,nation:12,seat:8}[k],Math.round(v[1]*.1));return Math.min(g,Math.floor(v[0]*.1));}
+function digits(n){var s=fmt(n),c=Math.max(0,s.length-3);return s.slice(0,c)+s.slice(c).split('').map(function(d){return '<i>'+d+'</i>';}).join('');}
+function count(k,e,put){
+ if(!e)return;var b=put?null:e.querySelector('b'),m=put?null:e.querySelector('em'),s=UP[k]||(UP[k]={v:null,left:SPAN});
+ function out(n){if(put){put(n);return;}b.innerHTML=digits(n);var v=live(k),t=v[1]-(v[0]-n);m.textContent=v[1]>0&&t>0?'(+'+fmt(t)+' today)':'';}
+ function climb(){
+  if(!e.isConnected)return;var goal=live(k)[0],gap=goal-s.v,w;
+  if(gap>behind(k)*3){s.v=goal-behind(k);gap=goal-s.v;s.left=SPAN;}
+  if(gap<=0||calm()){if(s.v!==goal){s.v=goal;out(goal);}s.left=9000;setTimeout(climb,900);return;}
+  w=(gap>600?95:gap>120?240:Math.min(1300,Math.max(140,s.left/gap)))*(.5+Math.random());
+  s.v=s.left<=0?goal:Math.min(goal,s.v+Math.max(1,Math.round(gap/Math.max(s.left,300)*w*(.3+1.4*Math.random()))));
+  s.left-=w;out(s.v);
+  if(b){if(s.v===goal){spark();e.querySelector('.sr').textContent=fmt(goal);}else puff(b,w>200?5:Math.random()<.5?2:0);}
+  setTimeout(climb,w);}
+ if(s.v==null)s.v=live(k)[0]-behind(k);
+ if(calm()){s.v=live(k)[0];out(s.v);climb();return;}
+ if(put){out(s.v);setTimeout(climb,700);return;}
+ var t0=performance.now(),from=s.seen?s.v:0,ms=s.seen?1:1100;s.seen=1; /* the first time, it rushes up from nothing */
+ (function f(now){if(!e.isConnected)return;var x=Math.min(1,Math.max(0,(now-t0)/ms)),y=1-Math.pow(1-x,4);out(Math.round(from+(s.v-from)*y));if(x<1)requestAnimationFrame(f);else{spark();setTimeout(climb,350);}})(t0);
+}
+function percent(b){if(!b)return;var to=+b.dataset.pc,t0=performance.now();if(calm())return;
+ (function f(now){if(!b.isConnected)return;var x=Math.min(1,Math.max(0,(now-t0)/1900)),y=1-Math.pow(1-x,3);b.textContent=Math.round(to*y)+'%';if(x<1)requestAnimationFrame(f);else spark();})(t0);}
 function j(u){return fetch(u,{cache:'no-store'}).then(function(r){if(!r.ok)throw 0;return r.json();});}
-function fresh(){
- var e=document.querySelector('[data-num]');if(e&&e.querySelector('b').textContent!=='0'){var k=e.dataset.num;if(showing[k]!=null&&live(k)[0]!==showing[k])count(k,showing[k]);}}
 function poll(){
- j(API+'petition/today').then(function(d){if(!d||!d.ok)return;D.signers=d.before.signers+d.today;D.signersToday=d.today;fresh();}).catch(function(){});
+ j(API+'petition/today').then(function(d){if(!d||!d.ok)return;D.signers=d.before.signers+d.today;D.signersToday=d.today;D.people=d.people||[];}).catch(function(){});
  j(API+'social/summary').then(function(s){if(!s||!s.posts)return;D.views=s.posts.views;D.shares=s.posts.shares;D.followers=s.followers.now;D.followersToday=s.followers.today;
-  if(s.today&&s.today.start){D.viewsToday=s.posts.views-s.today.start.views;D.sharesToday=s.posts.shares-s.today.start.shares;}fresh();}).catch(function(){});}
+  if(s.today&&s.today.start){D.viewsToday=s.posts.views-s.today.start.views;D.sharesToday=s.posts.shares-s.today.start.shares;}}).catch(function(){});}
 function insights(){j(API+'petition/insights').then(function(d){if(!d||!d.ok)return;D.nations=d.nations;D.seats=d.constituencies;D.daily=d.daily.map(function(x){return x[1];});
  Object.keys(ST).forEach(function(i){var s=d.statements[i];if(s)D.st[i]=[(s.counts[0]||0)+(s.counts[1]||0),s.answered];});if(cur==='map')drawMap($('map'));}).catch(function(){});}
+var HP={};
 var RAMP=['#2a4a9a','#4a61a0','#8f8a78','#c0a05a','#ddbc66','#f3dda0'];
 function drawMap(svg){
  if(!HEX||!svg)return;var H=HEX.hexes,cs=Object.keys(H),C=D.seats||{},v=cs.map(function(c){return C[c];}).filter(function(x){return x!=null;}).sort(function(a,b){return a-b;});
@@ -577,13 +602,38 @@ function drawMap(svg){
  var s=10,w=Math.sqrt(3)*s,html='',me='';
  cs.forEach(function(c){var h=H[c],sh=(((h.r%2)+2)%2===1)?w/2:0,x=(h.q-q0)*w+sh+w/2+3,y=(r1-h.r)*1.5*s+s+3,d='M';
   for(var a=0;a<6;a++){var t=Math.PI/180*(60*a-90);d+=(a?'L':'')+(x+9.4*Math.cos(t)).toFixed(1)+','+(y+9.4*Math.sin(t)).toFixed(1);}
-  var e='<path d="'+d+'Z" fill="'+RAMP[bin(C[c])]+'" style="--y:'+((r1-h.r)/(r1-r0)).toFixed(2)+'"'+(c===P.c?' class="me"':'')+'/>';if(c===P.c)me=e;else html+=e;});
- svg.setAttribute('viewBox','0 0 '+((q1-q0+1.5)*w+6).toFixed(0)+' '+((r1-r0)*1.5*s+2*s+6).toFixed(0));svg.innerHTML=html+me;}
+  HP[c]=[x,y];var e='<path data-c="'+c+'" d="'+d+'Z" fill="'+RAMP[bin(C[c])]+'" style="--y:'+((r1-h.r)/(r1-r0)).toFixed(2)+'"'+(c===P.c?' class="me"':'')+'/>';if(c===P.c)me=e;else html+=e;});
+ svg.setAttribute('viewBox','0 0 '+((q1-q0+1.5)*w+6).toFixed(0)+' '+((r1-r0)*1.5*s+2*s+6).toFixed(0));svg.innerHTML=html+me+'<g id="fx"></g>';LIT.forEach(lit);}
+/* today's signers light up their own constituencies in the order they signed, all of them in about thirty seconds */
+var LIT=[],RUN={i:0,n:0,at:0};
+function lit(c){var e=document.querySelector('#map [data-c="'+c+'"]');if(e)e.classList.add('lit');}
+function flash(c,big){
+ var p=HP[c],g=$('fx');if(!p||!g)return;if(LIT.indexOf(c)<0)LIT.push(c);lit(c);
+ var x=p[0].toFixed(1),y=p[1].toFixed(1),d='M',a,t;for(a=0;a<6;a++){t=Math.PI/180*(60*a-90);d+=(a?'L':'')+(p[0]+9.4*Math.cos(t)).toFixed(1)+','+(p[1]+9.4*Math.sin(t)).toFixed(1);}
+ var n=document.createElementNS('http://www.w3.org/2000/svg','g');n.setAttribute('style','transform-origin:'+x+'px '+y+'px');n.setAttribute('class','fl'+(big?' bigf':''));
+ n.innerHTML='<circle cx="'+x+'" cy="'+y+'" r="9" style="transform-origin:'+x+'px '+y+'px"/><path d="'+d+'Z" style="transform-origin:'+x+'px '+y+'px"/>';g.appendChild(n);setTimeout(function(){n.remove();},1500);}
+function clock(m){var n=now(),x=n.h*60+n.i-m;return x<0?'':', '+t12(x);}
+function pulse(){
+ var svg=$('map'),box=$('tick');if(!svg||!box)return;
+ var L=D.people||[],n=L.length,early=Math.max(0,D.signersToday-n);
+ if(!n){later(pulse,1500);return;}
+ function say(i){var p=L[i];box.innerHTML='<b>'+fmt(early+Math.min(RUN.n,n))+'</b> '+(early+RUN.n===1?'person has':'people have')+' signed so far today<span>'+(p.t?esc(p.n||'Someone')+' in '+esc(p.t)+clock(p.m):'&nbsp;')+'</span>';}
+ if(calm()){RUN.n=n;say(n-1);return;}
+ (function step(){
+  if(!svg.isConnected||!box.isConnected)return;
+  if(D.people!==L){L=D.people;n=L.length;early=Math.max(0,D.signersToday-n);}
+  if(document.hidden){setTimeout(step,600);return;}
+  var first=RUN.n<n,per=first?Math.max(1,Math.ceil(n*90/SPAN)):1,w=first?Math.max(90,Math.min(650,SPAN/n)):420,k;
+  for(k=0;k<per;k++){if(first&&RUN.n>=n)break;var i=first?RUN.n++:(RUN.i++)%n;if(L[i].c)flash(L[i].c,!first||n<60);
+   if(performance.now()-RUN.at>(first?520:1600)||RUN.n===n&&first){RUN.at=performance.now();say(i);}else if(first)box.querySelector('b')?box.querySelector('b').textContent=fmt(early+RUN.n):say(i);}
+  setTimeout(step,w*(.6+.8*Math.random()));})();}
 function drawGrow(){
  var sum=0,v=D.daily.map(function(x){return sum+=x;}),W=640,H=300,n=v.length-1,k=D.signers/v[n],mx=D.signers,pt=v.map(function(y,i){return [(i/n*(W-20)+6).toFixed(1),(H-8-(y*k/mx)*(H-60)).toFixed(1)];});
  var line='M'+pt.map(function(p){return p.join(',');}).join('L'),z=pt[n];
  $('chart').setAttribute('viewBox','0 0 '+W+' '+H);
- $('chart').innerHTML='<path class="ar" d="'+line+'L'+z[0]+','+H+'L6,'+H+'Z"/><path class="ln" pathLength="1" d="'+line+'"/><circle cx="'+z[0]+'" cy="'+z[1]+'" r="8"/><text x="'+(z[0]-20)+'" y="'+(+z[1]-8)+'" text-anchor="end">'+fmt(D.signers)+'</text>';}
+ $('chart').innerHTML='<path class="ar" d="'+line+'L'+z[0]+','+H+'L6,'+H+'Z"/><path class="ln" pathLength="1" d="'+line+'"/><circle class="rip" cx="'+z[0]+'" cy="'+z[1]+'" r="8" style="transform-origin:'+z[0]+'px '+z[1]+'px"/><circle class="rip r2" cx="'+z[0]+'" cy="'+z[1]+'" r="8" style="transform-origin:'+z[0]+'px '+z[1]+'px"/><circle class="dot" cx="'+z[0]+'" cy="'+z[1]+'" r="8"/><text x="'+(z[0]-20)+'" y="'+(+z[1]-8)+'" text-anchor="end">'+fmt(D.signers)+'</text>';
+ var tx=$('chart').querySelector('text'),dot=$('chart').querySelector('.dot');
+ later(function(){count('grow',tx,function(n){tx.textContent=fmt(n);puff(dot,4);});},2500);}
 
 /* ---- book a meeting: any day up to 18 January, 7am to 10pm, except Christmas Day ---- */
 var BLOCK=[['2026-12-21','17:45','18:45']];
@@ -642,31 +692,78 @@ document.addEventListener('click',function(e){
  var L=B(),q=L[idx(L,cur)];if(!q||!b||b.classList.contains('said')||b.classList.contains('out'))return;
  var o=t.closest('[data-v]');
  if(o){var x=o.dataset.v;[].forEach.call(b.querySelectorAll('video'),function(z){z.pause();});if(!x){next();return;}
-  A[q.id]=x;colour(q,x);save();reply(esc(o.textContent));return;}
+  A[q.id]=x;colour(q,x);save();reply(o);return;}
  var a=t.closest('[data-a]');if(a){a.setAttribute('aria-pressed',a.getAttribute('aria-pressed')==='false');keepLab();return;}
- if(t.id==='keep'){[].forEach.call(b.querySelectorAll('[data-a]'),function(n){A['q:acts.'+n.dataset.a]=n.getAttribute('aria-pressed')==='true'?'y':'n';});A.p5=st('acts');save();reply(esc(t.textContent));return;}
- if(t.id==='send'){var c=$('cm').value.trim();if(!c){$('cm').focus();return;}N[q.id]=c;reply(esc(c.length>160?c.slice(0,157)+'…':c));return;}
+ if(t.id==='keep'){[].forEach.call(b.querySelectorAll('[data-a]'),function(n){A['q:acts.'+n.dataset.a]=n.getAttribute('aria-pressed')==='true'?'y':'n';});A.p5=st('acts');save();reply(t);return;}
+ if(t.id==='send'){var c=$('cm').value.trim();if(!c){$('cm').focus();return;}N[q.id]=c;reply(t);return;}
+ if(t.id==='sendq'){var w=$('cm').value.trim();if(!w){$('cm').focus();return;}if(!$('okq').checked){$('err').textContent='Please tick the box so that we can use your quote.';$('err').hidden=false;return;}N.quote=w;A.quote='y';save();reply(t);return;}
  if(t.closest('[data-skip]')){next();return;}
  var s=t.closest('.sg');if(s){pop(s.dataset.q);return;}
- var d=t.closest('[data-d]');if(d){MT.day=d.dataset.d;reply(long(MT.day));return;}
- var m=t.closest('[data-t]');if(m){MT.t=+m.dataset.t;reply(t12(MT.t));return;}
+ var d=t.closest('[data-d]');if(d){MT.day=d.dataset.d;reply(d);return;}
+ var m=t.closest('[data-t]');if(m){MT.t=+m.dataset.t;reply(m);return;}
  if(t.id==='book'){book();return;}
  b.classList.add('now'); /* a tap anywhere else skips the wait */
 });
 document.addEventListener('keydown',function(e){if(e.key==='Escape'){var p=document.querySelector('.pop');if(p)p.remove();}if((e.key==='Enter'||e.key===' ')&&e.target.matches&&e.target.matches('.sg')){e.preventDefault();pop(e.target.dataset.q);}});
 
-/* ---- gold dust in the dark, always very faint ---- */
-var DUST=[],cv=$('dust'),cx=cv.getContext('2d'),dpr=1;
+/* ---- stars, gold dust, and the torrent of emails ---- */
+var DUST=[],STAR=[],cv=$('dust'),cx=cv.getContext('2d'),dpr=Math.min(2,window.devicePixelRatio||1);
 function size(){cv.width=innerWidth*dpr;cv.height=innerHeight*dpr;}
-function mote(s){return {x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:.5+Math.random()*1.5,vx:(Math.random()-.5)*.1,vy:-.05-Math.random()*.16,a:.1+Math.random()*.4,p:Math.random()*6.3,s:s};}
-function spark(){if(calm())return;var b=document.querySelector('.num b,.fin .pic');if(!b)return;var q=b.getBoundingClientRect(),n=innerWidth<700?34:60;for(var i=0;i<n;i++){var a=Math.random()*6.283,v=.6+Math.random()*2.6;DUST.push({x:q.left+q.width*(.15+.7*Math.random()),y:q.top+q.height/2,r:.7+Math.random()*1.8,vx:Math.cos(a)*v,vy:Math.sin(a)*v-.6,a:.95,p:0,l:1});}}
-function dust(){
- size();addEventListener('resize',size);for(var i=0;i<(innerWidth<700?26:54);i++)DUST.push(mote());
- var t=0;(function f(){if(!document.hidden){t+=.02;cx.setTransform(dpr,0,0,dpr,0,0);cx.clearRect(0,0,innerWidth,innerHeight);
-  DUST=DUST.filter(function(d){d.x+=d.vx;d.y+=d.vy;if(d.l!=null){d.l-=.013;d.vx*=.975;d.vy=d.vy*.975+.012;if(d.l<=0)return false;}else{if(d.y<-5){d.y=innerHeight+5;d.x=Math.random()*innerWidth;}}
-   cx.globalAlpha=d.l!=null?d.a*d.l:d.a*(.55+.45*Math.sin(t+d.p));cx.fillStyle='#f0d58c';cx.beginPath();cx.arc(d.x,d.y,d.r,0,6.283);cx.fill();return true;});}
-  requestAnimationFrame(f);})();}
-if(!calm())dust();
+function bit(q,v,up,r,x){var a=Math.random()*6.283;if(DUST.length<420)DUST.push({x:x,y:q.top+q.height*(.3+.45*Math.random()),r:r*(.4+Math.random()),vx:Math.cos(a)*v,vy:Math.sin(a)*v-up,a:.95,l:1});}
+function spark(){if(calm())return;var b=document.querySelector('.num b,.fin .pic,.pc b');if(!b)return;var q=b.getBoundingClientRect(),n=innerWidth<700?34:60;for(var i=0;i<n;i++)bit(q,.6+Math.random()*2.6,.6,1.8,q.left+q.width*(.15+.7*Math.random()));}
+/* a few grains each time the number goes up, from the digits that changed */
+function puff(b,n){if(calm()||!n)return;var q=b.getBoundingClientRect();for(var i=0;i<n;i++)bit(q,.3+Math.random()*1.5,.5,1.6,q.left+q.width*(.62+.38*Math.random()));}
+function star(i){var g=Math.random();return {x:Math.random(),y:Math.random(),r:.45+Math.pow(Math.random(),3)*1.35,p:Math.random()*6.283,s:.5+Math.random()*1.9,c:g<.45?'#fff':g<.7?'#cfdcff':'#f6dc98',f:i%6===0,b:.35+Math.random()*.65};}
+function glint(x,y,l,a){cx.globalAlpha=a;cx.beginPath();cx.moveTo(x,y-l);cx.quadraticCurveTo(x,y,x+l*.72,y);cx.quadraticCurveTo(x,y,x,y+l);cx.quadraticCurveTo(x,y,x-l*.72,y);cx.quadraticCurveTo(x,y,x,y-l);cx.fill();}
+function sky(){
+ size();addEventListener('resize',size);for(var i=0;i<300;i++)STAR.push(star(i));
+ var t=0,last=performance.now(),spawn=0;
+ (function f(now){requestAnimationFrame(f);var dt=Math.min(50,now-last);last=now;if(document.hidden||dt<=0)return;t+=dt/1000;
+  var W=innerWidth,H=innerHeight,cov=document.body.dataset.ch==='c',n=Math.min(STAR.length,Math.round(W*H/(cov?4600:15000))),k;
+  cx.setTransform(dpr,0,0,dpr,0,0);cx.clearRect(0,0,W,H);
+  for(k=0;k<n;k++){var s=STAR[k],w=Math.pow(.5+.5*Math.sin(t*s.s+s.p),3),x=((s.x+t*.0006)%1)*W,y=s.y*H,mid=!cov&&Math.abs(x-W/2)<360,a=s.b*(.16+.84*w)*(cov?1:mid?.3:.65); /* quieter behind the words */
+   cx.fillStyle=s.c;cx.globalAlpha=a;cx.beginPath();cx.arc(x,y,s.r,0,6.283);cx.fill();
+   if(s.f&&w>.55&&!mid)glint(x,y,(cov?15:9)*(w-.55)/.45*(.5+s.r*.5),a);}
+  /* on the first screen, gold dust is drawn gently in towards the Start button */
+  if(cov){spawn+=dt;var bt=$('start');if(bt&&spawn>85){spawn=0;var q=bt.getBoundingClientRect(),an=Math.random()*6.283,d=130+Math.random()*(W<700?120:260),tx=q.left+q.width*(.08+.84*Math.random()),ty=Math.random()<.5?q.top:q.bottom;
+   DUST.push({w:0,sx:tx+Math.cos(an)*d*1.3,sy:ty+Math.sin(an)*d*.8,tx:tx,ty:ty,r:.6+Math.random()*1.5,k:(Math.random()-.5)*70,p:Math.random()*6.3,v:.00026+Math.random()*.0002});}}
+  cx.fillStyle='#f6dc98';
+  DUST=DUST.filter(function(d){
+   if(d.w!=null){if(!cov)return false;d.w+=dt*d.v;if(d.w>=1)return false;var e=d.w*d.w*(3-2*d.w),b=Math.sin(Math.PI*d.w),dx=d.tx-d.sx,dy=d.ty-d.sy,L=Math.hypot(dx,dy)||1,X=d.sx+dx*e-dy/L*d.k*b,Y=d.sy+dy*e+dx/L*d.k*b;
+    cx.globalAlpha=b*(.45+.55*Math.sin(t*7+d.p));if(cx.globalAlpha<0)return true;cx.beginPath();cx.arc(X,Y,d.r,0,6.283);cx.fill();return true;}
+   var z=dt/16.7;d.x+=d.vx*z;d.y+=d.vy*z;d.l-=.013*z;d.vx*=.975;d.vy=d.vy*.975+.012;if(d.l<=0)return false;
+   cx.globalAlpha=d.a*d.l;cx.beginPath();cx.arc(d.x,d.y,d.r,0,6.283);cx.fill();return true;});
+ })(last);}
+if(!calm())sky();
+
+/* emails fired into Parliament from both sides, like a machine gun, until it is knee-deep in them */
+function envelope(k,R){var c=document.createElement('canvas'),w=46,h=32;c.width=(w+4)*R;c.height=(h+4)*R;var x=c.getContext('2d');x.scale(R,R);x.translate(2,2);
+ x.fillStyle=['#fffdf6','#f3ecd9','#f0d488'][k];x.strokeStyle=['#9aa7c9','#b3a57d','#a77f30'][k];x.lineWidth=1.3;x.lineJoin='round';x.beginPath();x.rect(0,0,w,h);x.fill();x.stroke();
+ x.beginPath();x.moveTo(0,h);x.lineTo(w*.4,h*.5);x.moveTo(w,h);x.lineTo(w*.6,h*.5);x.stroke();x.fillStyle=['#fff','#faf4e4','#f9e3a6'][k];x.beginPath();x.moveTo(0,0);x.lineTo(w/2,h*.62);x.lineTo(w,0);x.closePath();x.fill();x.stroke();
+ if(k===1){x.fillStyle='#d8343c';x.beginPath();x.arc(w/2,h*.6,4.6,0,6.283);x.fill();}return c;}
+function storm(){
+ var im=document.querySelector('.pal img'),tx=document.querySelector('.num.two');if(!im||!tx)return;
+ var c=document.createElement('canvas');c.className='storm';c.setAttribute('aria-hidden','true');$('app').appendChild(c);
+ var x=c.getContext('2d'),R=Math.min(2,window.devicePixelRatio||1),pile=document.createElement('canvas'),px=pile.getContext('2d'),E=[0,1,2].map(function(k){return envelope(k,R);}),W,H,q,u,G,fly=[],hits=[],down=0,small;
+ function lay(){
+  W=innerWidth;H=innerHeight;small=W<700;c.width=pile.width=W*R;c.height=pile.height=H*R;down=0;q=im.getBoundingClientRect();u=tx.getBoundingClientRect();
+  var p=tx.querySelector('p').getBoundingClientRect(),left=Math.min(p.left,tx.querySelector('b').getBoundingClientRect().left);G=[];
+  /* every line of fire passes under the words, never across them */
+  var mx=q.left+q.width/2,my=q.top+q.height*.62,f=Math.max(0,(left-14+50)/(mx+50)),top=Math.max(-60,(u.bottom+16-my*f)/(1-f)),bot=Math.min(H-20,q.bottom+(small?10:60)),n=small?3:5;
+  for(var s=-1;s<2;s+=2)for(var i=0;i<n;i++)G.push({s:s,y:top+(bot-top)*i/(n-1),n:0,at:Math.random()*900+(i*130)});}
+ function shot(g){var k=Math.random(),r=small?.5:.82;fly.push({x:g.s<0?-40:W+40,y:g.y+(Math.random()-.5)*16,tx:q.left+q.width*(.07+.86*Math.random()),ty:q.top+q.height*(.42+.46*Math.random()),p:0,v:1/(620+Math.random()*420),e:k<.62?0:k<.86?1:2,r:r*(.8+Math.random()*.4),a:(Math.random()-.5)*.5,sp:(Math.random()-.5)*1.6,b:(Math.random()-.5)*46});}
+ function put(g,e,X,Y,r,a,o){g.save();g.globalAlpha=o;g.translate(X,Y);g.rotate(a);g.scale(r/R,r/R);g.drawImage(E[e],-E[e].width/2,-E[e].height/2);g.restore();}
+ function land(){if(down>520)return;down++;var z=(Math.random()+Math.random()+Math.random())/1.5-1,hgt=Math.min(q.height*.2,down*.16)*(1-.75*z*z);px.setTransform(R,0,0,R,0,0);put(px,Math.random()<.7?0:Math.random()<.6?1:2,q.left+q.width*(.5+z*.56),q.bottom-(small?9:15)-Math.random()*hgt,small?.34:.56,(Math.random()-.5)*1.5,1);}
+ lay();var onr=function(){if(!c.isConnected){removeEventListener('resize',onr);return;}lay();};addEventListener('resize',onr);
+ if(calm()){for(var i=0;i<260;i++)land();x.drawImage(pile,0,0);for(i=0;i<16;i++){shot(G[i%G.length]);var e=fly[i],pp=.2+.6*Math.random();x.setTransform(R,0,0,R,0,0);put(x,e.e,e.x+(e.tx-e.x)*pp,e.y+(e.ty-e.y)*pp,e.r,e.a,1);}return;}
+ var T0=performance.now(),last=T0;
+ (function f(now){if(!c.isConnected)return;requestAnimationFrame(f);var dt=Math.min(50,now-last),el=now-T0;last=now;if(dt<=0)return;
+  G.forEach(function(g){while(el>g.at){shot(g);if(g.n<=0)g.n=7+Math.floor(Math.random()*12);g.n--;g.at+=g.n?46+Math.random()*22:(small?420:260)+Math.random()*460;if(el-g.at>400)g.at=el;}});
+  x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,c.width,c.height);x.globalAlpha=1;x.drawImage(pile,0,0);x.setTransform(R,0,0,R,0,0);
+  hits=hits.filter(function(h){h.l-=dt/260;if(h.l<=0)return false;var g=x.createRadialGradient(h.x,h.y,0,h.x,h.y,h.r);g.addColorStop(0,'rgba(255,246,214,'+(.95*h.l).toFixed(2)+')');g.addColorStop(1,'rgba(255,214,120,0)');x.globalAlpha=1;x.fillStyle=g;x.beginPath();x.arc(h.x,h.y,h.r,0,6.283);x.fill();return true;});
+  fly=fly.filter(function(e){e.p+=dt*e.v;if(e.p>=1){hits.push({x:e.tx,y:e.ty,r:(small?9:17)*(.7+Math.random()*.7),l:1});if(Math.random()<.42)land();return false;}
+   for(var k=2;k>=0;k--){var p=e.p-k*.035;if(p<0)continue;var m=Math.sin(Math.PI*p)*e.b;put(x,e.e,e.x+(e.tx-e.x)*p,e.y+(e.ty-e.y)*p+m,e.r*(1-.56*p),e.a+e.sp*p,(k?.26/k:1)*Math.min(1,(1-p)*7));}return true;});
+ })(T0);}
 
 /* ---- start ---- */
 function get(u){return fetch(u).then(function(r){if(!r.ok)throw 0;return r.json();});}
