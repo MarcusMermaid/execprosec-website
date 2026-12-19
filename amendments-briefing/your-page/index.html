@@ -580,8 +580,7 @@ function count(k,e,put){
  if(s.v==null)s.v=live(k)[0]-behind(k);
  if(calm()){s.v=live(k)[0];out(s.v);climb();return;}
  if(put){out(s.v);setTimeout(climb,700);return;}
- var t0=performance.now(),from=s.seen?s.v:0,ms=s.seen?1:1100;s.seen=1; /* the first time, it rushes up from nothing */
- (function f(now){if(!e.isConnected)return;var x=Math.min(1,Math.max(0,(now-t0)/ms)),y=1-Math.pow(1-x,4);out(Math.round(from+(s.v-from)*y));if(x<1)requestAnimationFrame(f);else{spark();setTimeout(climb,350);}})(t0);
+ out(s.v);spark();setTimeout(climb,700); /* it starts at today's earlier figure, never at nought */
 }
 function percent(b){if(!b)return;var to=+b.dataset.pc,t0=performance.now();if(calm())return;
  (function f(now){if(!b.isConnected)return;var x=Math.min(1,Math.max(0,(now-t0)/1900)),y=1-Math.pow(1-x,3);b.textContent=Math.round(to*y)+'%';if(x<1)requestAnimationFrame(f);else spark();})(t0);}
