@@ -609,7 +609,9 @@ body.ticker-on .foot{padding-bottom:90px}
 .hero-text .ht-total span{display:block;margin-top:6px;font-size:16px;color:var(--on-navy)}
 /* the bar towards 100,000 (Marcus, 1 Dec 2026): people sign to top it up */
 .hero-text .ht-total.has-goal{border-bottom:0;padding-bottom:0;margin-bottom:0}
-.cta-note{max-width:60ch;margin:18px auto 0;font-size:14.5px;line-height:1.65;color:var(--on-navy-2)}
+.cta p.cta-note{max-width:60ch;margin:18px auto 0;font-size:14.5px;line-height:1.65;color:var(--on-navy-2)}
+.btn.btn-fund{background:none;border:1px solid rgba(221,188,102,.6);color:var(--gold);box-shadow:none}
+.btn.btn-fund:hover{background:rgba(221,188,102,.12)}
 .goal100{position:relative}
   /* Reached: the bar lights up and stays lit. The fireworks are their own canvas over the window. */
   .goal100.reached .g-bar i{background:linear-gradient(90deg,var(--gold),#fff3cf,var(--gold));
@@ -1011,7 +1013,7 @@ body.ticker-on .foot{padding-bottom:90px}
   <div class="wrap">
     <h2>Add your voice</h2>
     <p id="ctaText">Add your name, so it stands with everyone else asking the House of Lords to cover every lawmaker when it votes on Tuesday 19 January, and fund the work that puts the amendment in front of peers.</p>
-    <div class="cta-btns"><a class="btn" href="/petition/sign/?ref=results">Sign the petition</a><a class="btn" href="/donate?ref=results-cta">Fund the campaign</a><button class="btn btn-share" type="button" data-share="bottom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg><span>Copy the link to share</span></button></div>
+    <div class="cta-btns"><a class="btn" href="/petition/sign/?ref=results">Sign the petition</a><a class="btn btn-fund" href="/donate?ref=results-cta">Fund the campaign</a><button class="btn btn-share" type="button" data-share="bottom"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"/><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"/></svg><span>Copy the link to share</span></button></div>
     <span class="sb-done" aria-live="polite"></span>
     <p class="cta-note">When you sign we will ask for your permission to write to members of the House of Lords on your behalf, so that one name becomes one letter. Nothing goes out in your name until you give it.</p>
   </div>
