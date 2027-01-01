@@ -77,3 +77,7 @@
 # van3: AdVan back
 /van3 /petition/?ref=qr-van3 302
 /van3/ /petition/?ref=qr-van3 302
+
+# The 7 December watch party is over; its page is gone (Marcus, 1 Jan 2027)
+/watch-party /petition/ 301
+/watch-party/* /petition/ 301
