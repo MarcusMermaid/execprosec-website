@@ -651,12 +651,15 @@ legend{padding:0;margin:0 0 8px;font-size:14px;font-weight:600;line-height:1.4;c
 .pk-press{padding:20px 16px 16px;display:flex;flex-direction:column}
 .pk-press h3{font-size:20px;margin:0 0 14px}
 .ps-wall{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,1fr);gap:7px}
-.ps-wall li{grid-column:span 3;height:52px;box-sizing:border-box;border-radius:8px;background:#fff;display:grid;place-items:center;padding:9px 10px;box-shadow:0 4px 12px rgba(0,0,0,.3)}
+.ps-wall li{grid-column:span 3;height:48px;box-sizing:border-box;border-radius:8px;background:#fff;display:grid;place-items:center;padding:9px 10px;box-shadow:0 4px 12px rgba(0,0,0,.3)}
 .ps-wall li.s2{grid-column:span 2;padding:7px 8px}
 .ps-wall img{display:block;max-width:100%;max-height:26px;width:auto;height:auto}
 .ps-wall img.tall{max-height:38px}
 .ps-wall svg{display:block;width:100%;height:26px}
-.ps-foot{margin:auto 0 0;padding-top:12px;font-size:13px;line-height:1.4;color:var(--on-navy-2)}
+.ps-foot{margin:auto 0 0;padding-top:10px;font-size:13px;line-height:1.4;color:var(--on-navy-2)}
+.ps-still{margin:12px 0 0;padding:0}
+.ps-still img{display:block;width:100%;height:auto;border-radius:8px;box-shadow:0 6px 18px rgba(0,0,0,.34)}
+.ps-still figcaption{margin:7px 0 0;font-size:12.5px;line-height:1.4;color:var(--on-navy-2)}
 /* the emails: envelopes fly in from outside and hit Parliament, which flashes */
 .pk-mail{padding:20px 16px 16px;display:flex;flex-direction:column}
 .pk-mail h3{font-size:22px;line-height:1.15}
@@ -1013,7 +1016,7 @@ html.dk-open,html.dk-open body{overflow:hidden}
     <div class="card-head">
       <p class="ok-kick" id="moneyOk" hidden><i aria-hidden="true">✓</i><span>Thank you for funding the campaign</span></p>
       <p class="sigtop" id="sigTop" hidden><i class="sdot" aria-hidden="true"></i><span><b id="sigTopN">&nbsp;</b> people have signed</span></p>
-      <div class="vr-note" id="vrNote" role="status"><b>The House of Lords voted against the amendment.</b>Baroness Jones put it to a vote on 7 December. We’re reeling from the disgusting response of the House of Lords, and we are regathering. This campaign is going to continue, and this petition is going to grow. We’ll announce the plan going forward soon.</div>
+      <div class="vr-note" id="vrNote" role="status"><b>Third Reading in the House of Lords is on Tuesday 19 January.</b>It is the last chance to amend the Bill there. We are asking peers to table our amendment for it, and every signature is part of the case we put to them.</div>
       <p class="kicker">Petition to Press &amp; Parliament</p>
       <h1>Include all lawmakers under the <em>Hillsborough&nbsp;Law</em></h1>
       <p class="explain-fast">Parliament is about to make lying to the public a crime for ministers, police, nurses and civil servants, but not for MPs and peers themselves. Sign to put them under their own law.</p>
@@ -1064,7 +1067,7 @@ html.dk-open,html.dk-open body{overflow:hidden}
       <div class="hp" aria-hidden="true"><label>Leave this empty <input id="website" name="website" tabindex="-1" autocomplete="off"></label></div>
       <p class="fine">By signing, you agree to our <a href="https://execprosec.org/terms/#petitions" target="_blank" rel="noopener">Terms</a> and <a href="https://execprosec.org/terms/#privacy" target="_blank" rel="noopener">Privacy Policy</a>.</p>
       <p class="promise"><b>This campaign continues.</b> Parliamentarians and journalists will be sent the data from this petition.</p>
-      <p class="explain">End the carve-out for lawmakers (MPs, peers, MSPs, MSs and MLAs) from the duty of candour and the offence of misleading the public in the <a class="bill-link" href="https://bills.parliament.uk/bills/4019" target="_blank" rel="noopener">Public Office (Accountability) Bill</a>,<sup class="ref"><a href="https://bills.parliament.uk/publications/68275/documents/8957#sched_2__para_2__subpara_4__intro" target="_blank" rel="noopener" title="Source 1">1</a></sup> for reckless or intentionally deceitful acts outside the proceedings of their parliaments:<sup class="ref"><a href="https://www.legislation.gov.uk/aep/WillandMarSess2/1/2/introduction" target="_blank" rel="noopener" title="Source 2">2</a></sup> on TV and radio, on social media, at events, etc.</p>
+      <p class="explain">End the carve-out for lawmakers (MPs, peers, MSPs, MSs and MLAs) from the duty of candour and the offence of misleading the public in the <a class="bill-link" href="https://bills.parliament.uk/bills/4019" target="_blank" rel="noopener">Public Office (Accountability) Bill</a>,<sup class="ref"><a href="https://bills.parliament.uk/publications/68275/documents/8957#sched_2__para_2__subpara_4__intro" target="_blank" rel="noopener" title="Source 1">1</a></sup> for intentionally deceitful acts outside the proceedings of their parliaments:<sup class="ref"><a href="https://www.legislation.gov.uk/aep/WillandMarSess2/1/2/introduction" target="_blank" rel="noopener" title="Source 2">2</a></sup> on TV and radio, on social media, at events, etc.</p>
       <button class="btn" type="submit" id="signBtn">Sign the petition</button>
     </form>
 
@@ -1112,7 +1115,7 @@ html.dk-open,html.dk-open body{overflow:hidden}
     <div class="panel" id="ppitch" hidden>
      <div class="gv">
       <div class="pk-top"><p class="ok-kick" id="gvOk"><i aria-hidden="true">&#10003;</i><span id="gvOkTxt">Signature confirmed</span></p><button type="button" class="pk-skip" id="pkSkip">Skip to give &rsaquo;</button></div>
-      <p class="pause-note" id="gvPause" hidden><b>Emails to lawmakers are paused</b> in the aftermath of the Report stage vote, while we adjust our strategy.</p>
+      <p class="pause-note" id="gvPause" hidden><b>We will ask your permission</b> before we write to any member of the House of Lords on your behalf. Nothing goes out in your name without it.</p>
       <h2 id="gvH" hidden>This campaign <em>continues</em>. Help us keep going.</h2>
       <p class="gv-lead" id="gvLead" hidden><span class="gv-days" id="gvDays" hidden></span></p>
       <!-- 8 Dec 2026, Marcus: "more like our slide deck thing". Our work so far, one part of the campaign at a time,
@@ -1166,11 +1169,12 @@ html.dk-open,html.dk-open body{overflow:hidden}
             <li style="--i:3"><svg viewBox="0 0 200 40" role="img" aria-label="The Guardian"><text x="100" y="29" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-weight="700" font-size="27" fill="#052962">The Guardian</text></svg></li>
             <li style="--i:4"><svg viewBox="0 0 200 40" role="img" aria-label="The Times"><text x="100" y="30" text-anchor="middle" font-family="'Times New Roman',Times,serif" font-weight="700" font-size="28" fill="#000" letter-spacing="2">THE TIMES</text></svg></li>
             <li style="--i:5"><svg viewBox="0 0 220 40" role="img" aria-label="The Independent"><text x="110" y="29" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-weight="700" font-size="25" fill="#000">The Independent</text></svg></li>
-            <li style="--i:6"><svg viewBox="0 0 170 40" role="img" aria-label="GB News"><text x="85" y="30" text-anchor="middle" font-family="'Arial Black',Arial,sans-serif" font-weight="900" font-size="26" fill="#0b1f4d" letter-spacing="1">GB NEWS</text></svg></li>
+            <li style="--i:6"><img data-src="/_web/pitch/press/gb-news.svg" alt="GB News" draggable="false"></li>
             <li style="--i:7"><img data-src="/_web/pitch/press/sunday-telegraph.svg" alt="The Sunday Telegraph" draggable="false"></li>
             <li style="--i:8"><img data-src="/_web/pitch/press/daily-express.svg" alt="Daily Express" draggable="false"></li>
           </ul>
-          <p class="ps-foot">Including national press coverage the weekend before the vote.</p>
+          <figure class="ps-still"><img data-src="/_web/pitch/press/gbnews-studio.jpg" alt="Marcus J Ball being interviewed about the Bill in the GB News studio" width="1200" height="608" draggable="false"><figcaption>Marcus on GB News, interviewed by Christopher Hope.</figcaption></figure>
+          <p class="ps-foot">National press covered this through the Lords stages, and we are going back to them for Third Reading.</p>
         </section>
         <section class="pk-s pk-mail" id="pkMail">
           <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="pmEnv"><rect x=".6" y=".6" width="28.8" height="19.8" rx="2.6" fill="#fff"/><path d="M1.8 2 L15 11.4 L28.2 2" fill="none" stroke="#041440" stroke-width="1.6" stroke-linejoin="round"/><circle cx="15" cy="14.2" r="5.2" fill="#ddbc66"/><text x="15" y="17.3" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="8.6" fill="#041440">@</text></g></defs></svg>
@@ -1231,7 +1235,7 @@ html.dk-open,html.dk-open body{overflow:hidden}
 
     <!-- 3b: share the link -->
     <div class="panel" id="pshare" hidden>
-      <p class="pause-note" id="shPause" hidden><b>Emails to lawmakers are paused</b> in the aftermath of the Report stage vote, while we adjust our strategy.</p>
+      <p class="pause-note" id="shPause" hidden><b>We will ask your permission</b> before we write to any member of the House of Lords on your behalf. Nothing goes out in your name without it.</p>
       <h2>Share the petition.</h2>
       <p class="sub">Paste the link wherever you talk to people: WhatsApp, Facebook, Instagram, X, email or a group chat.</p>
       <span class="share-link" id="shareLink">https://execprosec.org/petition/?ref=share</span>
@@ -1262,7 +1266,7 @@ html.dk-open,html.dk-open body{overflow:hidden}
     <div class="panel" id="ppeer" hidden>
       <p class="ok-kick" id="peerOk" hidden><i aria-hidden="true">✓</i><span id="peerOkTxt">Signature confirmed</span></p>
       <h2 id="peerH">Now email a member of the House of Lords.</h2>
-      <div class="why" id="peerWhyBox"><b>Why this matters</b><span id="peerWhy">Peers vote on this on 7 December. They have no constituents, so a letter from a member of the public stands out, most of all from someone who votes for their party.</span></div>
+      <div class="why" id="peerWhyBox"><b>Why this matters</b><span id="peerWhy">Third Reading in the House of Lords is on 19 January. Peers have no constituents, so a letter from a member of the public stands out, most of all from someone who votes for their party.</span></div>
       <div id="peerPick">
         <p class="sub">Which party did you vote for in 2024? We'll match you with a peer from that party.</p>
         <div class="pp-grid" id="ppGrid" role="group" aria-label="Which party did you vote for in 2024?"></div>
@@ -1348,7 +1352,7 @@ html.dk-open,html.dk-open body{overflow:hidden}
       <div class="donebig" id="doneTick" aria-hidden="true" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
       <h2 id="doneH">Thank you, <span class="me-first"></span>.</h2>
       <p class="sub" id="doneS"></p>
-      <p class="pause-note" id="donePause" hidden><b>Emails to lawmakers are paused</b> in the aftermath of the Report stage vote, while we adjust our strategy.</p>
+      <p class="pause-note" id="donePause" hidden><b>We will ask your permission</b> before we write to any member of the House of Lords on your behalf. Nothing goes out in your name without it.</p>
       <p class="sub" id="doneNext" hidden><b>Next, add your name to our petition.</b> It takes 30 seconds.</p>
       <button class="btn" type="button" id="doneSign" hidden>Sign our petition</button>
       <a class="btn" id="doneSee" href="/petition/" style="text-decoration:none;padding:14px 18px;line-height:1.3;height:auto" hidden>Done. Now show me the data from everyone who has signed</a>
@@ -1551,7 +1555,7 @@ html.dk-open,html.dk-open body{overflow:hidden}
 <blockquote>"We cannot credibly legislate for honesty in public life while exempting ourselves."<cite>Lord Knight of Weymouth (Labour), 26 February 2026</cite></blockquote>
 <blockquote>"I do not understand why politicians like us should be held to a lower standard of honesty than other public officials."<cite>Baroness Jones of Moulsecoomb (Green), 12 October 2026</cite></blockquote>
 <blockquote>"if you deliberately mislead then you should face the same consequences as everybody else."<cite>Baroness Bowles of Berkhamsted (Liberal Democrat), 12 October 2026</cite></blockquote>
-<p>Peers voted on including lawmakers separately from the rest of the Bill, on 7 December. Public pressure changes votes, and that is what this petition is for.</p>
+<p>Third Reading in the House of Lords, on 19 January, is the last chance to amend the Bill there, and including lawmakers is voted on separately from the rest of it. Public pressure changes votes, and that is what this petition is for.</p>
 </div></details>
 
 <details><summary>Including MPs could put the whole Hillsborough Law at risk.</summary><div class="ans">
@@ -1591,7 +1595,7 @@ html.dk-open,html.dk-open body{overflow:hidden}
   // from it. Nothing is sent to an MP for anyone: signers email their MP from their own address.
   var API = 'https://central-2-mcp-production.up.railway.app/public/';
   // The day of the vote: Monday 7 December 2026 (Marcus, 21 Nov 2026).
-  var VOTE_DATE = '2026-12-07';
+  var VOTE_DATE = '2027-01-19';            // Third Reading in the House of Lords (Marcus, 1 Jan 2027)
   var VOTE_ESTIMATED = false;
   // Where the visitor came from (?ref=ig on a link, or the site that sent them), kept with the signature.
   var REF = ((location.search.match(/[?&](?:ref|utm_source)=([\w.\-]{1,40})/) || [])[1] ||
@@ -2085,11 +2089,9 @@ html.dk-open,html.dk-open body{overflow:hidden}
   function renderDeadline() {
     var d = new Date(VOTE_DATE + 'T00:00:00'), days = Math.ceil((d - new Date()) / 86400000);
     var when = d.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' });
-    var head = days > 1 ? days + ' days left to sign.' : days === 1 ? 'Last day to sign.' : 'Parliament votes today.';
-    var line = VOTE_ESTIMATED
-      ? 'Vote expected ' + when + ' (estimate: date not yet announced).'
-      : 'Parliament votes on ' + when + '.';
-    $('deadlineTxt').innerHTML = '<b>The House of Lords voted against the amendment.</b> <small>This campaign continues. We\u2019ll announce the plan going forward soon.</small>';   // Marcus, 7 Dec 2026, after the vote
+    var head = days > 1 ? days + ' days until Third Reading.' : days === 1 ? 'Third Reading is tomorrow.' : 'Third Reading is today.';
+    var line = 'The House of Lords sits on ' + when + '. We are asking peers to table our amendment for it.';
+    $('deadlineTxt').innerHTML = '<b>' + head + '</b> <small>' + line + '</small>';   // Marcus, 1 Jan 2027: pointed at Third Reading
   }
 
   // ---------------------------------------------------------------- MPs
@@ -4134,13 +4136,13 @@ html.dk-open,html.dk-open body{overflow:hidden}
     'What\'s happening. Lying to the public is becoming a crime in the UK. The Hillsborough Law, officially the Public Office (Accountability) Bill, creates a new offence of misleading the public. It covers civil servants, NHS staff, government ministers, police and the military.',
     'What\'s happening. But MPs, peers and all devolved legislators are left out. That\'s 90% of all the nation\'s top law makers. "We therefore take the view that it is not appropriate to extend the offence to Back-Bench parliamentarians." Lord Lemos, for the Government, House of Lords, 12 October 2026.',
     'What we\'re doing. Our amendments would include all UK legislators. The offence would apply only outside Parliamentary proceedings: on TV, radio, online or at events. "We cannot credibly legislate for honesty in public life while exempting ourselves." Lord Knight of Weymouth, House of Lords, 26 February 2026.',
-    'What we\'re doing. We\'ve found enough peers to force a vote in the House of Lords on 7 December. Parliament must choose: vote to include lawmakers under their own law, or humiliate itself with hypocrisy written into statute.',
+    'What we\'re doing. Third Reading in the House of Lords is on Tuesday 19 January, the last chance to amend the Bill there. We are asking peers to table our amendment for it, so Parliament has to choose: include lawmakers under their own law, or write themselves out of it.',
     'Why it matters. Lies that lead us into war, manipulate referendum results or conceal why people died must carry criminal consequences, even when the people telling them make the law. "The following exemptions have been brought to my attention by campaigner Marcus Ball of ExecProsec." Baroness Jones of Moulsecoomb, House of Lords, 26 February 2026.',
     'Why we need you. This whole campaign is funded by the public.' + DK_BAND.replace('this campaign', 'it') + ' My name is Marcus Ball. For ten and a half years I\'ve worked full time to criminalise lying in politics.',
-    'Why we need you. Before 7 December, every MP and peer needs to see that the public is watching. We need your help to pay for adverts where MPs and peers will see them, and to email all these politicians at exactly the right moment, before the vote and on the day of the vote.',
-    'What your money pays for. Adverts that MPs and peers can\'t miss. Artist\'s impression of our poster at Westminster tube station. Booked: our poster at Westminster station, the tube stop for Parliament, from 30 November to 13 December.',
-    'What your money pays for. Booked: a PR firm, to get our campaign into the national press before the vote. Next: a leaflet sent to the address of every MP and peer before they vote. In progress: more of our videos, to make this campaign as big as possible.',
-    'What your money can do. The more we raise, the more MPs and peers see us before they vote. Win the vote on 7 December, and our amendment goes into the Bill: the people who make our laws would be included in them. Lose, and lawmakers write themselves out of their own law.'
+    'Why we need you. Before 19 January, every MP and peer needs to see that the public is watching. We need your help to pay for adverts where MPs and peers will see them, and to put our amendment in front of every member of the House of Lords in time for Third Reading.',
+    'What your money pays for. Adverts that MPs and peers can\'t miss. Artist\'s impression of our poster at Westminster tube station. Booked: our poster at Westminster station, the tube stop for Parliament.',
+    'What your money pays for. Booked: a PR firm, to get our campaign into the national press before Third Reading. Next: a leaflet sent to the address of every MP and peer before they vote. In progress: more of our videos, to make this campaign as big as possible.',
+    'What your money can do. The more we raise, the more MPs and peers see us before they vote. Win the vote at Third Reading on 19 January, and our amendment goes into the Bill: the people who make our laws would be included in them.'
   ];
   var dk = { at: 0, want: 0, most: 0, n: 0, freq: 'once', amt: 10, open: false };   // a £10 one-off first (Marcus, 25 Nov 2026)
   // On /fund/ the pitch sits in the petition page's box (Marcus, 25 Nov 2026: "a box overlay over the top of the
