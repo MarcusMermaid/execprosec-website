@@ -651,15 +651,14 @@ legend{padding:0;margin:0 0 8px;font-size:14px;font-weight:600;line-height:1.4;c
 .pk-press{padding:20px 16px 16px;display:flex;flex-direction:column}
 .pk-press h3{font-size:20px;margin:0 0 14px}
 .ps-wall{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,1fr);gap:7px}
-.ps-wall li{grid-column:span 3;height:48px;box-sizing:border-box;border-radius:8px;background:#fff;display:grid;place-items:center;padding:9px 10px;box-shadow:0 4px 12px rgba(0,0,0,.3)}
-.ps-wall li.s2{grid-column:span 2;padding:7px 8px}
+.ps-wall li{grid-column:span 2;height:48px;box-sizing:border-box;border-radius:8px;background:#fff;display:grid;place-items:center;padding:9px 10px;box-shadow:0 4px 12px rgba(0,0,0,.3)}
+.ps-wall li.s2{padding:7px 8px}
 .ps-wall img{display:block;max-width:100%;max-height:26px;width:auto;height:auto}
-.ps-wall img.tall{max-height:38px}
+.ps-wall img.tall{max-height:34px}
 .ps-wall svg{display:block;width:100%;height:26px}
-.ps-foot{margin:auto 0 0;padding-top:10px;font-size:13px;line-height:1.4;color:var(--on-navy-2)}
-.ps-still{margin:12px 0 0;padding:0}
-.ps-still img{display:block;width:100%;height:auto;border-radius:8px;box-shadow:0 6px 18px rgba(0,0,0,.34)}
-.ps-still figcaption{margin:7px 0 0;font-size:12.5px;line-height:1.4;color:var(--on-navy-2)}
+.ps-still{margin:11px 0 0;padding:0;flex:1 1 auto;min-height:96px;display:flex;flex-direction:column}
+.ps-still img{display:block;width:100%;flex:1 1 auto;min-height:0;max-height:196px;object-fit:cover;object-position:50% 36%;border-radius:8px;box-shadow:0 6px 18px rgba(0,0,0,.34)}
+.ps-still figcaption{flex:0 0 auto;margin:6px 0 0;font-size:12px;line-height:1.35;color:var(--on-navy-2)}
 /* the emails: envelopes fly in from outside and hit Parliament, which flashes */
 .pk-mail{padding:20px 16px 16px;display:flex;flex-direction:column}
 .pk-mail h3{font-size:22px;line-height:1.15}
@@ -713,7 +712,7 @@ legend{padding:0;margin:0 0 8px;font-size:14px;font-weight:600;line-height:1.4;c
   .pk-s.on .pk-cap,.pk-s.on .pr-t,.pk-s.on.pk-press>*,.pk-s.on.pk-mail>p,.pk-s.on.pk-mail>h3,.pk-s.on.pk-ask>*{animation:pkUp .7s cubic-bezier(.2,.8,.2,1) .12s both}
   .pk-s.on.pk-press>h3,.pk-s.on.pk-mail>h3,.pk-s.on.pk-ask>h3{animation-delay:.2s}
   .pk-s.on.pk-press>.ps-wall,.pk-s.on.pk-mail>.pm-sub,.pk-s.on.pk-ask>.pa-lead{animation-delay:.28s}
-  .pk-s.on.pk-press>.ps-foot,.pk-s.on.pk-mail>.pm-fig,.pk-s.on.pk-ask>.pa-why{animation-delay:.5s}
+  .pk-s.on.pk-press>.ps-still,.pk-s.on.pk-mail>.pm-fig,.pk-s.on.pk-ask>.pa-why{animation-delay:.5s}
   .pk-s.on.pk-mail>.pm-tx,.pk-s.on.pk-ask>.pa-why~*{animation-delay:.62s}
   .pk-s.on .pk-pill{animation:pkPop .55s cubic-bezier(.3,1.5,.5,1) .45s both}
   .pk-s.on .pk-img{animation:gvKb 15s ease-in-out infinite alternate}
@@ -1166,15 +1165,14 @@ html.dk-open,html.dk-open body{overflow:hidden}
             <li class="s2" style="--i:0"><img data-src="/_web/pitch/press/bbc-news.svg" alt="BBC News" class="tall" draggable="false"></li>
             <li class="s2" style="--i:1"><img data-src="/_web/pitch/press/sky-news.svg" alt="Sky News" draggable="false"></li>
             <li class="s2" style="--i:2"><img data-src="/_web/pitch/press/lbc.svg" alt="LBC" class="tall" draggable="false"></li>
-            <li style="--i:3"><svg viewBox="0 0 200 40" role="img" aria-label="The Guardian"><text x="100" y="29" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-weight="700" font-size="27" fill="#052962">The Guardian</text></svg></li>
-            <li style="--i:4"><svg viewBox="0 0 200 40" role="img" aria-label="The Times"><text x="100" y="30" text-anchor="middle" font-family="'Times New Roman',Times,serif" font-weight="700" font-size="28" fill="#000" letter-spacing="2">THE TIMES</text></svg></li>
-            <li style="--i:5"><svg viewBox="0 0 220 40" role="img" aria-label="The Independent"><text x="110" y="29" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-weight="700" font-size="25" fill="#000">The Independent</text></svg></li>
-            <li style="--i:6"><img data-src="/_web/pitch/press/gb-news.svg" alt="GB News" draggable="false"></li>
-            <li style="--i:7"><img data-src="/_web/pitch/press/sunday-telegraph.svg" alt="The Sunday Telegraph" draggable="false"></li>
-            <li style="--i:8"><img data-src="/_web/pitch/press/daily-express.svg" alt="Daily Express" draggable="false"></li>
+            <li class="s2" style="--i:3"><svg viewBox="0 0 200 40" role="img" aria-label="The Guardian"><text x="100" y="29" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-weight="700" font-size="27" fill="#052962">The Guardian</text></svg></li>
+            <li class="s2" style="--i:4"><svg viewBox="0 0 200 40" role="img" aria-label="The Times"><text x="100" y="30" text-anchor="middle" font-family="'Times New Roman',Times,serif" font-weight="700" font-size="28" fill="#000" letter-spacing="2">THE TIMES</text></svg></li>
+            <li class="s2" style="--i:5"><svg viewBox="0 0 220 40" role="img" aria-label="The Independent"><text x="110" y="29" text-anchor="middle" font-family="Georgia,'Times New Roman',serif" font-weight="700" font-size="25" fill="#000">The Independent</text></svg></li>
+            <li class="s2" style="--i:6"><img data-src="/_web/pitch/press/gb-news.svg" alt="GB News" draggable="false"></li>
+            <li class="s2" style="--i:7"><img data-src="/_web/pitch/press/sunday-telegraph.svg" alt="The Sunday Telegraph" draggable="false"></li>
+            <li class="s2" style="--i:8"><img data-src="/_web/pitch/press/daily-express.svg" alt="Daily Express" draggable="false"></li>
           </ul>
-          <figure class="ps-still"><img data-src="/_web/pitch/press/gbnews-studio.jpg" alt="Marcus J Ball being interviewed about the Bill in the GB News studio" width="1200" height="608" draggable="false"><figcaption>Marcus on GB News, interviewed by Christopher Hope.</figcaption></figure>
-          <p class="ps-foot">National press covered this through the Lords stages, and we are going back to them for Third Reading.</p>
+          <figure class="ps-still"><img data-src="/_web/pitch/press/gbnews-studio.jpg" alt="Marcus J Ball being interviewed about the Bill in the GB News studio" width="1200" height="608" draggable="false"><figcaption>Marcus on GB News, interviewed by Christopher Hope, 6 December.</figcaption></figure>
         </section>
         <section class="pk-s pk-mail" id="pkMail">
           <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="pmEnv"><rect x=".6" y=".6" width="28.8" height="19.8" rx="2.6" fill="#fff"/><path d="M1.8 2 L15 11.4 L28.2 2" fill="none" stroke="#041440" stroke-width="1.6" stroke-linejoin="round"/><circle cx="15" cy="14.2" r="5.2" fill="#ddbc66"/><text x="15" y="17.3" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="8.6" fill="#041440">@</text></g></defs></svg>
